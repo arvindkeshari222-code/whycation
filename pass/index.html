@@ -70,24 +70,24 @@
 
   <!-- Top App Header -->
   <header class="sticky top-0 z-30 bg-[#0B1120]/90 backdrop-blur-md border-b border-orange-500/20 px-4 py-3">
-    <div class="max-w-lg mx-auto flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <!-- Why-Cation Brand Logo with Emblem Fallback -->
-        <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-md shadow-orange-500/20 overflow-hidden border border-amber-400/40">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Full Why-Cation Brand Logo (Uncropped) -->
+        <div class="h-9 px-2 rounded-xl bg-slate-900/95 flex items-center justify-center shadow-md shadow-orange-500/15 border border-amber-400/35 shrink-0">
           <img
             src="./logo.jpg"
             alt="Why-Cation Logo"
-            class="w-full h-full object-cover"
+            class="h-7 w-auto max-w-[110px] object-contain"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
-          <span style="display:none;" class="font-display text-xl font-bold text-slate-950 tracking-tight items-center justify-center w-full h-full">W</span>
+          <span style="display:none;" class="font-display text-lg font-bold text-amber-400 tracking-tight items-center justify-center px-1">WHY-CATION</span>
         </div>
-        <div>
-          <h1 class="text-sm font-extrabold tracking-wide text-white leading-tight">WHY-CATION PASS MAKER</h1>
-          <p class="text-[11px] text-amber-400/90 font-medium">Strangers Weekend Party • Lucknow</p>
+        <div class="min-w-0">
+          <h1 class="text-sm font-extrabold tracking-wide text-white leading-tight truncate">WHY-CATION PASS MAKER</h1>
+          <p class="text-[11px] text-amber-400/90 font-medium truncate">Strangers Weekend Party • Lucknow</p>
         </div>
       </div>
-      <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+      <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
         No QR • Instant
       </span>
     </div>
@@ -272,16 +272,18 @@
 
           <!-- Top Header & Brand -->
           <div class="text-center space-y-1.5">
-            <!-- Brand Wordmark with Logo -->
-            <div class="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-amber-400/30">
+            <!-- Full Brand Logo Pill (Uncropped) -->
+            <div class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-xl bg-slate-900/95 border border-amber-400/35">
               <img
                 src="./logo.jpg"
                 alt="Why-Cation"
-                class="w-5 h-5 rounded-md object-cover border border-amber-400/40"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="h-8 sm:h-9 w-auto max-w-[170px] object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
               />
-              <span style="display:none;" class="w-5 h-5 rounded-md bg-gradient-to-br from-orange-500 to-amber-400 text-slate-950 font-display font-bold text-xs items-center justify-center">W</span>
-              <span class="text-xs font-extrabold tracking-widest text-white">WHY-CATION</span>
+              <span style="display:none;" class="text-xs font-extrabold tracking-widest text-white items-center gap-1.5">
+                <span class="w-5 h-5 rounded-md bg-gradient-to-br from-orange-500 to-amber-400 text-slate-950 font-display font-bold text-xs flex items-center justify-center">W</span>
+                WHY-CATION
+              </span>
             </div>
 
             <div class="pt-0.5">
@@ -623,55 +625,50 @@
         ctx.strokeStyle = 'rgba(249, 115, 22, 0.25)';
         ctx.stroke();
 
-        // 3. Brand Header Badge with Logo
-        const brandPillW = 320;
-        const brandPillH = 62;
-        const brandPillX = (W - brandPillW) / 2;
-        const brandPillY = 90;
-        roundRectPath(ctx, brandPillX, brandPillY, brandPillW, brandPillH, 31);
-        ctx.fillStyle = '#0F172A';
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
-        ctx.stroke();
-
-        // Logo Image or 'W' Emblem Fallback
-        const iconX = brandPillX + 14;
-        const iconY = brandPillY + 11;
-        const iconSize = 40;
+        // 3. Full Uncropped Brand Logo Banner at Top
         if (logoLoaded && logoImg.complete && logoImg.naturalWidth > 0) {
-          ctx.save();
-          roundRectPath(ctx, iconX, iconY, iconSize, iconSize, 10);
-          ctx.clip();
-          ctx.drawImage(logoImg, iconX, iconY, iconSize, iconSize);
-          ctx.restore();
-          ctx.lineWidth = 1.5;
-          ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
-          roundRectPath(ctx, iconX, iconY, iconSize, iconSize, 10);
-          ctx.stroke();
-        } else {
-          roundRectPath(ctx, iconX, iconY, iconSize, iconSize, 10);
-          ctx.fillStyle = '#F97316';
+          const maxLogoW = 460;
+          const maxLogoH = 92;
+          const ratio = Math.min(maxLogoW / logoImg.naturalWidth, maxLogoH / logoImg.naturalHeight);
+          const drawW = Math.round(logoImg.naturalWidth * ratio);
+          const drawH = Math.round(logoImg.naturalHeight * ratio);
+          const pillW = drawW + 36;
+          const pillH = drawH + 16;
+          const pillX = (W - pillW) / 2;
+          const pillY = 82;
+
+          roundRectPath(ctx, pillX, pillY, pillW, pillH, 20);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.95)';
           ctx.fill();
-          ctx.fillStyle = '#090D16';
-          ctx.font = '700 24px Oswald, sans-serif';
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+          ctx.stroke();
+
+          ctx.drawImage(logoImg, (W - drawW) / 2, pillY + (pillH - drawH) / 2, drawW, drawH);
+        } else {
+          const brandPillW = 320;
+          const brandPillH = 62;
+          const brandPillX = (W - brandPillW) / 2;
+          const brandPillY = 90;
+          roundRectPath(ctx, brandPillX, brandPillY, brandPillW, brandPillH, 31);
+          ctx.fillStyle = '#0F172A';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+          ctx.stroke();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 23px Inter, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText('W', iconX + iconSize / 2, iconY + iconSize / 2 + 1);
+          ctx.fillText('WHY-CATION', W / 2, brandPillY + brandPillH / 2 + 1);
         }
-
-        // WHY-CATION Text
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '800 23px Inter, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('WHY-CATION', brandPillX + 68, brandPillY + brandPillH / 2 + 1);
 
         // 4. Official VIP Entry Pass Ribbon
         const vipW = 620;
         const vipH = 44;
         const vipX = (W - vipW) / 2;
-        const vipY = 172;
+        const vipY = 194;
         roundRectPath(ctx, vipX, vipY, vipW, vipH, 22);
         ctx.fillStyle = 'rgba(249, 115, 22, 0.18)';
         ctx.fill();
@@ -688,25 +685,25 @@
         // 5. Event Title Block
         ctx.fillStyle = '#FDE68A';
         ctx.font = '700 21px Inter, sans-serif';
-        ctx.fillText('WHY-CATION PRESENTS', W / 2, 255);
+        ctx.fillText('WHY-CATION PRESENTS', W / 2, 272);
 
         ctx.fillStyle = '#FFFFFF';
-        ctx.font = '700 76px Oswald, Impact, sans-serif';
-        ctx.fillText('STRANGERS', W / 2, 326);
+        ctx.font = '700 74px Oswald, Impact, sans-serif';
+        ctx.fillText('STRANGERS', W / 2, 340);
 
         ctx.fillStyle = '#F97316';
-        ctx.font = '700 78px Oswald, Impact, sans-serif';
-        ctx.fillText('WEEKEND PARTY', W / 2, 405);
+        ctx.font = '700 76px Oswald, Impact, sans-serif';
+        ctx.fillText('WEEKEND PARTY', W / 2, 416);
 
         ctx.fillStyle = '#E2E8F0';
         ctx.font = '700 22px Inter, sans-serif';
-        ctx.fillText('AT A LUXURIOUS PRIVATE FARMHOUSE, LUCKNOW', W / 2, 462);
+        ctx.fillText('AT A LUXURIOUS PRIVATE FARMHOUSE, LUCKNOW', W / 2, 470);
 
         // 6. Date & Time Pill
         const dtW = 880;
         const dtH = 54;
         const dtX = (W - dtW) / 2;
-        const dtY = 494;
+        const dtY = 500;
         roundRectPath(ctx, dtX, dtY, dtW, dtH, 16);
         ctx.fillStyle = 'rgba(15, 23, 42, 0.95)';
         ctx.fill();
@@ -720,7 +717,7 @@
 
         // 7. Main Ticket Box with Notches
         const boxX = 96;
-        const boxY = 582;
+        const boxY = 584;
         const boxW = W - 192;
         const boxH = 445;
 
