@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Why-Cation • VIP Digital Entry Pass Generator</title>
+  <!-- Tailwind CSS for responsive layout & styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Oswald (Bold Condensed Display) & Inter (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0B1120',
+            slatecard: '#11192E',
+            brandorange: '#F97316',
+            brandgold: '#FBBF24',
+          },
+          fontFamily: {
+            display: ['Oswald', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom styling for ticket notches, subtle glow, and crisp mobile tap feedback */
+    body {
+      background-color: #0B1120;
+      color: #F8FAFC;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(22, 33, 58, 0.85), rgba(11, 17, 32, 0.95));
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .pass-card-shadow {
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 40px rgba(249, 115, 22, 0.14);
+    }
+    .ticket-notch-left,
+    .ticket-notch-right {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background-color: #0B1120;
+      border-radius: 9999px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .ticket-notch-left {
+      left: -13px;
+      border-right: 1px solid rgba(251, 191, 36, 0.45);
+    }
+    .ticket-notch-right {
+      right: -13px;
+      border-left: 1px solid rgba(251, 191, 36, 0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-orange-500 selection:text-white pb-12">
+
+  <!-- Top App Header -->
+  <header class="sticky top-0 z-30 bg-[#0B1120]/90 backdrop-blur-md border-b border-orange-500/20 px-4 py-3">
+    <div class="max-w-lg mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <!-- Inline Why-Cation Emblem SVG -->
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-md shadow-orange-500/20">
+          <span class="font-display text-xl font-bold text-slate-950 tracking-tight">W</span>
+        </div>
+        <div>
+          <h1 class="text-sm font-extrabold tracking-wide text-white leading-tight">WHY-CATION PASS MAKER</h1>
+          <p class="text-[11px] text-amber-400/90 font-medium">Strangers Weekend Party • Lucknow</p>
+        </div>
+      </div>
+      <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+        No QR • Instant
+      </span>
+    </div>
+  </header>
+
+  <main class="max-w-lg mx-auto px-4 pt-5 space-y-6">
+
+    <!-- Step 1: Easy Mobile Form Inputs -->
+    <section class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h2 class="text-base font-bold text-white">1. Enter Guest Details</h2>
+          <p class="text-xs text-slate-400">Type anything below — pass updates live</p>
+        </div>
+        <button
+          type="button"
+          id="resetBtn"
+          class="text-xs font-semibold text-slate-400 hover:text-orange-400 px-2.5 py-1.5 rounded-lg bg-slate-800/70 transition"
+        >
+          Reset
+        </button>
+      </div>
+
+      <!-- Field 1: Guest Name -->
+      <div>
+        <label for="guestNameInput" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+          Guest Name
+        </label>
+        <input
+          type="text"
+          id="guestNameInput"
+          placeholder="Enter Guest Full Name"
+          value="GUEST NAME"
+          autocomplete="off"
+          class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 px-3.5 py-3 text-base font-semibold text-white placeholder-slate-500 outline-none transition"
+        />
+      </div>
+
+      <!-- Field 2: Pass Code + Next Code (+1) Quick Button -->
+      <div>
+        <label for="passCodeInput" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+          Unique Pass Code
+        </label>
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="passCodeInput"
+            value="WC-LKO-101"
+            placeholder="e.g. WC-LKO-101"
+            autocomplete="off"
+            class="flex-1 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 px-3.5 py-3 text-base font-bold tracking-wider text-orange-400 placeholder-slate-500 outline-none uppercase transition"
+          />
+          <button
+            type="button"
+            id="nextCodeBtn"
+            title="Increment pass number by +1"
+            class="shrink-0 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 active:scale-95 border border-orange-500/50 px-3.5 py-3 text-xs sm:text-sm font-extrabold text-orange-300 transition flex items-center gap-1"
+          >
+            <span>+1 Next</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Field 3: Pass Type Selector Buttons -->
+      <div>
+        <span class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+          Pass Type &amp; Amount
+        </span>
+        <div class="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            data-preset="solo"
+            class="pass-preset-btn rounded-xl py-2.5 px-2 text-xs font-extrabold border transition text-center bg-orange-500 text-slate-950 border-orange-400 shadow-md shadow-orange-500/20"
+          >
+            SOLO PASS<br /><span class="text-[11px] font-bold opacity-90">₹2,450/-</span>
+          </button>
+          <button
+            type="button"
+            data-preset="couple"
+            class="pass-preset-btn rounded-xl py-2.5 px-2 text-xs font-extrabold border transition text-center bg-slate-900/90 text-slate-200 border-slate-700 hover:border-orange-500/50"
+          >
+            COUPLE PASS<br /><span class="text-[11px] font-bold text-amber-400">₹4,450/-</span>
+          </button>
+          <button
+            type="button"
+            data-preset="custom"
+            class="pass-preset-btn rounded-xl py-2.5 px-2 text-xs font-extrabold border transition text-center bg-slate-900/90 text-slate-200 border-slate-700 hover:border-orange-500/50"
+          >
+            CUSTOM<br /><span class="text-[11px] font-normal text-slate-400">Type Any</span>
+          </button>
+        </div>
+
+        <!-- Custom Pass Type Input (shown when CUSTOM is clicked, or always editable if needed) -->
+        <div id="customPassWrap" class="hidden mt-2.5">
+          <input
+            type="text"
+            id="customPassInput"
+            value="SOLO PASS — ₹2,450/- PAID"
+            placeholder="Type custom pass & amount..."
+            class="w-full rounded-xl bg-slate-900/90 border border-amber-500/50 focus:border-orange-500 px-3.5 py-2.5 text-sm font-bold text-amber-200 outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Field 4: Entry Permission Text -->
+      <div>
+        <label for="permissionInput" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+          Entry Permission Line
+        </label>
+        <input
+          type="text"
+          id="permissionInput"
+          value="VALID FOR 1 PERSON (SOLO ENTRY)"
+          placeholder="e.g. VALID FOR 1 PERSON (SOLO ENTRY)"
+          class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 px-3.5 py-2.5 text-sm font-semibold text-slate-100 outline-none transition"
+        />
+      </div>
+
+      <!-- Field 5: Custom Note / Venue / Pick-up Line -->
+      <div>
+        <label for="customNoteInput" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+          Venue / Custom Note / Pick-up Line
+        </label>
+        <input
+          type="text"
+          id="customNoteInput"
+          value="PRIVATE FARMHOUSE, LUCKNOW • PRE-BOOKING VERIFIED"
+          placeholder="Type any custom venue, pick-up point or note..."
+          class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 px-3.5 py-2.5 text-sm font-medium text-slate-100 outline-none transition"
+        />
+      </div>
+    </section>
+
+    <!-- Action Buttons (Download High-Res PNG & Copy WhatsApp Message) -->
+    <section class="space-y-2.5">
+      <button
+        type="button"
+        id="downloadPngBtn"
+        class="w-full rounded-2xl bg-gradient-to-r from-orange-500 via-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 active:scale-[0.99] text-slate-950 font-extrabold text-base py-4 px-5 shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2.5 transition"
+      >
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+        </svg>
+        <span>Download Pass Image (PNG)</span>
+      </button>
+
+      <button
+        type="button"
+        id="copyWhatsappBtn"
+        class="w-full rounded-2xl bg-slate-800/95 hover:bg-slate-800 active:scale-[0.99] border border-emerald-500/40 text-emerald-300 font-bold text-sm py-3.5 px-5 flex items-center justify-center gap-2 transition"
+      >
+        <svg class="w-5 h-5 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        <span id="copyBtnLabel">Copy WhatsApp Confirmation Text</span>
+      </button>
+
+      <!-- Toast / Feedback Banner -->
+      <div
+        id="statusToast"
+        class="hidden rounded-xl bg-emerald-500/15 border border-emerald-500/40 px-4 py-2.5 text-center text-xs font-bold text-emerald-300"
+      ></div>
+    </section>
+
+    <!-- Step 2: Live VIP Entry Pass Preview (3:4 Portrait Ticket Card) -->
+    <section class="space-y-2">
+      <div class="flex items-center justify-between px-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Live VIP Pass Preview</span>
+        <span class="text-[11px] text-amber-400/90 font-semibold">1080 × 1440 HD Export</span>
+      </div>
+
+      <!-- Ticket Card Container -->
+      <div
+        id="passPreviewCard"
+        class="relative w-full aspect-[3/4] rounded-3xl overflow-hidden pass-card-shadow bg-gradient-to-b from-[#0E172A] via-[#0B1120] to-[#080D19] p-4 sm:p-6 flex flex-col justify-between select-none"
+      >
+        <!-- Decorative Top Warm Glow -->
+        <div class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-44 rounded-full bg-orange-500/20 blur-3xl"></div>
+
+        <!-- Inner Gold Border Frame -->
+        <div class="relative h-full w-full rounded-2xl border border-amber-400/40 p-3.5 sm:p-5 flex flex-col justify-between bg-[#0B1120]/60">
+
+          <!-- Top Header & Brand -->
+          <div class="text-center space-y-1.5">
+            <!-- Brand Wordmark -->
+            <div class="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-amber-400/30">
+              <span class="w-5 h-5 rounded-md bg-gradient-to-br from-orange-500 to-amber-400 text-slate-950 font-display font-bold text-xs flex items-center justify-center">W</span>
+              <span class="text-xs font-extrabold tracking-widest text-white">WHY-CATION</span>
+            </div>
+
+            <div class="pt-0.5">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-500/20 via-orange-500/25 to-amber-500/20 border border-amber-400/40 text-[10px] sm:text-[11px] font-extrabold tracking-widest text-amber-300 uppercase">
+                OFFICIAL VIP ENTRY PASS • CONFIRMED
+              </span>
+            </div>
+
+            <!-- Event Headline -->
+            <div class="pt-0.5">
+              <p class="text-[10px] font-bold tracking-[0.22em] text-amber-300/90 uppercase">WHY-CATION PRESENTS</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight leading-none text-white mt-0.5">
+                STRANGERS <span class="text-orange-500">WEEKEND PARTY</span>
+              </h2>
+              <p class="text-[10px] sm:text-[11px] font-bold tracking-wider text-slate-200 uppercase mt-1">
+                AT A LUXURIOUS PRIVATE FARMHOUSE, LUCKNOW
+              </p>
+            </div>
+
+            <!-- Date & Time Pill -->
+            <div class="mx-auto max-w-full rounded-xl bg-slate-900/90 border border-orange-500/35 px-2.5 py-1.5 text-[10px] sm:text-[11px] font-bold text-slate-100">
+              SATURDAY, 12TH DECEMBER • <span class="text-amber-300">6:00 PM ONWARDS (WINTER TIMING)</span>
+            </div>
+          </div>
+
+          <!-- Center Ticket Box (With Notched Edges) -->
+          <div class="relative my-2 rounded-2xl bg-gradient-to-br from-slate-900/95 to-[#0E1629] border border-orange-500/50 p-3 sm:p-4 space-y-2.5 shadow-inner">
+            <div class="ticket-notch-left"></div>
+            <div class="ticket-notch-right"></div>
+
+            <!-- Pass Code & Verified Status -->
+            <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <div>
+                <span class="block text-[9px] sm:text-[10px] font-bold tracking-widest text-slate-400 uppercase">PASS CODE</span>
+                <span id="previewPassCode" class="font-display text-2xl sm:text-3xl font-bold tracking-wider text-amber-400 leading-none">
+                  WC-LKO-101
+                </span>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-[10px] sm:text-[11px] font-extrabold tracking-wide">
+                <span>✓</span> VERIFIED &amp; PAID
+              </span>
+            </div>
+
+            <!-- Guest Name -->
+            <div class="border-b border-slate-800 pb-2">
+              <span class="block text-[9px] sm:text-[10px] font-bold tracking-widest text-slate-400 uppercase">GUEST NAME</span>
+              <p id="previewGuestName" class="text-lg sm:text-xl font-extrabold text-white tracking-wide uppercase truncate mt-0.5">
+                GUEST NAME
+              </p>
+            </div>
+
+            <!-- Pass Type Pill -->
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[9px] sm:text-[10px] font-bold tracking-widest text-slate-400 uppercase">PASS TYPE</span>
+                <span id="previewPassType" class="inline-block px-2.5 py-0.5 rounded-md bg-orange-500/20 border border-orange-400/50 text-[11px] sm:text-xs font-extrabold text-amber-300 uppercase">
+                  SOLO PASS — ₹2,450/- PAID
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[9px] sm:text-[10px] font-bold tracking-widest text-slate-400 uppercase">ENTRY</span>
+                <span id="previewPermission" class="text-[10px] sm:text-[11px] font-bold text-slate-200 uppercase">
+                  VALID FOR 1 PERSON (SOLO ENTRY)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inclusions Strip & Custom Note & Footer -->
+          <div class="space-y-2">
+            <!-- Inclusions Bar -->
+            <div class="rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-2 py-1 text-center text-[9px] sm:text-[10px] font-extrabold tracking-wide text-slate-950 uppercase">
+              UNLIMITED DRINKS • UNLIMITED FOOD • DJ NIGHT • BONFIRE • SAFE PICK-UP &amp; DROP
+            </div>
+
+            <!-- Custom Note / Venue Highlight -->
+            <div class="rounded-lg bg-slate-900/90 border border-amber-400/30 px-2.5 py-1.5 text-center">
+              <p id="previewCustomNote" class="text-[10px] sm:text-[11px] font-bold text-amber-300 uppercase tracking-wide break-words">
+                PRIVATE FARMHOUSE, LUCKNOW • PRE-BOOKING VERIFIED
+              </p>
+            </div>
+
+            <!-- Entry Rules -->
+            <div class="text-[9px] sm:text-[10px] text-slate-300 leading-snug space-y-0.5 px-0.5">
+              <p>• Present this Digital Pass &amp; valid Govt. ID at the farmhouse gate.</p>
+              <p>• Strictly pre-booked entry via Pass Code match — non-transferable.</p>
+            </div>
+
+            <!-- Organizer Footer -->
+            <div class="pt-1.5 border-t border-slate-800 text-center text-[9px] sm:text-[10px] font-bold text-amber-300/95 tracking-wide">
+              ORGANIZER: WHY-CATION • CALL/WHATSAPP: +91 9936291692 • www.whycation.tours
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hidden High-Res 1080x1440 Canvas for Crisp PNG Export -->
+  <canvas id="exportCanvas" width="1080" height="1440" class="hidden"></canvas>
+
+  <script>
+    (function () {
+      // State object holding current pass values
+      const state = {
+        guestName: 'GUEST NAME',
+        passCode: 'WC-LKO-101',
+        preset: 'solo',
+        passType: 'SOLO PASS — ₹2,450/- PAID',
+        permission: 'VALID FOR 1 PERSON (SOLO ENTRY)',
+        customNote: 'PRIVATE FARMHOUSE, LUCKNOW • PRE-BOOKING VERIFIED',
+      };
+
+      // DOM Elements
+      const guestNameInput = document.getElementById('guestNameInput');
+      const passCodeInput = document.getElementById('passCodeInput');
+      const nextCodeBtn = document.getElementById('nextCodeBtn');
+      const presetBtns = document.querySelectorAll('.pass-preset-btn');
+      const customPassWrap = document.getElementById('customPassWrap');
+      const customPassInput = document.getElementById('customPassInput');
+      const permissionInput = document.getElementById('permissionInput');
+      const customNoteInput = document.getElementById('customNoteInput');
+      const resetBtn = document.getElementById('resetBtn');
+
+      // Preview Elements
+      const previewPassCode = document.getElementById('previewPassCode');
+      const previewGuestName = document.getElementById('previewGuestName');
+      const previewPassType = document.getElementById('previewPassType');
+      const previewPermission = document.getElementById('previewPermission');
+      const previewCustomNote = document.getElementById('previewCustomNote');
+
+      // Action Elements
+      const downloadPngBtn = document.getElementById('downloadPngBtn');
+      const copyWhatsappBtn = document.getElementById('copyWhatsappBtn');
+      const copyBtnLabel = document.getElementById('copyBtnLabel');
+      const statusToast = document.getElementById('statusToast');
+      const exportCanvas = document.getElementById('exportCanvas');
+
+      // Helper to show temporary confirmation message
+      let toastTimer = null;
+      function showToast(msg) {
+        statusToast.textContent = msg;
+        statusToast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          statusToast.classList.add('hidden');
+        }, 3500);
+      }
+
+      // Sync UI preview with current state
+      function updatePreview() {
+        const cleanName = (state.guestName || 'GUEST NAME').trim().toUpperCase();
+        const cleanCode = (state.passCode || 'WC-LKO-101').trim().toUpperCase();
+        const cleanType = (state.passType || 'SOLO PASS — ₹2,450/- PAID').trim().toUpperCase();
+        const cleanPerm = (state.permission || 'VALID FOR 1 PERSON (SOLO ENTRY)').trim().toUpperCase();
+        const cleanNote = (state.customNote || 'PRIVATE FARMHOUSE, LUCKNOW • PRE-BOOKING VERIFIED').trim().toUpperCase();
+
+        previewGuestName.textContent = cleanName;
+        previewPassCode.textContent = cleanCode;
+        previewPassType.textContent = cleanType;
+        previewPermission.textContent = cleanPerm;
+        previewCustomNote.textContent = cleanNote;
+      }
+
+      // Preset button styling and selection logic
+      function setPreset(presetKey) {
+        state.preset = presetKey;
+        presetBtns.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-preset') === presetKey;
+          if (isSelected) {
+            btn.className =
+              'pass-preset-btn rounded-xl py-2.5 px-2 text-xs font-extrabold border transition text-center bg-orange-500 text-slate-950 border-orange-400 shadow-md shadow-orange-500/20';
+          } else {
+            btn.className =
+              'pass-preset-btn rounded-xl py-2.5 px-2 text-xs font-extrabold border transition text-center bg-slate-900/90 text-slate-200 border-slate-700 hover:border-orange-500/50';
+          }
+        });
+
+        if (presetKey === 'solo') {
+          customPassWrap.classList.add('hidden');
+          state.passType = 'SOLO PASS — ₹2,450/- PAID';
+          state.permission = 'VALID FOR 1 PERSON (SOLO ENTRY)';
+          permissionInput.value = state.permission;
+        } else if (presetKey === 'couple') {
+          customPassWrap.classList.add('hidden');
+          state.passType = 'COUPLE PASS — ₹4,450/- PAID';
+          state.permission = 'VALID FOR 2 PERSONS (COUPLE ENTRY)';
+          permissionInput.value = state.permission;
+        } else {
+          customPassWrap.classList.remove('hidden');
+          state.passType = customPassInput.value || 'VIP PASS — PAID';
+          customPassInput.focus();
+        }
+        updatePreview();
+      }
+
+      // Event Listeners for Inputs
+      guestNameInput.addEventListener('input', (e) => {
+        state.guestName = e.target.value;
+        updatePreview();
+      });
+
+      passCodeInput.addEventListener('input', (e) => {
+        state.passCode = e.target.value;
+        updatePreview();
+      });
+
+      // Increment trailing number in Pass Code (+1 Next)
+      nextCodeBtn.addEventListener('click', () => {
+        const current = (passCodeInput.value || 'WC-LKO-101').trim().toUpperCase();
+        const match = current.match(/^(.*?)(\d+)$/);
+        if (match) {
+          const prefix = match[1];
+          const numStr = match[2];
+          const nextNum = String(parseInt(numStr, 10) + 1).padStart(numStr.length, '0');
+          state.passCode = prefix + nextNum;
+        } else {
+          state.passCode = current + '-102';
+        }
+        passCodeInput.value = state.passCode;
+        updatePreview();
+        showToast('Next Pass Code ready: ' + state.passCode);
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setPreset(btn.getAttribute('data-preset'));
+        });
+      });
+
+      customPassInput.addEventListener('input', (e) => {
+        state.passType = e.target.value;
+        updatePreview();
+      });
+
+      permissionInput.addEventListener('input', (e) => {
+        state.permission = e.target.value;
+        updatePreview();
+      });
+
+      customNoteInput.addEventListener('input', (e) => {
+        state.customNote = e.target.value;
+        updatePreview();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        state.guestName = 'GUEST NAME';
+        state.passCode = 'WC-LKO-101';
+        state.customNote = 'PRIVATE FARMHOUSE, LUCKNOW • PRE-BOOKING VERIFIED';
+        guestNameInput.value = state.guestName;
+        passCodeInput.value = state.passCode;
+        customNoteInput.value = state.customNote;
+        setPreset('solo');
+        showToast('Form reset to default');
+      });
+
+      // Canvas Helper: Rounded Rectangle Path
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      // Canvas Helper: Wrap text cleanly inside maxWidth
+      function drawWrappedCenteredText(ctx, text, centerX, startY, maxWidth, lineHeight, maxLines) {
+        const words = text.split(/\s+/);
+        const lines = [];
+        let currentLine = '';
+
+        for (let i = 0; i < words.length; i++) {
+          const testLine = currentLine ? currentLine + ' ' + words[i] : words[i];
+          if (ctx.measureText(testLine).width <= maxWidth) {
+            currentLine = testLine;
+          } else {
+            if (currentLine) lines.push(currentLine);
+            currentLine = words[i];
+          }
+        }
+        if (currentLine) lines.push(currentLine);
+
+        const displayLines = lines.slice(0, maxLines);
+        displayLines.forEach((line, idx) => {
+          ctx.fillText(line, centerX, startY + idx * lineHeight);
+        });
+        return displayLines.length;
+      }
+
+      // Render Crisp 1080x1440 PNG Pass via HTML5 Canvas
+      function renderPassToCanvas() {
+        const ctx = exportCanvas.getContext('2d');
+        const W = 1080;
+        const H = 1440;
+
+        // 1. Deep Midnight Navy Background
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, '#0F192E');
+        bgGrad.addColorStop(0.5, '#0B1120');
+        bgGrad.addColorStop(1, '#070B16');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Ambient Top Glow
+        const glowGrad = ctx.createRadialGradient(W / 2, 140, 20, W / 2, 140, 480);
+        glowGrad.addColorStop(0, 'rgba(249, 115, 22, 0.25)');
+        glowGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+        ctx.fillStyle = glowGrad;
+        ctx.fillRect(0, 0, W, 650);
+
+        // 2. Outer Gold Border Frame
+        roundRectPath(ctx, 44, 44, W - 88, H - 88, 36);
+        ctx.fillStyle = 'rgba(11, 17, 32, 0.72)';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+        ctx.stroke();
+
+        // Inner Subtle Accent Line
+        roundRectPath(ctx, 58, 58, W - 116, H - 116, 28);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(249, 115, 22, 0.25)';
+        ctx.stroke();
+
+        // 3. Brand Header Badge
+        const brandPillW = 310;
+        const brandPillH = 58;
+        const brandPillX = (W - brandPillW) / 2;
+        const brandPillY = 92;
+        roundRectPath(ctx, brandPillX, brandPillY, brandPillW, brandPillH, 29);
+        ctx.fillStyle = '#0F172A';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+        ctx.stroke();
+
+        // Orange 'W' Icon Square
+        roundRectPath(ctx, brandPillX + 14, brandPillY + 11, 36, 36, 9);
+        ctx.fillStyle = '#F97316';
+        ctx.fill();
+        ctx.fillStyle = '#090D16';
+        ctx.font = '700 24px Oswald, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('W', brandPillX + 32, brandPillY + 30);
+
+        // WHY-CATION Text
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 23px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('WHY-CATION', brandPillX + 64, brandPillY + 30);
+
+        // 4. Official VIP Entry Pass Ribbon
+        const vipW = 620;
+        const vipH = 44;
+        const vipX = (W - vipW) / 2;
+        const vipY = 172;
+        roundRectPath(ctx, vipX, vipY, vipW, vipH, 22);
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.18)';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+        ctx.stroke();
+
+        ctx.fillStyle = '#FCD34D';
+        ctx.font = '800 19px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('OFFICIAL VIP ENTRY PASS • CONFIRMED', W / 2, vipY + 23);
+
+        // 5. Event Title Block
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = '700 21px Inter, sans-serif';
+        ctx.fillText('WHY-CATION PRESENTS', W / 2, 255);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 76px Oswald, Impact, sans-serif';
+        ctx.fillText('STRANGERS', W / 2, 326);
+
+        ctx.fillStyle = '#F97316';
+        ctx.font = '700 78px Oswald, Impact, sans-serif';
+        ctx.fillText('WEEKEND PARTY', W / 2, 405);
+
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '700 22px Inter, sans-serif';
+        ctx.fillText('AT A LUXURIOUS PRIVATE FARMHOUSE, LUCKNOW', W / 2, 462);
+
+        // 6. Date & Time Pill
+        const dtW = 880;
+        const dtH = 54;
+        const dtX = (W - dtW) / 2;
+        const dtY = 494;
+        roundRectPath(ctx, dtX, dtY, dtW, dtH, 16);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.95)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(249, 115, 22, 0.45)';
+        ctx.stroke();
+
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 21px Inter, sans-serif';
+        ctx.fillText('SATURDAY, 12TH DECEMBER  •  6:00 PM ONWARDS (WINTER TIMING)', W / 2, dtY + 28);
+
+        // 7. Main Ticket Box with Notches
+        const boxX = 96;
+        const boxY = 582;
+        const boxW = W - 192;
+        const boxH = 445;
+
+        const cardGrad = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
+        cardGrad.addColorStop(0, '#121C33');
+        cardGrad.addColorStop(1, '#0C1324');
+        roundRectPath(ctx, boxX, boxY, boxW, boxH, 28);
+        ctx.fillStyle = cardGrad;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(249, 115, 22, 0.65)';
+        ctx.stroke();
+
+        // Ticket Side Notches
+        const notchY = boxY + boxH / 2;
+        ctx.fillStyle = '#0B1120';
+        ctx.beginPath();
+        ctx.arc(boxX, notchY, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(boxX + boxW, notchY, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Pass Code Row
+        const padX = boxX + 44;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '700 18px Inter, sans-serif';
+        ctx.fillText('PASS CODE', padX, boxY + 46);
+
+        const cleanCode = (state.passCode || 'WC-LKO-101').trim().toUpperCase();
+        ctx.fillStyle = '#FBBF24';
+        ctx.font = '700 62px Oswald, Impact, sans-serif';
+        ctx.fillText(cleanCode, padX, boxY + 98);
+
+        // Verified Badge on Right
+        const verW = 248;
+        const verH = 48;
+        const verX = boxX + boxW - 44 - verW;
+        const verY = boxY + 52;
+        roundRectPath(ctx, verX, verY, verW, verH, 12);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.65)';
+        ctx.stroke();
+
+        ctx.fillStyle = '#6EE7B7';
+        ctx.font = '800 20px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✓ VERIFIED & PAID', verX + verW / 2, verY + 25);
+
+        // Divider 1
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padX, boxY + 148);
+        ctx.lineTo(boxX + boxW - 44, boxY + 148);
+        ctx.stroke();
+
+        // Guest Name Row
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '700 18px Inter, sans-serif';
+        ctx.fillText('GUEST NAME', padX, boxY + 184);
+
+        const cleanName = (state.guestName || 'GUEST NAME').trim().toUpperCase();
+        // Auto-scale font size for very long names
+        let nameFontSize = 44;
+        ctx.font = `800 ${nameFontSize}px Inter, sans-serif`;
+        while (ctx.measureText(cleanName).width > boxW - 88 && nameFontSize > 26) {
+          nameFontSize -= 2;
+          ctx.font = `800 ${nameFontSize}px Inter, sans-serif`;
+        }
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(cleanName, padX, boxY + 234);
+
+        // Divider 2
+        ctx.beginPath();
+        ctx.moveTo(padX, boxY + 276);
+        ctx.lineTo(boxX + boxW - 44, boxY + 276);
+        ctx.stroke();
+
+        // Pass Type Row
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '700 18px Inter, sans-serif';
+        ctx.fillText('PASS TYPE', padX, boxY + 314);
+
+        const cleanType = (state.passType || 'SOLO PASS — ₹2,450/- PAID').trim().toUpperCase();
+        ctx.fillStyle = '#FCD34D';
+        ctx.font = '800 25px Inter, sans-serif';
+        ctx.fillText(cleanType, padX, boxY + 352);
+
+        // Entry Permission Row
+        const cleanPerm = (state.permission || 'VALID FOR 1 PERSON (SOLO ENTRY)').trim().toUpperCase();
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '700 20px Inter, sans-serif';
+        ctx.fillText(cleanPerm, padX, boxY + 398);
+
+        // 8. Inclusions Orange Banner
+        const incX = 96;
+        const incY = 1054;
+        const incW = W - 192;
+        const incH = 52;
+        const incGrad = ctx.createLinearGradient(incX, incY, incX + incW, incY);
+        incGrad.addColorStop(0, '#F97316');
+        incGrad.addColorStop(1, '#F59E0B');
+        roundRectPath(ctx, incX, incY, incW, incH, 12);
+        ctx.fillStyle = incGrad;
+        ctx.fill();
+
+        ctx.fillStyle = '#090D16';
+        ctx.font = '800 18px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          'UNLIMITED DRINKS • UNLIMITED FOOD • DJ NIGHT • BONFIRE • SAFE PICK-UP & DROP',
+          W / 2,
+          incY + 27
+        );
+
+        // 9. Custom Note / Venue Highlight Box
+        const noteX = 96;
+        const noteY = 1124;
+        const noteW = W - 192;
+        const noteH = 74;
+        roundRectPath(ctx, noteX, noteY, noteW, noteH, 14);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+        ctx.stroke();
+
+        const cleanNote = (state.customNote || 'PRIVATE FARMHOUSE, LUCKNOW • PRE-BOOKING VERIFIED').trim().toUpperCase();
+        ctx.fillStyle = '#FCD34D';
+        ctx.font = '700 20px Inter, sans-serif';
+        drawWrappedCenteredText(ctx, cleanNote, W / 2, noteY + 28, noteW - 40, 24, 2);
+
+        // 10. Entry Rules
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '500 19px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('• Present this Digital Pass & valid Govt. ID at the farmhouse gate.', 104, 1236);
+        ctx.fillText('• Strictly pre-booked entry via Pass Code match — non-transferable.', 104, 1268);
+
+        // 11. Organizer Footer
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(96, 1304);
+        ctx.lineTo(W - 96, 1304);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = '700 19px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          'ORGANIZER: WHY-CATION  •  CALL/WHATSAPP: +91 9936291692  •  www.whycation.tours',
+          W / 2,
+          1344
+        );
+      }
+
+      // Download Pass Image (PNG)
+      downloadPngBtn.addEventListener('click', () => {
+        try {
+          renderPassToCanvas();
+          const codeSlug = (state.passCode || 'WC-LKO-101')
+            .trim()
+            .toUpperCase()
+            .replace(/[^A-Z0-9-]+/g, '_');
+          const nameSlug = (state.guestName || 'GUEST')
+            .trim()
+            .toUpperCase()
+            .replace(/[^A-Z0-9]+/g, '_')
+            .replace(/^_+|_+$/g, '');
+          const fileName = `${codeSlug}_${nameSlug || 'PASS'}.png`;
+
+          exportCanvas.toBlob((blob) => {
+            if (!blob) {
+              const dataUrl = exportCanvas.toDataURL('image/png');
+              const link = document.createElement('a');
+              link.download = fileName;
+              link.href = dataUrl;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              showToast('Pass downloaded: ' + fileName);
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.download = fileName;
+            link.href = url;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 3000);
+            showToast('Pass downloaded: ' + fileName);
+          }, 'image/png');
+        } catch (err) {
+          showToast('Could not export image. Please try again.');
+        }
+      });
+
+      // Copy WhatsApp Confirmation Text (with reliable fallback)
+      copyWhatsappBtn.addEventListener('click', () => {
+        const cleanName = (state.guestName || 'Guest').trim();
+        const cleanCode = (state.passCode || 'WC-LKO-101').trim().toUpperCase();
+        const cleanType = (state.passType || 'SOLO PASS — ₹2,450/- PAID').trim();
+        const cleanPerm = (state.permission || 'VALID FOR 1 PERSON (SOLO ENTRY)').trim();
+        const cleanNote = (state.customNote || 'PRIVATE FARMHOUSE, LUCKNOW • PRE-BOOKING VERIFIED').trim();
+
+        const whatsappText = [
+          '🎉 *BOOKING CONFIRMED • WHY-CATION VIP ENTRY PASS*',
+          '',
+          `👤 *Guest Name:* ${cleanName}`,
+          `🔢 *Pass Code:* *${cleanCode}*`,
+          `🎫 *Pass Type:* ${cleanType}`,
+          `✅ *Entry:* ${cleanPerm}`,
+          `📍 *Note:* ${cleanNote}`,
+          '',
+          '📅 *Date & Time:* Saturday, 12th December • *6:00 PM Onwards (Winter Timing)*',
+          '🏡 *Venue:* Luxurious Private Farmhouse, Lucknow',
+          '🥂 *Includes:* Unlimited Drinks • Unlimited Food • DJ Night • Bonfire • Safe Pick-up & Drop',
+          '',
+          '⚠️ _Please show this VIP Pass & a valid Govt. ID at the entry gate._',
+          '📞 *Why-Cation Helpdesk:* +91 9936291692 | www.whycation.tours',
+        ].join('\n');
+
+        // Use textarea + execCommand('copy') for universal iframe & mobile support
+        const helper = document.createElement('textarea');
+        helper.value = whatsappText;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.left = '-9999px';
+        document.body.appendChild(helper);
+        helper.select();
+        helper.setSelectionRange(0, helper.value.length);
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (e) {
+          copied = false;
+        }
+        document.body.removeChild(helper);
+
+        if (copied) {
+          const originalText = copyBtnLabel.textContent;
+          copyBtnLabel.textContent = 'Copied! Paste on WhatsApp ✓';
+          showToast('WhatsApp confirmation text copied!');
+          setTimeout(() => {
+            copyBtnLabel.textContent = originalText;
+          }, 2500);
+        } else {
+          showToast('Unable to copy automatically — please copy manually.');
+        }
+      });
+
+      // Initial render
+      updatePreview();
+    })();
+  </script>
+</body>
+</html>
