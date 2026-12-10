@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Why-Cation • VIP Digital Entry Pass Generator</title>
+  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
   <!-- Tailwind CSS for responsive layout & styling -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Oswald (Bold Condensed Display) & Inter (Clean UI) -->
@@ -71,9 +72,15 @@
   <header class="sticky top-0 z-30 bg-[#0B1120]/90 backdrop-blur-md border-b border-orange-500/20 px-4 py-3">
     <div class="max-w-lg mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <!-- Inline Why-Cation Emblem SVG -->
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-md shadow-orange-500/20">
-          <span class="font-display text-xl font-bold text-slate-950 tracking-tight">W</span>
+        <!-- Why-Cation Brand Logo with Emblem Fallback -->
+        <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-md shadow-orange-500/20 overflow-hidden border border-amber-400/40">
+          <img
+            src="./logo.jpg"
+            alt="Why-Cation Logo"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span style="display:none;" class="font-display text-xl font-bold text-slate-950 tracking-tight items-center justify-center w-full h-full">W</span>
         </div>
         <div>
           <h1 class="text-sm font-extrabold tracking-wide text-white leading-tight">WHY-CATION PASS MAKER</h1>
@@ -265,9 +272,15 @@
 
           <!-- Top Header & Brand -->
           <div class="text-center space-y-1.5">
-            <!-- Brand Wordmark -->
+            <!-- Brand Wordmark with Logo -->
             <div class="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-amber-400/30">
-              <span class="w-5 h-5 rounded-md bg-gradient-to-br from-orange-500 to-amber-400 text-slate-950 font-display font-bold text-xs flex items-center justify-center">W</span>
+              <img
+                src="./logo.jpg"
+                alt="Why-Cation"
+                class="w-5 h-5 rounded-md object-cover border border-amber-400/40"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span style="display:none;" class="w-5 h-5 rounded-md bg-gradient-to-br from-orange-500 to-amber-400 text-slate-950 font-display font-bold text-xs items-center justify-center">W</span>
               <span class="text-xs font-extrabold tracking-widest text-white">WHY-CATION</span>
             </div>
 
@@ -384,6 +397,17 @@
         permission: 'VALID FOR 1 PERSON (SOLO ENTRY)',
         customNote: 'PRIVATE FARMHOUSE, LUCKNOW • PRE-BOOKING VERIFIED',
       };
+
+      // Preload Why-Cation logo for PNG export
+      const logoImg = new Image();
+      let logoLoaded = false;
+      logoImg.onload = function () {
+        logoLoaded = true;
+      };
+      logoImg.onerror = function () {
+        logoLoaded = false;
+      };
+      logoImg.src = './logo.jpg';
 
       // DOM Elements
       const guestNameInput = document.getElementById('guestNameInput');
@@ -599,33 +623,49 @@
         ctx.strokeStyle = 'rgba(249, 115, 22, 0.25)';
         ctx.stroke();
 
-        // 3. Brand Header Badge
-        const brandPillW = 310;
-        const brandPillH = 58;
+        // 3. Brand Header Badge with Logo
+        const brandPillW = 320;
+        const brandPillH = 62;
         const brandPillX = (W - brandPillW) / 2;
-        const brandPillY = 92;
-        roundRectPath(ctx, brandPillX, brandPillY, brandPillW, brandPillH, 29);
+        const brandPillY = 90;
+        roundRectPath(ctx, brandPillX, brandPillY, brandPillW, brandPillH, 31);
         ctx.fillStyle = '#0F172A';
         ctx.fill();
         ctx.lineWidth = 2;
         ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
         ctx.stroke();
 
-        // Orange 'W' Icon Square
-        roundRectPath(ctx, brandPillX + 14, brandPillY + 11, 36, 36, 9);
-        ctx.fillStyle = '#F97316';
-        ctx.fill();
-        ctx.fillStyle = '#090D16';
-        ctx.font = '700 24px Oswald, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('W', brandPillX + 32, brandPillY + 30);
+        // Logo Image or 'W' Emblem Fallback
+        const iconX = brandPillX + 14;
+        const iconY = brandPillY + 11;
+        const iconSize = 40;
+        if (logoLoaded && logoImg.complete && logoImg.naturalWidth > 0) {
+          ctx.save();
+          roundRectPath(ctx, iconX, iconY, iconSize, iconSize, 10);
+          ctx.clip();
+          ctx.drawImage(logoImg, iconX, iconY, iconSize, iconSize);
+          ctx.restore();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+          roundRectPath(ctx, iconX, iconY, iconSize, iconSize, 10);
+          ctx.stroke();
+        } else {
+          roundRectPath(ctx, iconX, iconY, iconSize, iconSize, 10);
+          ctx.fillStyle = '#F97316';
+          ctx.fill();
+          ctx.fillStyle = '#090D16';
+          ctx.font = '700 24px Oswald, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('W', iconX + iconSize / 2, iconY + iconSize / 2 + 1);
+        }
 
         // WHY-CATION Text
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '800 23px Inter, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('WHY-CATION', brandPillX + 64, brandPillY + 30);
+        ctx.textBaseline = 'middle';
+        ctx.fillText('WHY-CATION', brandPillX + 68, brandPillY + brandPillH / 2 + 1);
 
         // 4. Official VIP Entry Pass Ribbon
         const vipW = 620;
@@ -748,7 +788,6 @@
         ctx.fillText('GUEST NAME', padX, boxY + 184);
 
         const cleanName = (state.guestName || 'GUEST NAME').trim().toUpperCase();
-        // Auto-scale font size for very long names
         let nameFontSize = 44;
         ctx.font = `800 ${nameFontSize}px Inter, sans-serif`;
         while (ctx.measureText(cleanName).width > boxW - 88 && nameFontSize > 26) {
