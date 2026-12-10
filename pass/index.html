@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Why-Cation • VIP Digital Entry Pass Generator</title>
-  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
+  <link rel="icon" type="image/png" href="./Why-Cation%20Travel%20Logo.png" />
   <!-- Tailwind CSS for responsive layout & styling -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Oswald (Bold Condensed Display) & Inter (Clean UI) -->
@@ -72,12 +72,12 @@
   <header class="sticky top-0 z-30 bg-[#0B1120]/90 backdrop-blur-md border-b border-orange-500/20 px-4 py-3">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Full Why-Cation Brand Logo (Uncropped) -->
-        <div class="h-9 px-2 rounded-xl bg-slate-900/95 flex items-center justify-center shadow-md shadow-orange-500/15 border border-amber-400/35 shrink-0">
+        <!-- Full Why-Cation Black Logo (Uncropped) -->
+        <div class="h-9 px-2 rounded-xl bg-black/95 flex items-center justify-center shadow-md shadow-orange-500/15 border border-amber-400/35 shrink-0">
           <img
-            src="./logo.jpg"
-            alt="Why-Cation Logo"
-            class="h-7 w-auto max-w-[110px] object-contain"
+            src="./Why-Cation%20Travel%20Logo.png"
+            alt="Why-Cation Travel Logo"
+            class="h-7 w-auto max-w-[125px] object-contain"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
           <span style="display:none;" class="font-display text-lg font-bold text-amber-400 tracking-tight items-center justify-center px-1">WHY-CATION</span>
@@ -272,12 +272,12 @@
 
           <!-- Top Header & Brand -->
           <div class="text-center space-y-1.5">
-            <!-- Full Brand Logo Pill (Uncropped) -->
-            <div class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-xl bg-slate-900/95 border border-amber-400/35">
+            <!-- Full Black Brand Logo Pill (Uncropped) -->
+            <div class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-xl bg-black/95 border border-amber-400/35">
               <img
-                src="./logo.jpg"
-                alt="Why-Cation"
-                class="h-8 sm:h-9 w-auto max-w-[170px] object-contain"
+                src="./Why-Cation%20Travel%20Logo.png"
+                alt="Why-Cation Travel Logo"
+                class="h-8 sm:h-9 w-auto max-w-[190px] object-contain"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
               />
               <span style="display:none;" class="text-xs font-extrabold tracking-widest text-white items-center gap-1.5">
@@ -400,7 +400,7 @@
         customNote: 'PRIVATE FARMHOUSE, LUCKNOW • PRE-BOOKING VERIFIED',
       };
 
-      // Preload Why-Cation logo for PNG export
+      // Preload Why-Cation black logo for PNG export
       const logoImg = new Image();
       let logoLoaded = false;
       logoImg.onload = function () {
@@ -409,7 +409,7 @@
       logoImg.onerror = function () {
         logoLoaded = false;
       };
-      logoImg.src = './logo.jpg';
+      logoImg.src = './Why-Cation%20Travel%20Logo.png';
 
       // DOM Elements
       const guestNameInput = document.getElementById('guestNameInput');
@@ -625,10 +625,10 @@
         ctx.strokeStyle = 'rgba(249, 115, 22, 0.25)';
         ctx.stroke();
 
-        // 3. Full Uncropped Brand Logo Banner at Top
+        // 3. Full Uncropped Black Brand Logo Banner at Top
         if (logoLoaded && logoImg.complete && logoImg.naturalWidth > 0) {
-          const maxLogoW = 460;
-          const maxLogoH = 92;
+          const maxLogoW = 480;
+          const maxLogoH = 94;
           const ratio = Math.min(maxLogoW / logoImg.naturalWidth, maxLogoH / logoImg.naturalHeight);
           const drawW = Math.round(logoImg.naturalWidth * ratio);
           const drawH = Math.round(logoImg.naturalHeight * ratio);
@@ -638,7 +638,7 @@
           const pillY = 82;
 
           roundRectPath(ctx, pillX, pillY, pillW, pillH, 20);
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.95)';
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.95)';
           ctx.fill();
           ctx.lineWidth = 2;
           ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
@@ -651,7 +651,7 @@
           const brandPillX = (W - brandPillW) / 2;
           const brandPillY = 90;
           roundRectPath(ctx, brandPillX, brandPillY, brandPillW, brandPillH, 31);
-          ctx.fillStyle = '#0F172A';
+          ctx.fillStyle = '#000000';
           ctx.fill();
           ctx.lineWidth = 2;
           ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
