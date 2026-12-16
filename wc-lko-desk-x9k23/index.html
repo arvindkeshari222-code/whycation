@@ -31,7 +31,6 @@
     };
   </script>
   <style>
-    /* Custom styling for ticket notches, subtle glow, and crisp mobile tap feedback */
     body {
       background-color: #0B1120;
       color: #F8FAFC;
@@ -135,8 +134,8 @@
           <input
             type="text"
             id="passCodeInput"
-            value="WC-LKO-101"
-            placeholder="e.g. WC-LKO-101"
+            value="WC-LKO-389"
+            placeholder="e.g. WC-LKO-389"
             autocomplete="off"
             class="flex-1 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 px-3.5 py-3 text-base font-bold tracking-wider text-orange-400 placeholder-slate-500 outline-none uppercase transition"
           />
@@ -151,10 +150,24 @@
         </div>
       </div>
 
-      <!-- Field 3: Pass Type Selector Buttons -->
+      <!-- Field 3: Event Date & Time (Editable) -->
+      <div>
+        <label for="eventDateInput" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+          Event Date &amp; Time
+        </label>
+        <input
+          type="text"
+          id="eventDateInput"
+          value="SATURDAY, 19TH DECEMBER • 6:00 PM ONWARDS (WINTER TIMING)"
+          placeholder="e.g. SATURDAY, 19TH DECEMBER • 6:00 PM ONWARDS"
+          class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30 px-3.5 py-2.5 text-sm font-bold text-amber-200 outline-none transition"
+        />
+      </div>
+
+      <!-- Field 4: Pass Type Selector Buttons -->
       <div>
         <span class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
-          Pass Type &amp; Amount
+          Pass Category
         </span>
         <div class="grid grid-cols-3 gap-2">
           <button
@@ -162,37 +175,85 @@
             data-preset="solo"
             class="pass-preset-btn rounded-xl py-2.5 px-2 text-xs font-extrabold border transition text-center bg-orange-500 text-slate-950 border-orange-400 shadow-md shadow-orange-500/20"
           >
-            SOLO PASS<br /><span class="text-[11px] font-bold opacity-90">₹2,450/-</span>
+            SOLO PASS<br /><span class="text-[11px] font-bold opacity-90">₹2,950/-</span>
           </button>
           <button
             type="button"
             data-preset="couple"
             class="pass-preset-btn rounded-xl py-2.5 px-2 text-xs font-extrabold border transition text-center bg-slate-900/90 text-slate-200 border-slate-700 hover:border-orange-500/50"
           >
-            COUPLE PASS<br /><span class="text-[11px] font-bold text-amber-400">₹4,450/-</span>
+            COUPLE PASS<br /><span class="text-[11px] font-bold text-amber-400">₹4,950/-</span>
           </button>
           <button
             type="button"
             data-preset="custom"
             class="pass-preset-btn rounded-xl py-2.5 px-2 text-xs font-extrabold border transition text-center bg-slate-900/90 text-slate-200 border-slate-700 hover:border-orange-500/50"
           >
-            CUSTOM<br /><span class="text-[11px] font-normal text-slate-400">Type Any</span>
+            CUSTOM<br /><span class="text-[11px] font-normal text-slate-400">Edit Title</span>
           </button>
         </div>
 
-        <!-- Custom Pass Type Input (shown when CUSTOM is clicked, or always editable if needed) -->
+        <!-- Custom Pass Title Input -->
         <div id="customPassWrap" class="hidden mt-2.5">
           <input
             type="text"
-            id="customPassInput"
-            value="SOLO PASS — ₹2,450/- PAID"
-            placeholder="Type custom pass & amount..."
-            class="w-full rounded-xl bg-slate-900/90 border border-amber-500/50 focus:border-orange-500 px-3.5 py-2.5 text-sm font-bold text-amber-200 outline-none"
+            id="customPassLabelInput"
+            value="VIP PASS"
+            placeholder="e.g. VIP GROUP PASS"
+            class="w-full rounded-xl bg-slate-900/90 border border-amber-500/50 focus:border-orange-500 px-3.5 py-2.5 text-sm font-bold text-amber-200 outline-none uppercase"
           />
         </div>
       </div>
 
-      <!-- Field 4: Entry Permission Text -->
+      <!-- Field 5: Payment & Balance Tracker -->
+      <div class="rounded-xl bg-slate-900/70 border border-slate-700/80 p-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Payment &amp; Balance (₹)</span>
+          <button
+            type="button"
+            id="fullPaidBtn"
+            class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition"
+          >
+            Mark Full Paid
+          </button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="totalAmtInput" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Total (₹)</label>
+            <input
+              type="number"
+              id="totalAmtInput"
+              value="2950"
+              min="0"
+              step="50"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 focus:border-orange-500 px-2.5 py-2 text-sm font-bold text-white outline-none"
+            />
+          </div>
+          <div>
+            <label for="paidAmtInput" class="block text-[10px] font-bold uppercase text-emerald-400 mb-1">Paid (₹)</label>
+            <input
+              type="number"
+              id="paidAmtInput"
+              value="2950"
+              min="0"
+              step="50"
+              class="w-full rounded-lg bg-slate-950 border border-emerald-500/40 focus:border-emerald-400 px-2.5 py-2 text-sm font-bold text-emerald-300 outline-none"
+            />
+          </div>
+          <div>
+            <label for="balanceAmtDisplay" class="block text-[10px] font-bold uppercase text-rose-400 mb-1">Balance (₹)</label>
+            <input
+              type="text"
+              id="balanceAmtDisplay"
+              value="₹0"
+              readonly
+              class="w-full rounded-lg bg-slate-950/70 border border-slate-800 px-2.5 py-2 text-sm font-extrabold text-amber-300 outline-none cursor-default"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Field 6: Entry Permission Text -->
       <div>
         <label for="permissionInput" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
           Entry Permission Line
@@ -206,7 +267,7 @@
         />
       </div>
 
-      <!-- Field 5: Custom Note / Venue / Pick-up Line -->
+      <!-- Field 7: Custom Note / Venue / Pick-up Line -->
       <div>
         <label for="customNoteInput" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
           Venue / Custom Note / Pick-up Line
@@ -304,8 +365,8 @@
             </div>
 
             <!-- Date & Time Pill -->
-            <div class="mx-auto max-w-full rounded-xl bg-slate-900/90 border border-orange-500/35 px-2.5 py-1.5 text-[10px] sm:text-[11px] font-bold text-slate-100">
-              SATURDAY, 12TH DECEMBER • <span class="text-amber-300">6:00 PM ONWARDS (WINTER TIMING)</span>
+            <div id="previewEventDate" class="mx-auto max-w-full rounded-xl bg-slate-900/90 border border-orange-500/35 px-2.5 py-1.5 text-[10px] sm:text-[11px] font-bold text-amber-200 uppercase">
+              SATURDAY, 19TH DECEMBER • 6:00 PM ONWARDS (WINTER TIMING)
             </div>
           </div>
 
@@ -319,11 +380,11 @@
               <div>
                 <span class="block text-[9px] sm:text-[10px] font-bold tracking-widest text-slate-400 uppercase">PASS CODE</span>
                 <span id="previewPassCode" class="font-display text-2xl sm:text-3xl font-bold tracking-wider text-amber-400 leading-none">
-                  WC-LKO-101
+                  WC-LKO-389
                 </span>
               </div>
-              <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-[10px] sm:text-[11px] font-extrabold tracking-wide">
-                <span>✓</span> VERIFIED &amp; PAID
+              <span id="previewStatusBadge" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-[10px] sm:text-[11px] font-extrabold tracking-wide">
+                ✓ VERIFIED &amp; PAID
               </span>
             </div>
 
@@ -335,12 +396,12 @@
               </p>
             </div>
 
-            <!-- Pass Type Pill -->
+            <!-- Pass Type & Balance Pill -->
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-1.5">
-                <span class="text-[9px] sm:text-[10px] font-bold tracking-widest text-slate-400 uppercase">PASS TYPE</span>
-                <span id="previewPassType" class="inline-block px-2.5 py-0.5 rounded-md bg-orange-500/20 border border-orange-400/50 text-[11px] sm:text-xs font-extrabold text-amber-300 uppercase">
-                  SOLO PASS — ₹2,450/- PAID
+                <span class="text-[9px] sm:text-[10px] font-bold tracking-widest text-slate-400 uppercase">PASS &amp; PAYMENT</span>
+                <span id="previewPassType" class="inline-block px-2.5 py-0.5 rounded-md bg-orange-500/20 border border-orange-400/50 text-[10px] sm:text-[11px] font-extrabold text-amber-300 uppercase">
+                  SOLO PASS — ₹2,950/- PAID
                 </span>
               </div>
 
@@ -390,12 +451,14 @@
 
   <script>
     (function () {
-      // State object holding current pass values
       const state = {
         guestName: 'GUEST NAME',
-        passCode: 'WC-LKO-101',
+        passCode: 'WC-LKO-389',
+        eventDate: 'SATURDAY, 19TH DECEMBER • 6:00 PM ONWARDS (WINTER TIMING)',
         preset: 'solo',
-        passType: 'SOLO PASS — ₹2,450/- PAID',
+        categoryLabel: 'SOLO PASS',
+        totalAmt: 2950,
+        paidAmt: 2950,
         permission: 'VALID FOR 1 PERSON (SOLO ENTRY)',
         customNote: 'PRIVATE FARMHOUSE, LUCKNOW • PRE-BOOKING VERIFIED',
       };
@@ -403,27 +466,30 @@
       // Preload Why-Cation black logo for PNG export
       const logoImg = new Image();
       let logoLoaded = false;
-      logoImg.onload = function () {
-        logoLoaded = true;
-      };
-      logoImg.onerror = function () {
-        logoLoaded = false;
-      };
+      logoImg.onload = function () { logoLoaded = true; };
+      logoImg.onerror = function () { logoLoaded = false; };
       logoImg.src = './Why-Cation%20Travel%20Logo.png';
 
       // DOM Elements
       const guestNameInput = document.getElementById('guestNameInput');
       const passCodeInput = document.getElementById('passCodeInput');
       const nextCodeBtn = document.getElementById('nextCodeBtn');
+      const eventDateInput = document.getElementById('eventDateInput');
       const presetBtns = document.querySelectorAll('.pass-preset-btn');
       const customPassWrap = document.getElementById('customPassWrap');
-      const customPassInput = document.getElementById('customPassInput');
+      const customPassLabelInput = document.getElementById('customPassLabelInput');
+      const totalAmtInput = document.getElementById('totalAmtInput');
+      const paidAmtInput = document.getElementById('paidAmtInput');
+      const balanceAmtDisplay = document.getElementById('balanceAmtDisplay');
+      const fullPaidBtn = document.getElementById('fullPaidBtn');
       const permissionInput = document.getElementById('permissionInput');
       const customNoteInput = document.getElementById('customNoteInput');
       const resetBtn = document.getElementById('resetBtn');
 
       // Preview Elements
+      const previewEventDate = document.getElementById('previewEventDate');
       const previewPassCode = document.getElementById('previewPassCode');
+      const previewStatusBadge = document.getElementById('previewStatusBadge');
       const previewGuestName = document.getElementById('previewGuestName');
       const previewPassType = document.getElementById('previewPassType');
       const previewPermission = document.getElementById('previewPermission');
@@ -436,7 +502,6 @@
       const statusToast = document.getElementById('statusToast');
       const exportCanvas = document.getElementById('exportCanvas');
 
-      // Helper to show temporary confirmation message
       let toastTimer = null;
       function showToast(msg) {
         statusToast.textContent = msg;
@@ -447,54 +512,95 @@
         }, 3500);
       }
 
-      // Sync UI preview with current state
+      function formatINR(num) {
+        const val = Math.max(0, Math.round(Number(num) || 0));
+        return '₹' + val.toLocaleString('en-IN');
+      }
+
+      function getPaymentSummary() {
+        const total = Math.max(0, Number(state.totalAmt) || 0);
+        const paid = Math.max(0, Number(state.paidAmt) || 0);
+        const balance = Math.max(0, total - paid);
+        const cat = (state.categoryLabel || 'SOLO PASS').trim().toUpperCase();
+
+        if (balance > 0) {
+          return {
+            balance,
+            isPartial: true,
+            badgeText: `⏳ PARTIAL • ${formatINR(balance)} DUE`,
+            passLine: `${cat} — ${formatINR(total)}/- (${formatINR(paid)}/- PAID • ${formatINR(balance)}/- DUE)`,
+          };
+        }
+        return {
+          balance: 0,
+          isPartial: false,
+          badgeText: '✓ VERIFIED & PAID',
+          passLine: `${cat} — ${formatINR(paid > 0 ? paid : total)}/- PAID`,
+        };
+      }
+
       function updatePreview() {
         const cleanName = (state.guestName || 'GUEST NAME').trim().toUpperCase();
-        const cleanCode = (state.passCode || 'WC-LKO-101').trim().toUpperCase();
-        const cleanType = (state.passType || 'SOLO PASS — ₹2,450/- PAID').trim().toUpperCase();
+        const cleanCode = (state.passCode || 'WC-LKO-389').trim().toUpperCase();
+        const cleanDate = (state.eventDate || 'SATURDAY, 19TH DECEMBER • 6:00 PM ONWARDS (WINTER TIMING)').trim().toUpperCase();
         const cleanPerm = (state.permission || 'VALID FOR 1 PERSON (SOLO ENTRY)').trim().toUpperCase();
         const cleanNote = (state.customNote || 'PRIVATE FARMHOUSE, LUCKNOW • PRE-BOOKING VERIFIED').trim().toUpperCase();
+        const payInfo = getPaymentSummary();
 
+        balanceAmtDisplay.value = formatINR(payInfo.balance);
+        if (payInfo.isPartial) {
+          balanceAmtDisplay.className = 'w-full rounded-lg bg-rose-950/50 border border-rose-500/50 px-2.5 py-2 text-sm font-extrabold text-rose-300 outline-none cursor-default';
+          previewStatusBadge.className = 'shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-300 text-[10px] sm:text-[11px] font-extrabold tracking-wide';
+        } else {
+          balanceAmtDisplay.className = 'w-full rounded-lg bg-slate-950/70 border border-slate-800 px-2.5 py-2 text-sm font-extrabold text-emerald-300 outline-none cursor-default';
+          previewStatusBadge.className = 'shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-[10px] sm:text-[11px] font-extrabold tracking-wide';
+        }
+
+        previewEventDate.textContent = cleanDate;
         previewGuestName.textContent = cleanName;
         previewPassCode.textContent = cleanCode;
-        previewPassType.textContent = cleanType;
+        previewStatusBadge.textContent = payInfo.badgeText;
+        previewPassType.textContent = payInfo.passLine;
         previewPermission.textContent = cleanPerm;
         previewCustomNote.textContent = cleanNote;
       }
 
-      // Preset button styling and selection logic
       function setPreset(presetKey) {
         state.preset = presetKey;
         presetBtns.forEach((btn) => {
           const isSelected = btn.getAttribute('data-preset') === presetKey;
-          if (isSelected) {
-            btn.className =
-              'pass-preset-btn rounded-xl py-2.5 px-2 text-xs font-extrabold border transition text-center bg-orange-500 text-slate-950 border-orange-400 shadow-md shadow-orange-500/20';
-          } else {
-            btn.className =
-              'pass-preset-btn rounded-xl py-2.5 px-2 text-xs font-extrabold border transition text-center bg-slate-900/90 text-slate-200 border-slate-700 hover:border-orange-500/50';
-          }
+          btn.className = isSelected
+            ? 'pass-preset-btn rounded-xl py-2.5 px-2 text-xs font-extrabold border transition text-center bg-orange-500 text-slate-950 border-orange-400 shadow-md shadow-orange-500/20'
+            : 'pass-preset-btn rounded-xl py-2.5 px-2 text-xs font-extrabold border transition text-center bg-slate-900/90 text-slate-200 border-slate-700 hover:border-orange-500/50';
         });
 
         if (presetKey === 'solo') {
           customPassWrap.classList.add('hidden');
-          state.passType = 'SOLO PASS — ₹2,450/- PAID';
+          state.categoryLabel = 'SOLO PASS';
+          state.totalAmt = 2950;
+          state.paidAmt = 2950;
           state.permission = 'VALID FOR 1 PERSON (SOLO ENTRY)';
+          totalAmtInput.value = 2950;
+          paidAmtInput.value = 2950;
           permissionInput.value = state.permission;
         } else if (presetKey === 'couple') {
           customPassWrap.classList.add('hidden');
-          state.passType = 'COUPLE PASS — ₹4,450/- PAID';
+          state.categoryLabel = 'COUPLE PASS';
+          state.totalAmt = 4950;
+          state.paidAmt = 4950;
           state.permission = 'VALID FOR 2 PERSONS (COUPLE ENTRY)';
+          totalAmtInput.value = 4950;
+          paidAmtInput.value = 4950;
           permissionInput.value = state.permission;
         } else {
           customPassWrap.classList.remove('hidden');
-          state.passType = customPassInput.value || 'VIP PASS — PAID';
-          customPassInput.focus();
+          state.categoryLabel = (customPassLabelInput.value || 'VIP PASS').trim().toUpperCase();
+          customPassLabelInput.focus();
         }
         updatePreview();
       }
 
-      // Event Listeners for Inputs
+      // Event Listeners
       guestNameInput.addEventListener('input', (e) => {
         state.guestName = e.target.value;
         updatePreview();
@@ -505,9 +611,13 @@
         updatePreview();
       });
 
-      // Increment trailing number in Pass Code (+1 Next)
+      eventDateInput.addEventListener('input', (e) => {
+        state.eventDate = e.target.value;
+        updatePreview();
+      });
+
       nextCodeBtn.addEventListener('click', () => {
-        const current = (passCodeInput.value || 'WC-LKO-101').trim().toUpperCase();
+        const current = (passCodeInput.value || 'WC-LKO-389').trim().toUpperCase();
         const match = current.match(/^(.*?)(\d+)$/);
         if (match) {
           const prefix = match[1];
@@ -515,7 +625,7 @@
           const nextNum = String(parseInt(numStr, 10) + 1).padStart(numStr.length, '0');
           state.passCode = prefix + nextNum;
         } else {
-          state.passCode = current + '-102';
+          state.passCode = current + '-390';
         }
         passCodeInput.value = state.passCode;
         updatePreview();
@@ -523,14 +633,29 @@
       });
 
       presetBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          setPreset(btn.getAttribute('data-preset'));
-        });
+        btn.addEventListener('click', () => setPreset(btn.getAttribute('data-preset')));
       });
 
-      customPassInput.addEventListener('input', (e) => {
-        state.passType = e.target.value;
+      customPassLabelInput.addEventListener('input', (e) => {
+        state.categoryLabel = e.target.value;
         updatePreview();
+      });
+
+      totalAmtInput.addEventListener('input', (e) => {
+        state.totalAmt = parseFloat(e.target.value) || 0;
+        updatePreview();
+      });
+
+      paidAmtInput.addEventListener('input', (e) => {
+        state.paidAmt = parseFloat(e.target.value) || 0;
+        updatePreview();
+      });
+
+      fullPaidBtn.addEventListener('click', () => {
+        state.paidAmt = state.totalAmt;
+        paidAmtInput.value = state.totalAmt;
+        updatePreview();
+        showToast('Marked Full Paid (' + formatINR(state.totalAmt) + ')');
       });
 
       permissionInput.addEventListener('input', (e) => {
@@ -545,16 +670,18 @@
 
       resetBtn.addEventListener('click', () => {
         state.guestName = 'GUEST NAME';
-        state.passCode = 'WC-LKO-101';
+        state.passCode = 'WC-LKO-389';
+        state.eventDate = 'SATURDAY, 19TH DECEMBER • 6:00 PM ONWARDS (WINTER TIMING)';
         state.customNote = 'PRIVATE FARMHOUSE, LUCKNOW • PRE-BOOKING VERIFIED';
         guestNameInput.value = state.guestName;
         passCodeInput.value = state.passCode;
+        eventDateInput.value = state.eventDate;
         customNoteInput.value = state.customNote;
         setPreset('solo');
         showToast('Form reset to default');
       });
 
-      // Canvas Helper: Rounded Rectangle Path
+      // Canvas Helpers
       function roundRectPath(ctx, x, y, w, h, r) {
         const radius = Math.min(r, w / 2, h / 2);
         ctx.beginPath();
@@ -566,7 +693,6 @@
         ctx.closePath();
       }
 
-      // Canvas Helper: Wrap text cleanly inside maxWidth
       function drawWrappedCenteredText(ctx, text, centerX, startY, maxWidth, lineHeight, maxLines) {
         const words = text.split(/\s+/);
         const lines = [];
@@ -590,13 +716,24 @@
         return displayLines.length;
       }
 
-      // Render Crisp 1080x1440 PNG Pass via HTML5 Canvas
+      function fitFontSize(ctx, text, maxWidth, startSize, minSize, weight = '800') {
+        let size = startSize;
+        ctx.font = `${weight} ${size}px Inter, sans-serif`;
+        while (ctx.measureText(text).width > maxWidth && size > minSize) {
+          size -= 1;
+          ctx.font = `${weight} ${size}px Inter, sans-serif`;
+        }
+        return size;
+      }
+
+      // Render Crisp 1080x1440 PNG Pass
       function renderPassToCanvas() {
         const ctx = exportCanvas.getContext('2d');
         const W = 1080;
         const H = 1440;
+        const payInfo = getPaymentSummary();
 
-        // 1. Deep Midnight Navy Background
+        // 1. Background
         const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
         bgGrad.addColorStop(0, '#0F192E');
         bgGrad.addColorStop(0.5, '#0B1120');
@@ -604,14 +741,13 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
-        // Ambient Top Glow
         const glowGrad = ctx.createRadialGradient(W / 2, 140, 20, W / 2, 140, 480);
         glowGrad.addColorStop(0, 'rgba(249, 115, 22, 0.25)');
         glowGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
         ctx.fillStyle = glowGrad;
         ctx.fillRect(0, 0, W, 650);
 
-        // 2. Outer Gold Border Frame
+        // 2. Border Frames
         roundRectPath(ctx, 44, 44, W - 88, H - 88, 36);
         ctx.fillStyle = 'rgba(11, 17, 32, 0.72)';
         ctx.fill();
@@ -619,13 +755,12 @@
         ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
         ctx.stroke();
 
-        // Inner Subtle Accent Line
         roundRectPath(ctx, 58, 58, W - 116, H - 116, 28);
         ctx.lineWidth = 1.5;
         ctx.strokeStyle = 'rgba(249, 115, 22, 0.25)';
         ctx.stroke();
 
-        // 3. Full Uncropped Black Brand Logo Banner at Top
+        // 3. Brand Logo
         if (logoLoaded && logoImg.complete && logoImg.naturalWidth > 0) {
           const maxLogoW = 480;
           const maxLogoH = 94;
@@ -664,7 +799,7 @@
           ctx.fillText('WHY-CATION', W / 2, brandPillY + brandPillH / 2 + 1);
         }
 
-        // 4. Official VIP Entry Pass Ribbon
+        // 4. Ribbon
         const vipW = 620;
         const vipH = 44;
         const vipX = (W - vipW) / 2;
@@ -682,7 +817,7 @@
         ctx.textBaseline = 'middle';
         ctx.fillText('OFFICIAL VIP ENTRY PASS • CONFIRMED', W / 2, vipY + 23);
 
-        // 5. Event Title Block
+        // 5. Event Headline
         ctx.fillStyle = '#FDE68A';
         ctx.font = '700 21px Inter, sans-serif';
         ctx.fillText('WHY-CATION PRESENTS', W / 2, 272);
@@ -699,7 +834,7 @@
         ctx.font = '700 22px Inter, sans-serif';
         ctx.fillText('AT A LUXURIOUS PRIVATE FARMHOUSE, LUCKNOW', W / 2, 470);
 
-        // 6. Date & Time Pill
+        // 6. Editable Date & Time Pill
         const dtW = 880;
         const dtH = 54;
         const dtX = (W - dtW) / 2;
@@ -711,11 +846,13 @@
         ctx.strokeStyle = 'rgba(249, 115, 22, 0.45)';
         ctx.stroke();
 
-        ctx.fillStyle = '#F8FAFC';
-        ctx.font = '700 21px Inter, sans-serif';
-        ctx.fillText('SATURDAY, 12TH DECEMBER  •  6:00 PM ONWARDS (WINTER TIMING)', W / 2, dtY + 28);
+        const cleanDate = (state.eventDate || 'SATURDAY, 19TH DECEMBER • 6:00 PM ONWARDS (WINTER TIMING)').trim().toUpperCase();
+        fitFontSize(ctx, cleanDate, dtW - 40, 21, 15, '700');
+        ctx.fillStyle = '#FDE68A';
+        ctx.textAlign = 'center';
+        ctx.fillText(cleanDate, W / 2, dtY + 28);
 
-        // 7. Main Ticket Box with Notches
+        // 7. Main Ticket Box
         const boxX = 96;
         const boxY = 584;
         const boxW = W - 192;
@@ -731,7 +868,7 @@
         ctx.strokeStyle = 'rgba(249, 115, 22, 0.65)';
         ctx.stroke();
 
-        // Ticket Side Notches
+        // Notches
         const notchY = boxY + boxH / 2;
         ctx.fillStyle = '#0B1120';
         ctx.beginPath();
@@ -741,34 +878,34 @@
         ctx.arc(boxX + boxW, notchY, 22, 0, Math.PI * 2);
         ctx.fill();
 
-        // Pass Code Row
+        // Pass Code
         const padX = boxX + 44;
         ctx.textAlign = 'left';
         ctx.fillStyle = '#94A3B8';
         ctx.font = '700 18px Inter, sans-serif';
         ctx.fillText('PASS CODE', padX, boxY + 46);
 
-        const cleanCode = (state.passCode || 'WC-LKO-101').trim().toUpperCase();
+        const cleanCode = (state.passCode || 'WC-LKO-389').trim().toUpperCase();
         ctx.fillStyle = '#FBBF24';
         ctx.font = '700 62px Oswald, Impact, sans-serif';
         ctx.fillText(cleanCode, padX, boxY + 98);
 
-        // Verified Badge on Right
-        const verW = 248;
+        // Status Badge (Paid vs Partial Balance)
+        const verW = payInfo.isPartial ? 305 : 248;
         const verH = 48;
         const verX = boxX + boxW - 44 - verW;
         const verY = boxY + 52;
         roundRectPath(ctx, verX, verY, verW, verH, 12);
-        ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+        ctx.fillStyle = payInfo.isPartial ? 'rgba(245, 158, 11, 0.18)' : 'rgba(16, 185, 129, 0.16)';
         ctx.fill();
         ctx.lineWidth = 2;
-        ctx.strokeStyle = 'rgba(52, 211, 153, 0.65)';
+        ctx.strokeStyle = payInfo.isPartial ? 'rgba(251, 191, 36, 0.7)' : 'rgba(52, 211, 153, 0.65)';
         ctx.stroke();
 
-        ctx.fillStyle = '#6EE7B7';
-        ctx.font = '800 20px Inter, sans-serif';
+        ctx.fillStyle = payInfo.isPartial ? '#FCD34D' : '#6EE7B7';
+        ctx.font = '800 19px Inter, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('✓ VERIFIED & PAID', verX + verW / 2, verY + 25);
+        ctx.fillText(payInfo.badgeText, verX + verW / 2, verY + 25);
 
         // Divider 1
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
@@ -778,19 +915,14 @@
         ctx.lineTo(boxX + boxW - 44, boxY + 148);
         ctx.stroke();
 
-        // Guest Name Row
+        // Guest Name
         ctx.textAlign = 'left';
         ctx.fillStyle = '#94A3B8';
         ctx.font = '700 18px Inter, sans-serif';
         ctx.fillText('GUEST NAME', padX, boxY + 184);
 
         const cleanName = (state.guestName || 'GUEST NAME').trim().toUpperCase();
-        let nameFontSize = 44;
-        ctx.font = `800 ${nameFontSize}px Inter, sans-serif`;
-        while (ctx.measureText(cleanName).width > boxW - 88 && nameFontSize > 26) {
-          nameFontSize -= 2;
-          ctx.font = `800 ${nameFontSize}px Inter, sans-serif`;
-        }
+        fitFontSize(ctx, cleanName, boxW - 88, 44, 24, '800');
         ctx.fillStyle = '#FFFFFF';
         ctx.fillText(cleanName, padX, boxY + 234);
 
@@ -800,23 +932,22 @@
         ctx.lineTo(boxX + boxW - 44, boxY + 276);
         ctx.stroke();
 
-        // Pass Type Row
+        // Pass Type & Payment Details
         ctx.fillStyle = '#94A3B8';
         ctx.font = '700 18px Inter, sans-serif';
-        ctx.fillText('PASS TYPE', padX, boxY + 314);
+        ctx.fillText('PASS & PAYMENT STATUS', padX, boxY + 314);
 
-        const cleanType = (state.passType || 'SOLO PASS — ₹2,450/- PAID').trim().toUpperCase();
+        fitFontSize(ctx, payInfo.passLine, boxW - 88, 25, 17, '800');
         ctx.fillStyle = '#FCD34D';
-        ctx.font = '800 25px Inter, sans-serif';
-        ctx.fillText(cleanType, padX, boxY + 352);
+        ctx.fillText(payInfo.passLine, padX, boxY + 352);
 
-        // Entry Permission Row
+        // Entry Permission
         const cleanPerm = (state.permission || 'VALID FOR 1 PERSON (SOLO ENTRY)').trim().toUpperCase();
+        fitFontSize(ctx, cleanPerm, boxW - 88, 20, 15, '700');
         ctx.fillStyle = '#CBD5E1';
-        ctx.font = '700 20px Inter, sans-serif';
         ctx.fillText(cleanPerm, padX, boxY + 398);
 
-        // 8. Inclusions Orange Banner
+        // 8. Inclusions Banner
         const incX = 96;
         const incY = 1054;
         const incW = W - 192;
@@ -837,7 +968,7 @@
           incY + 27
         );
 
-        // 9. Custom Note / Venue Highlight Box
+        // 9. Custom Note Box
         const noteX = 96;
         const noteY = 1124;
         const noteW = W - 192;
@@ -879,11 +1010,11 @@
         );
       }
 
-      // Download Pass Image (PNG)
+      // Download PNG
       downloadPngBtn.addEventListener('click', () => {
         try {
           renderPassToCanvas();
-          const codeSlug = (state.passCode || 'WC-LKO-101')
+          const codeSlug = (state.passCode || 'WC-LKO-389')
             .trim()
             .toUpperCase()
             .replace(/[^A-Z0-9-]+/g, '_');
@@ -921,24 +1052,25 @@
         }
       });
 
-      // Copy WhatsApp Confirmation Text (with reliable fallback)
+      // Copy WhatsApp Confirmation Text
       copyWhatsappBtn.addEventListener('click', () => {
         const cleanName = (state.guestName || 'Guest').trim();
-        const cleanCode = (state.passCode || 'WC-LKO-101').trim().toUpperCase();
-        const cleanType = (state.passType || 'SOLO PASS — ₹2,450/- PAID').trim();
+        const cleanCode = (state.passCode || 'WC-LKO-389').trim().toUpperCase();
+        const cleanDate = (state.eventDate || 'SATURDAY, 19TH DECEMBER • 6:00 PM ONWARDS (WINTER TIMING)').trim();
         const cleanPerm = (state.permission || 'VALID FOR 1 PERSON (SOLO ENTRY)').trim();
         const cleanNote = (state.customNote || 'PRIVATE FARMHOUSE, LUCKNOW • PRE-BOOKING VERIFIED').trim();
+        const payInfo = getPaymentSummary();
 
         const whatsappText = [
           '🎉 *BOOKING CONFIRMED • WHY-CATION VIP ENTRY PASS*',
           '',
           `👤 *Guest Name:* ${cleanName}`,
           `🔢 *Pass Code:* *${cleanCode}*`,
-          `🎫 *Pass Type:* ${cleanType}`,
+          `🎫 *Pass & Payment:* ${payInfo.passLine}`,
           `✅ *Entry:* ${cleanPerm}`,
           `📍 *Note:* ${cleanNote}`,
           '',
-          '📅 *Date & Time:* Saturday, 12th December • *6:00 PM Onwards (Winter Timing)*',
+          `📅 *Date & Time:* ${cleanDate}`,
           '🏡 *Venue:* Luxurious Private Farmhouse, Lucknow',
           '🥂 *Includes:* Unlimited Drinks • Unlimited Food • DJ Night • Bonfire • Safe Pick-up & Drop',
           '',
@@ -946,7 +1078,6 @@
           '📞 *Why-Cation Helpdesk:* +91 9936291692 | www.whycation.tours',
         ].join('\n');
 
-        // Use textarea + execCommand('copy') for universal iframe & mobile support
         const helper = document.createElement('textarea');
         helper.value = whatsappText;
         helper.setAttribute('readonly', '');
