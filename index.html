@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WHY-CATION — Strangers Weekend Party (19 Dec, Lucknow) & Luxury Traveller Expeditions</title>
-    <link rel="icon" type="image/jpeg" href="./logo.jpg">
-    <link rel="apple-touch-icon" href="./logo.jpg">
+    <title>WHY-CATION — Baithak-E-Ghazal (31 Dec, New Year's Eve) &amp; Luxury Traveller Expeditions</title>
+    <link rel="icon" type="image/jpeg" href="./logo.png">
+    <link rel="apple-touch-icon" href="./logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,19 +40,10 @@
     </script>
 
     <style>
-        /* Lenis Smooth Scroll Setup */
-        html.lenis, html.lenis body {
-            height: auto;
-        }
-        .lenis.lenis-smooth {
-            scroll-behavior: auto !important;
-        }
-        .lenis.lenis-smooth [data-lenis-prevent] {
-            overscroll-behavior: contain;
-        }
-        .lenis.lenis-stopped {
-            overflow: hidden;
-        }
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
 
         body {
             background-color: #F9F6F0;
@@ -60,24 +51,18 @@
             overflow-x: hidden;
         }
 
-        /* Subtle Film Grain Texture for Tactile Luxury Feel */
         .bg-grain {
             background-image: radial-gradient(rgba(22, 20, 18, 0.045) 1px, transparent 0);
             background-size: 24px 24px;
         }
 
-        /* Scroll Reveal Animations */
         .reveal-up {
             opacity: 0;
             transform: translateY(32px);
             transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .reveal-up.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .reveal-up.is-visible { opacity: 1; transform: translateY(0); }
 
-        /* Custom Cursor Follower */
         #cursorFollower {
             pointer-events: none;
             position: fixed;
@@ -100,11 +85,8 @@
             z-index: 9999;
             box-shadow: 0 15px 30px rgba(200, 82, 40, 0.35);
         }
-        #cursorFollower.active {
-            transform: translate(-50%, -50%) scale(1);
-        }
+        #cursorFollower.active { transform: translate(-50%, -50%) scale(1); }
 
-        /* Luxury Card Hover */
         .luxury-card {
             background: #FFFFFF;
             border: 1px solid rgba(22, 20, 18, 0.08);
@@ -117,17 +99,13 @@
             border-color: rgba(200, 82, 40, 0.35);
         }
 
-        /* Hotspot Pulse */
         @keyframes pulseRing {
             0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(200, 82, 40, 0.7); }
             70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(200, 82, 40, 0); }
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(200, 82, 40, 0); }
         }
-        .hotspot-dot {
-            animation: pulseRing 2s infinite;
-        }
+        .hotspot-dot { animation: pulseRing 2s infinite; }
 
-        /* Infinite Marquee */
         .marquee-track {
             display: flex;
             width: max-content;
@@ -138,32 +116,23 @@
             100% { transform: translateX(-50%); }
         }
 
-        /* Polaroid Card Tilt */
         .polaroid-card:nth-child(odd) { transform: rotate(-1.5deg); }
         .polaroid-card:nth-child(even) { transform: rotate(1.5deg); }
         .polaroid-card:hover { transform: rotate(0deg) scale(1.03); z-index: 10; }
 
-        /* Scroll Progress Bar */
-        #scrollProgress {
-            transform-origin: 0%;
-        }
+        #scrollProgress { transform-origin: 0%; }
 
-        /* Ultra-Premium Event Hero Animations */
         @keyframes heroAmbientGlow {
             0%, 100% { opacity: 0.45; transform: scale(1); }
-            50% { opacity: 0.8; transform: scale(1.08); }
+            50% { opacity: 0.85; transform: scale(1.08); }
         }
-        .party-glow-orb {
-            animation: heroAmbientGlow 5s ease-in-out infinite;
-        }
+        .party-glow-orb { animation: heroAmbientGlow 5.5s ease-in-out infinite; }
+
         @keyframes flashSweep {
             0% { transform: translateX(-130%) skewX(-20deg); }
             100% { transform: translateX(260%) skewX(-20deg); }
         }
-        .bms-flash-btn {
-            position: relative;
-            overflow: hidden;
-        }
+        .bms-flash-btn { position: relative; overflow: hidden; }
         .bms-flash-btn::after {
             content: "";
             position: absolute;
@@ -174,60 +143,60 @@
             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
             animation: flashSweep 3.2s infinite;
         }
+
         @keyframes floatSoft {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-7px); }
         }
-        .float-soft {
-            animation: floatSoft 4.2s ease-in-out infinite;
+        .float-soft { animation: floatSoft 4.2s ease-in-out infinite; }
+
+        .gold-text-shimmer {
+            background: linear-gradient(90deg, #F5E1B5 0%, #D4A359 45%, #FFF2CC 70%, #C9973E 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
     </style>
 </head>
 <body class="bg-oat bg-grain antialiased selection:bg-sienna selection:text-white">
 
-    <!-- Top Scroll Progress Bar -->
     <div id="scrollProgress" class="fixed top-0 left-0 right-0 h-1 bg-sienna z-50 scale-x-0 transition-transform duration-75"></div>
-
-    <!-- Custom Magnetic Cursor for Destination Cards -->
     <div id="cursorFollower" class="hidden lg:flex text-center leading-tight px-2">Explore<br>Edition</div>
 
-    <!-- Floating Direct WhatsApp Button (Bottom Right) -->
-    <a href="https://wa.me/919936291692?text=CREATOR%20—%20Hi%20Why-Cation!%20Mujhe%2019%20December%20Strangers%20Weekend%20Party%20(Lucknow)%20Creator%20Invite%20ya%20Passes%20ki%20details%20chahiye." 
+    <a href="https://wa.me/919936291692?text=Hi%20WHY-CATION!%20Mujhe%20Baithak-E-Ghazal%20(31%20Dec%2C%20New%20Year's%20Eve)%20passes%20ki%20details%20chahiye."
        target="_blank" rel="noopener noreferrer"
        class="fixed bottom-20 sm:bottom-6 right-5 z-40 bg-[#25D366] hover:bg-obsidian text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-all duration-300 hover:scale-105 border border-white/20">
         <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
-        <span class="hidden sm:inline text-xs font-extrabold uppercase tracking-wider">DM “CREATOR”</span>
+        <span class="hidden sm:inline text-xs font-extrabold uppercase tracking-wider">Book Passes</span>
     </a>
 
-    <!-- Floating Quick Concierge Pill (Bottom Center) -->
-    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[93%] max-w-xl bg-obsidian/95 backdrop-blur-xl text-oat px-4 py-2.5 rounded-full shadow-2xl border border-white/15 flex items-center justify-between gap-2">
+    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[93%] max-w-xl bg-obsidian/95 backdrop-blur-xl text-oat px-4 py-2.5 rounded-full shadow-2xl border border-amber-300/20 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 pl-2">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping"></span>
             <span class="text-[11px] sm:text-xs font-medium tracking-wide">
-                <strong class="text-amber-300">19 Dec • 7 PM:</strong> Creator Night & Party
+                <strong class="text-amber-300">31 Dec • 7 PM:</strong> Baithak-E-Ghazal
             </span>
         </div>
         <div class="flex items-center gap-1.5">
             <a href="https://in.bookmyshow.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-white text-obsidian hover:bg-amber-300 transition inline-flex items-center gap-1">
                 <span>book<span class="bg-bms text-white px-1 rounded mx-0.5 italic font-black">my</span>show</span>
             </a>
-            <button onclick="openBookingDrawer('Strangers Weekend Party — 19 Dec, Lucknow (Creator Invite / Single ₹2,950 / Couple ₹4,950)')" class="px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sienna hover:bg-amber-600 text-white transition flex items-center gap-1">
-                <span>Apply / Pass</span>
+            <button onclick="openBookingDrawer('Baithak-E-Ghazal — 31 Dec, New Year\'s Eve Special')" class="px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sienna hover:bg-amber-600 text-white transition flex items-center gap-1">
+                <span>Reserve</span>
                 <i class="ph-bold ph-arrow-up-right"></i>
             </button>
         </div>
     </div>
 
-    <!-- Top Announcement Bar -->
-    <div class="bg-forest text-oat text-[11px] tracking-[0.18em] uppercase py-2.5 px-4 border-b border-obsidian/10">
+    <div class="bg-[#1A0909] text-oat text-[11px] tracking-[0.18em] uppercase py-2.5 px-4 border-b border-amber-300/20">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <span class="font-semibold flex items-center gap-2">
                 <i class="ph-fill ph-sparkle text-amber-300"></i>
-                SATURDAY, 19 DECEMBER 2026 • 7:00 PM ONWARDS • LUCKNOW
+                31 DECEMBER 2026 • 7:00 PM ONWARDS • NEW YEAR'S EVE SPECIAL
             </span>
             <div class="hidden md:flex items-center gap-5 text-oat/85">
-                <span>✦ Free Entry for Female Creators</span>
-                <a href="mailto:support@whycation.tours?subject=Creator%20Collaboration%20Night%20%E2%80%94%20WHY-CATION" class="hover:text-amber-300 transition flex items-center gap-1.5 normal-case tracking-wider font-bold">
+                <span>✦ Baithak-E-Ghazal • Live Mehfil</span>
+                <a href="mailto:support@whycation.tours?subject=Baithak-E-Ghazal%2031%20Dec%20%E2%80%94%20WHY-CATION" class="hover:text-amber-300 transition flex items-center gap-1.5 normal-case tracking-wider font-bold">
                     <i class="ph-fill ph-envelope-simple text-amber-300"></i>
                     <span>support@whycation.tours</span>
                 </a>
@@ -235,15 +204,11 @@
         </div>
     </div>
 
-    <!-- ============================================================================ -->
-    <!-- STICKY HEADER: LEFT WHY-CATION LOGO + RIGHT NAVIGATION & ACTIONS             -->
-    <!-- ============================================================================ -->
-    <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-xl border-b border-white/10 transition-all">
+    <header class="sticky top-0 z-40 bg-[#0B0606]/90 backdrop-blur-xl border-b border-amber-300/15 transition-all">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            <!-- FAR LEFT: WHY-CATION BRAND LOGO -->
             <a href="/" class="flex items-center shrink-0 focus:outline-none group">
-                <img src="./logo.jpg" 
-                     alt="WHY-CATION — Strangers Today. Stories Forever." 
+                <img src="./logo.png"
+                     alt="WHY-CATION — Strangers Today. Stories Forever."
                      class="h-12 sm:h-14 w-auto object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.03]"
                      onerror="this.style.display='none'; document.getElementById('whycation-fallback-logo').style.display='flex';">
 
@@ -260,7 +225,6 @@
                 </div>
             </a>
 
-            <!-- FAR RIGHT: NAVIGATION LINKS + ACTION BUTTONS -->
             <div class="flex items-center gap-5 xl:gap-7">
                 <nav class="hidden lg:flex items-center gap-6 text-[11px] font-bold uppercase tracking-[0.16em] text-oat/80">
                     <a href="#24hours-vibe" class="hover:text-amber-300 transition">The Vibe</a>
@@ -279,8 +243,8 @@
                         <i class="ph-fill ph-compass text-amber-300 text-sm"></i>
                         <span>Find My Trip</span>
                     </button>
-                    <button onclick="openBookingDrawer('Creator Collaboration Night — 19 Dec, Lucknow (Free Creator Entry / Passes)')" class="bg-sienna hover:bg-amber-500 text-white px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-widest transition flex items-center gap-1.5 shadow-lg">
-                        <span>DM “CREATOR”</span>
+                    <button onclick="openBookingDrawer('Baithak-E-Ghazal — 31 Dec, New Year\'s Eve Special')" class="bg-gradient-to-r from-amber-500 to-sienna hover:from-amber-400 hover:to-amber-600 text-white px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-widest transition flex items-center gap-1.5 shadow-lg">
+                        <span>Book Pass</span>
                         <i class="ph-bold ph-arrow-right text-sm"></i>
                     </button>
                 </div>
@@ -288,166 +252,24 @@
         </div>
     </header>
 
-    <!-- ============================================================================ -->
-    <!-- ULTRA-PREMIUM FULL-STAGE HERO: CREATOR COLLABORATION NIGHT + WEEKEND PARTY  -->
-    <!-- ============================================================================ -->
-    <section class="relative bg-[#0D0A08] text-oat py-14 sm:py-20 lg:py-24 overflow-hidden border-b border-amber-300/20">
-        <!-- Ambient Animated Bonfire / Gold Spotlights -->
-        <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-sienna/30 blur-[110px] party-glow-orb"></div>
-        <div class="pointer-events-none absolute -bottom-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-amber-500/25 blur-[120px] party-glow-orb" style="animation-delay: 2s;"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-                
-                <!-- Left Stage: Creator Invite Hook + Event Highlights + BookMyShow & Passes -->
-                <div class="lg:col-span-6 space-y-6 reveal-up">
-                    <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-amber-300/35">
-                        <span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping"></span>
-                        <span class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-300">Creator Collaboration Night</span>
-                        <span class="text-white/30">|</span>
-                        <span class="text-xs font-semibold text-white">Sat, 19 Dec 2026 • 7:00 PM • Lucknow</span>
-                    </div>
-
-                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-[72px] leading-[0.94] font-semibold text-white tracking-tight">
-                        Girls, You’re On <br>
-                        <span class="italic font-normal text-amber-300">The Guest List!</span>
-                    </h1>
-
-                    <p class="font-hand text-2xl sm:text-3xl text-amber-200 leading-snug">
-                        "You Create. We Host." — Free Creator Entry for Female Creators.
-                    </p>
-
-                    <p class="text-sm sm:text-base text-oat/85 max-w-xl leading-relaxed">
-                        <strong>Luxurious Private Farmhouse, Lucknow</strong> — Unlimited Food & Drinks, DJ Night, Bonfire & Music, aur <strong>Instagram Reels & Stories</strong> create karne ka exclusive chance. Limited creator passes — <strong>DM “CREATOR” to apply</strong>.
-                    </p>
-
-                    <!-- 5-Point Highlight Strip from Creator Poster -->
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 max-w-2xl">
-                        <div class="p-3 rounded-2xl bg-white/10 border border-amber-300/25 text-center">
-                            <i class="ph-fill ph-crown text-amber-300 text-lg"></i>
-                            <span class="text-[10px] font-bold text-white block mt-1 leading-tight">Free Creator Entry</span>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-white/10 border border-white/10 text-center">
-                            <i class="ph-fill ph-champagne text-amber-300 text-lg"></i>
-                            <span class="text-[10px] font-bold text-white block mt-1 leading-tight">Unlimited Food & Drinks</span>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-white/10 border border-white/10 text-center">
-                            <i class="ph-fill ph-music-notes text-amber-300 text-lg"></i>
-                            <span class="text-[10px] font-bold text-white block mt-1 leading-tight">DJ Night & Bonfire</span>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-white/10 border border-white/10 text-center">
-                            <i class="ph-fill ph-house-line text-amber-300 text-lg"></i>
-                            <span class="text-[10px] font-bold text-white block mt-1 leading-tight">Private Farmhouse</span>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-white/10 border border-white/10 text-center col-span-2 sm:col-span-1">
-                            <i class="ph-fill ph-instagram-logo text-amber-300 text-lg"></i>
-                            <span class="text-[10px] font-bold text-white block mt-1 leading-tight">Reels & Stories</span>
-                        </div>
-                    </div>
-
-                    <!-- Creator Invite + Paid Guest Passes -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl">
-                        <div class="p-4 rounded-3xl bg-gradient-to-br from-amber-400 to-amber-600 text-obsidian shadow-xl">
-                            <span class="text-[10px] font-black uppercase tracking-widest block">Female Creators</span>
-                            <span class="font-serif text-2xl sm:text-3xl font-bold block mt-0.5">FREE ENTRY</span>
-                            <span class="text-[10px] font-extrabold block mt-1">DM “CREATOR”</span>
-                        </div>
-                        <div class="p-4 rounded-3xl bg-white/10 backdrop-blur-md border border-white/15">
-                            <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 block">Single Pass</span>
-                            <span class="font-serif text-2xl sm:text-3xl font-bold text-white block mt-0.5">₹2,950</span>
-                            <span class="text-[10px] text-emerald-300 font-semibold block mt-1">All-Inclusive</span>
-                        </div>
-                        <div class="p-4 rounded-3xl bg-gradient-to-br from-sienna to-amber-600 border border-amber-200/40 shadow-xl">
-                            <span class="text-[10px] font-extrabold uppercase tracking-widest text-white/90 block">Couple Pass</span>
-                            <span class="font-serif text-2xl sm:text-3xl font-bold text-white block mt-0.5">₹4,950</span>
-                            <span class="text-[10px] text-amber-100 font-bold block mt-1">Save ₹950 • 2 Guests</span>
-                        </div>
-                    </div>
-
-                    <!-- Primary Action Buttons -->
-                    <div class="space-y-3 pt-1 max-w-2xl">
-                        <div class="grid sm:grid-cols-2 gap-3">
-                            <a href="https://wa.me/919936291692?text=CREATOR%20—%20Hi%20WHY-CATION!%20Applying%20for%20Free%20Creator%20Entry%20on%20Saturday%2C%2019%20December%202026%20(Lucknow)." 
-                               target="_blank" rel="noopener noreferrer"
-                               class="bms-flash-btn py-4 px-5 rounded-2xl bg-[#25D366] hover:bg-white text-white hover:text-obsidian transition shadow-2xl flex items-center justify-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider">
-                                <i class="ph-fill ph-whatsapp-logo text-xl"></i>
-                                <span>DM “CREATOR” To Apply</span>
-                            </a>
-                            <a href="https://in.bookmyshow.com" target="_blank" rel="noopener noreferrer"
-                               class="bms-flash-btn py-4 px-5 rounded-2xl bg-bms hover:bg-white text-white hover:text-obsidian transition shadow-2xl flex items-center justify-center gap-2 text-xs sm:text-sm font-extrabold tracking-wide group">
-                                <i class="ph-fill ph-ticket text-xl text-amber-200 group-hover:text-bms transition"></i>
-                                <span>Passes On</span>
-                                <span class="inline-flex items-center font-black tracking-tight">
-                                    book<span class="bg-white group-hover:bg-bms text-bms group-hover:text-white px-1 rounded mx-0.5 italic transition">my</span>show
-                                </span>
-                            </a>
-                        </div>
-
-                        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-xs text-oat/85">
-                            <a href="tel:+919936291692" class="hover:text-amber-300 font-bold flex items-center gap-1.5">
-                                <i class="ph-fill ph-phone-call text-amber-300"></i>
-                                <span>+91 99362 91692</span>
-                            </a>
-                            <a href="mailto:support@whycation.tours" class="hover:text-amber-300 font-semibold flex items-center gap-1.5">
-                                <i class="ph-fill ph-envelope-simple text-amber-300"></i>
-                                <span>support@whycation.tours</span>
-                            </a>
-                            <span class="font-bold text-amber-200">www.whycation.tours</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Stage: Floating Creator Poster Showcase -->
-                <div class="lg:col-span-6 relative reveal-up">
-                    <div class="float-soft relative max-w-md mx-auto lg:max-w-none">
-                        <div class="rounded-[34px] overflow-hidden border-2 border-amber-300/45 shadow-[0_30px_90px_rgba(200,82,40,0.35)] bg-[#161210]">
-                            <img src="./aisency.jpg" 
-                                 onerror="this.src='./book%20my%20show%20cover.png'"
-                                 alt="WHY-CATION Creator Collaboration Night — 19 December 2026 Lucknow" 
-                                 class="w-full aspect-[4/5] object-cover">
-                            
-                            <div class="p-5 sm:p-6 bg-gradient-to-r from-[#161210] via-[#1E1713] to-[#161210] flex flex-wrap items-center justify-between gap-4 border-t border-white/10">
-                                <div>
-                                    <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-amber-300 block">
-                                        Your Exclusive Invite • Limited Creator Passes
-                                    </span>
-                                    <p class="font-serif italic text-xl text-white mt-0.5">
-                                        Sat, 19 Dec 2026 • 7:00 PM Onwards • Lucknow
-                                    </p>
-                                </div>
-                                <button type="button" onclick="openBookingDrawer('Creator Collaboration Night — 19 Dec, Lucknow (Free Creator Entry)')" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-white text-obsidian font-black text-xs uppercase tracking-wider transition shadow">
-                                    Apply Now
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="hidden sm:inline-flex items-center gap-2.5 bg-oat text-obsidian px-5 py-2.5 rounded-full shadow-2xl border border-obsidian/10 -mt-5 ml-6 relative z-10">
-                            <i class="ph-fill ph-sparkle text-sienna text-lg"></i>
-                            <span class="text-xs font-extrabold">Strangers Today. Stories Forever.</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
+    <!-- SEPARATE HERO SLOT (Edit only hero.html) -->
+    <div id="hero-slot" data-hero-src="./hero.html"></div>
 
     <!-- Infinite Editorial Marquee -->
     <div class="bg-linen py-4 border-b border-obsidian/10 overflow-hidden">
         <div class="marquee-track flex items-center gap-12 text-xs font-extrabold uppercase tracking-[0.22em] text-obsidian/75">
-            <span>✦ 19 DEC CREATOR COLLABORATION NIGHT • FREE ENTRY FOR FEMALE CREATORS</span>
-            <span>✦ SOLO ₹2,950 • COUPLE ₹4,950 (SAVE ₹950)</span>
+            <span>✦ 31 DEC BAITHAK-E-GHAZAL • NEW YEAR'S EVE SPECIAL</span>
+            <span>✦ VIP SEATING • BOOKMYSHOW LIVE</span>
             <span>✦ 100% IN-HOUSE LUXURY TRAVELLER</span>
             <span>✦ MANALI • RISHIKESH • UDAIPUR • SPITI</span>
-            <span>✦ DM “CREATOR” • +91 99362 91692</span>
-            <span>✦ 19 DEC CREATOR COLLABORATION NIGHT • FREE ENTRY FOR FEMALE CREATORS</span>
-            <span>✦ SOLO ₹2,950 • COUPLE ₹4,950 (SAVE ₹950)</span>
+            <span>✦ CALL / WHATSAPP • +91 99362 91692</span>
+            <span>✦ 31 DEC BAITHAK-E-GHAZAL • NEW YEAR'S EVE SPECIAL</span>
+            <span>✦ VIP SEATING • BOOKMYSHOW LIVE</span>
             <span>✦ 100% IN-HOUSE LUXURY TRAVELLER</span>
             <span>✦ MANALI • RISHIKESH • UDAIPUR • SPITI</span>
         </div>
     </div>
 
-    <!-- SIGNATURE SECTION: Interactive 24 Hours Mood Slider -->
     <section id="24hours-vibe" class="py-20 lg:py-28 border-b border-obsidian/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6 reveal-up">
@@ -462,7 +284,6 @@
                 </p>
             </div>
 
-            <!-- Interactive Time-of-Day Tabs -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8 reveal-up">
                 <button onclick="switchVibeMoment(0)" id="vibeTab-0" class="vibe-tab text-left p-5 rounded-3xl bg-obsidian text-oat transition shadow-lg">
                     <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 block">09:00 PM • Departure</span>
@@ -470,7 +291,7 @@
                 </button>
                 <button onclick="switchVibeMoment(1)" id="vibeTab-1" class="vibe-tab text-left p-5 rounded-3xl bg-milk hover:bg-linen text-obsidian border border-obsidian/10 transition">
                     <span class="text-[10px] font-extrabold uppercase tracking-widest text-sienna block">01:30 AM • Highway</span>
-                    <span class="font-serif text-2xl font-bold block mt-1">2. Kulhad Chai & Jam</span>
+                    <span class="font-serif text-2xl font-bold block mt-1">2. Kulhad Chai &amp; Jam</span>
                 </button>
                 <button onclick="switchVibeMoment(2)" id="vibeTab-2" class="vibe-tab text-left p-5 rounded-3xl bg-milk hover:bg-linen text-obsidian border border-obsidian/10 transition">
                     <span class="text-[10px] font-extrabold uppercase tracking-widest text-sienna block">04:30 PM • Mountain Peak</span>
@@ -482,10 +303,9 @@
                 </button>
             </div>
 
-            <!-- Dynamic Story Showcase Stage -->
             <div class="bg-milk rounded-[36px] p-6 sm:p-10 border border-obsidian/10 shadow-xl grid lg:grid-cols-12 gap-8 items-center reveal-up">
                 <div class="lg:col-span-6 overflow-hidden rounded-3xl aspect-[16/10] relative">
-                    <img id="vibeStageImg" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=85" 
+                    <img id="vibeStageImg" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=85"
                          onerror="this.src='https://placehold.co/900x600/EFE9DE/161412?text=Crossroads+Vibe'"
                          alt="Vibe Stage" class="w-full h-full object-cover transition-all duration-700">
                     <div class="absolute bottom-4 left-4 bg-obsidian/80 backdrop-blur-md text-oat px-4 py-1.5 rounded-full text-xs font-bold">
@@ -500,7 +320,7 @@
                         "Shuru ke 20 minute sab shant hote hain, phir..."
                     </h3>
                     <p id="vibeStageDesc" class="text-sm sm:text-base text-obsidian/75 leading-relaxed">
-                        Jaise hi aap humari Luxury Traveller me kadam rakhte hain, warm ambient lights aur coffee ki khushboo aapka darr khatam kar deti hai. Humara Trip Captain bina kisi awkwardness ke '2 Truths & 1 Lie' aur travel bingo shuru karwata hai — aur toll cross karne se pehle hi poori bus has rahi hoti hai.
+                        Jaise hi aap humari Luxury Traveller me kadam rakhte hain, warm ambient lights aur coffee ki khushboo aapka darr khatam kar deti hai. Humara Trip Captain bina kisi awkwardness ke '2 Truths &amp; 1 Lie' aur travel bingo shuru karwata hai — aur toll cross karne se pehle hi poori bus has rahi hoti hai.
                     </p>
                     <div class="pt-3 border-t border-obsidian/10 flex flex-wrap items-center justify-between gap-4">
                         <div class="flex items-center gap-2 text-xs font-bold text-forest">
@@ -514,7 +334,6 @@
         </div>
     </section>
 
-    <!-- The 4 Signature Domestic Expeditions -->
     <section id="four-editions" class="py-20 lg:py-28 bg-linen/50 border-b border-obsidian/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal-up">
@@ -528,33 +347,21 @@
                     </p>
                 </div>
 
-                <!-- Filter Tabs -->
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="filterTrips('all', this)" class="trip-filter px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-forest text-oat transition">
-                        All 4 Routes
-                    </button>
-                    <button onclick="filterTrips('stranger', this)" class="trip-filter px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition">
-                        Solo Stranger Hits
-                    </button>
-                    <button onclick="filterTrips('family', this)" class="trip-filter px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition">
-                        Family & Friends Favorites
-                    </button>
+                    <button onclick="filterTrips('all', this)" class="trip-filter px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-forest text-oat transition">All 4 Routes</button>
+                    <button onclick="filterTrips('stranger', this)" class="trip-filter px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition">Solo Stranger Hits</button>
+                    <button onclick="filterTrips('family', this)" class="trip-filter px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition">Family &amp; Friends Favorites</button>
                 </div>
             </div>
-
-            <!-- 4 Destination Cards Grid -->
-            <div id="expeditionsGrid" class="grid lg:grid-cols-2 gap-10">
-                <!-- Populated by JavaScript -->
-            </div>
+            <div id="expeditionsGrid" class="grid lg:grid-cols-2 gap-10"></div>
         </div>
     </section>
 
-    <!-- LIVE UPCOMING BATCH CALENDAR & TRIBE MIX TRACKER -->
     <section id="batch-calendar" class="py-20 lg:py-28 border-b border-obsidian/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal-up">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-sienna">Real-Time Seat & Ratio Tracker</span>
+                    <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-sienna">Real-Time Seat &amp; Ratio Tracker</span>
                     <h2 class="font-serif text-4xl sm:text-6xl font-semibold text-obsidian mt-2">
                         Upcoming <span class="italic font-normal text-forest">Departure Calendar.</span>
                     </h2>
@@ -566,78 +373,58 @@
                 <div class="flex flex-wrap gap-2">
                     <button onclick="filterBatchCalendar('all', this)" class="cal-tab px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-obsidian text-oat transition">All Batches</button>
                     <button onclick="filterBatchCalendar('nov', this)" class="cal-tab px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition">November</button>
-                    <button onclick="filterBatchCalendar('dec', this)" class="cal-tab px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition">Dec (Xmas & NYE)</button>
+                    <button onclick="filterBatchCalendar('dec', this)" class="cal-tab px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition">Dec (Xmas &amp; NYE)</button>
                     <button onclick="filterBatchCalendar('jan', this)" class="cal-tab px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition">January Snow</button>
                 </div>
             </div>
-
-            <div id="batchCalendarGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-up">
-                <!-- Populated by JS -->
-            </div>
+            <div id="batchCalendarGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-up"></div>
         </div>
     </section>
 
-    <!-- SIGNATURE SECTION: Interactive Luxury Traveller Hotspots + Calculator -->
     <section id="cruiser-hotspots" class="py-20 lg:py-28 bg-forest text-oat relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Left Interactive Vehicle Showcase -->
                 <div class="lg:col-span-7 space-y-6 reveal-up">
                     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-widest">
                         <i class="ph-fill ph-crown"></i>
                         <span>Why We Never Rent Broker Buses</span>
                     </div>
-
                     <h2 class="font-serif text-4xl sm:text-6xl font-semibold leading-tight">
                         Step inside our own <span class="italic font-normal text-amber-300">Private Overland Cruiser.</span>
                     </h2>
-
                     <p class="text-sm sm:text-base text-oat/80 leading-relaxed max-w-2xl">
                         95% travel companies last minute kisi local agent se purani gaadi mangwati hain. <strong>WHY-CATION (Crossroads Travels) ke pass apni khud ki custom-crafted Luxury Traveller hai.</strong> Niche photo ke glowing points par click karke dekhiye humari gaadi me kya khaas hai:
                     </p>
-
-                    <!-- Interactive Image with Clickable Hotspots -->
                     <div class="relative rounded-[32px] overflow-hidden border-4 border-white/15 shadow-2xl aspect-[16/10] group">
-                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=85" 
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=85"
                              onerror="this.src='https://placehold.co/1000x600/143328/FAF7F2?text=Crossroads+Luxury+Traveller'"
                              alt="Luxury Traveller Cabin Experience" class="w-full h-full object-cover brightness-90">
                         <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
-
-                        <!-- Hotspot 1 -->
                         <button onclick="selectHotspot(0)" style="top: 38%; left: 26%;" class="hotspot-dot absolute w-9 h-9 rounded-full bg-sienna text-white font-extrabold text-xs flex items-center justify-center border-2 border-white shadow-xl hover:scale-110 transition">1</button>
-                        <!-- Hotspot 2 -->
                         <button onclick="selectHotspot(1)" style="top: 22%; left: 55%;" class="hotspot-dot absolute w-9 h-9 rounded-full bg-amber-400 text-obsidian font-extrabold text-xs flex items-center justify-center border-2 border-white shadow-xl hover:scale-110 transition">2</button>
-                        <!-- Hotspot 3 -->
                         <button onclick="selectHotspot(2)" style="top: 58%; left: 68%;" class="hotspot-dot absolute w-9 h-9 rounded-full bg-sienna text-white font-extrabold text-xs flex items-center justify-center border-2 border-white shadow-xl hover:scale-110 transition">3</button>
-                        <!-- Hotspot 4 -->
                         <button onclick="selectHotspot(3)" style="top: 45%; left: 84%;" class="hotspot-dot absolute w-9 h-9 rounded-full bg-emerald-400 text-obsidian font-extrabold text-xs flex items-center justify-center border-2 border-white shadow-xl hover:scale-110 transition">4</button>
-
-                        <!-- Active Hotspot Info Bar Inside Image -->
                         <div class="absolute bottom-4 left-4 right-4 bg-obsidian/90 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-white/15 flex items-center justify-between gap-4">
                             <div>
                                 <span id="hsTag" class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 block">FEATURE 01 • TAP DOTS ABOVE TO EXPLORE</span>
                                 <h4 id="hsTitle" class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5">180° Maharaja Cloud Loungers</h4>
-                                <p id="hsDesc" class="text-xs text-oat/80 mt-1">Extra legroom, calf-support & hotel-grade fresh linen blankets so overnight mountain climbs feel like business class.</p>
+                                <p id="hsDesc" class="text-xs text-oat/80 mt-1">Extra legroom, calf-support &amp; hotel-grade fresh linen blankets so overnight mountain climbs feel like business class.</p>
                             </div>
                             <i class="ph-duotone ph-armchair text-4xl text-amber-300 shrink-0 hidden sm:block"></i>
                         </div>
                     </div>
-
-                    <!-- Broker Bus vs Own Cruiser Quick Matrix -->
                     <div class="grid sm:grid-cols-2 gap-4 pt-2">
                         <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
                             <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300">✓ Our Own Luxury Traveller</p>
-                            <p class="text-xs text-oat/80 mt-1">Daily seat rotation policy, pushback Maharaja loungers, studio sound & permanent hill captain.</p>
+                            <p class="text-xs text-oat/80 mt-1">Daily seat rotation policy, pushback Maharaja loungers, studio sound &amp; permanent hill captain.</p>
                         </div>
                         <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
                             <p class="text-xs font-extrabold uppercase tracking-wider text-oat/50">✕ Typical Broker Agencies</p>
-                            <p class="text-xs text-oat/60 mt-1">Last-minute rented vans, cramped seats, broken AC/heaters & commission stops.</p>
+                            <p class="text-xs text-oat/60 mt-1">Last-minute rented vans, cramped seats, broken AC/heaters &amp; commission stops.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Instant Trip & Charter Fare Estimator -->
                 <div class="lg:col-span-5 reveal-up">
                     <div class="bg-oat text-obsidian rounded-[36px] p-6 sm:p-9 shadow-2xl border border-obsidian/10">
                         <div class="flex items-center justify-between border-b border-obsidian/10 pb-4 mb-5">
@@ -647,7 +434,6 @@
                             </div>
                             <span class="font-hand text-2xl text-forest font-bold">Zero Hidden Costs</span>
                         </div>
-
                         <div class="space-y-5">
                             <div>
                                 <label class="block text-xs font-extrabold uppercase tracking-wider text-obsidian/70 mb-2">1. Pick From Our 4 Destinations</label>
@@ -658,23 +444,14 @@
                                     <option value="Spiti Valley • Chandratal Circuit" data-solo="18999" data-charter="168000">04. Spiti Valley • Chandratal Odyssey (7D/6N)</option>
                                 </select>
                             </div>
-
                             <div>
                                 <label class="block text-xs font-extrabold uppercase tracking-wider text-obsidian/70 mb-2">2. Travelling Style</label>
                                 <div class="grid grid-cols-3 gap-2">
-                                    <button type="button" onclick="setCalcStyle('solo')" id="cStyle-solo" class="c-style-btn py-3 px-2 rounded-2xl text-xs font-extrabold bg-forest text-oat transition">
-                                        Solo Stranger
-                                    </button>
-                                    <button type="button" onclick="setCalcStyle('friends')" id="cStyle-friends" class="c-style-btn py-3 px-2 rounded-2xl text-xs font-extrabold bg-linen text-obsidian hover:bg-obsidian/10 transition">
-                                        Friends (4+)
-                                    </button>
-                                    <button type="button" onclick="setCalcStyle('family')" id="cStyle-family" class="c-style-btn py-3 px-2 rounded-2xl text-xs font-extrabold bg-linen text-obsidian hover:bg-obsidian/10 transition">
-                                        Full Bus Family
-                                    </button>
+                                    <button type="button" onclick="setCalcStyle('solo')" id="cStyle-solo" class="c-style-btn py-3 px-2 rounded-2xl text-xs font-extrabold bg-forest text-oat transition">Solo Stranger</button>
+                                    <button type="button" onclick="setCalcStyle('friends')" id="cStyle-friends" class="c-style-btn py-3 px-2 rounded-2xl text-xs font-extrabold bg-linen text-obsidian hover:bg-obsidian/10 transition">Friends (4+)</button>
+                                    <button type="button" onclick="setCalcStyle('family')" id="cStyle-family" class="c-style-btn py-3 px-2 rounded-2xl text-xs font-extrabold bg-linen text-obsidian hover:bg-obsidian/10 transition">Full Bus Family</button>
                                 </div>
                             </div>
-
-                            <!-- Interactive Group Size Slider -->
                             <div id="paxSliderWrap" class="bg-linen/60 p-4 rounded-2xl border border-obsidian/10">
                                 <div class="flex justify-between text-xs font-bold mb-2">
                                     <span class="text-obsidian/70">Number of Travellers:</span>
@@ -682,8 +459,6 @@
                                 </div>
                                 <input type="range" id="paxRange" min="1" max="12" value="1" oninput="updateCalculator()" class="w-full accent-sienna cursor-pointer">
                             </div>
-
-                            <!-- Dynamic Price Output -->
                             <div class="bg-milk rounded-3xl p-5 border border-obsidian/10 shadow-sm">
                                 <div class="flex items-center justify-between">
                                     <span id="calcBadge" class="text-[10px] font-extrabold uppercase tracking-widest text-sienna">All-Inclusive Solo Spot</span>
@@ -694,22 +469,20 @@
                                     <span id="calcPerText" class="text-xs font-semibold text-obsidian/60">total for 1 guest</span>
                                 </div>
                                 <p id="calcPerks" class="text-xs text-obsidian/70 mt-2 leading-relaxed">
-                                    Includes Luxury Traveller transit, handpicked boutique stays, breakfast & dinner, bonfire jams, and trip captain.
+                                    Includes Luxury Traveller transit, handpicked boutique stays, breakfast &amp; dinner, bonfire jams, and trip captain.
                                 </p>
                                 <button onclick="bookCalculatedPlan()" class="mt-4 w-full bg-sienna hover:bg-obsidian text-white font-bold py-4 rounded-2xl text-xs uppercase tracking-widest transition shadow-lg flex items-center justify-center gap-2">
-                                    <span>Lock This Quote & Get Itinerary</span>
+                                    <span>Lock This Quote &amp; Get Itinerary</span>
                                     <i class="ph-bold ph-arrow-up-right text-base"></i>
                                 </button>
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- Polaroid Scrapbook Wall & Verified Reviews -->
     <section id="polaroid-wall" class="py-20 lg:py-28 border-b border-obsidian/10 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal-up">
@@ -722,38 +495,36 @@
                         Dekhiye humare solo strangers, friend squads aur families ne humari Luxury Traveller me kaisa mehsoos kiya.
                     </p>
                 </div>
-
                 <button onclick="toggleReviewModal(true)" class="self-start md:self-auto bg-obsidian hover:bg-sienna text-oat font-bold px-6 py-3.5 rounded-full text-xs uppercase tracking-widest flex items-center gap-2 shadow-md transition">
                     <i class="ph-bold ph-camera-plus text-amber-300 text-base"></i>
                     <span>Add Your Polaroid Review</span>
                 </button>
             </div>
 
-            <!-- Polaroid Photo Strip -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16 reveal-up">
                 <div class="polaroid-card bg-white p-3.5 pb-6 rounded-2xl shadow-xl border border-obsidian/10 transition duration-300">
-                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80" 
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80"
                          onerror="this.src='https://placehold.co/500x400/EFE9DE/161412?text=Manali+Batch'"
                          alt="Manali Batch" class="w-full h-48 object-cover rounded-xl">
                     <p class="font-hand text-2xl text-obsidian font-bold text-center mt-3">"12 Strangers @ Sissu Lake ❄️"</p>
                     <p class="text-[10px] text-center uppercase tracking-widest text-obsidian/50 font-bold">Winter Batch • Manali</p>
                 </div>
                 <div class="polaroid-card bg-white p-3.5 pb-6 rounded-2xl shadow-xl border border-obsidian/10 transition duration-300">
-                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" 
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80"
                          onerror="this.src='https://placehold.co/500x400/EFE9DE/161412?text=Chopta+Trek'"
                          alt="Chopta Batch" class="w-full h-48 object-cover rounded-xl">
                     <p class="font-hand text-2xl text-obsidian font-bold text-center mt-3">"Tungnath Summit Hugs 🏔️"</p>
                     <p class="text-[10px] text-center uppercase tracking-widest text-obsidian/50 font-bold">Solo + Friends • Chopta</p>
                 </div>
                 <div class="polaroid-card bg-white p-3.5 pb-6 rounded-2xl shadow-xl border border-obsidian/10 transition duration-300">
-                    <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=80" 
+                    <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=80"
                          onerror="this.src='https://placehold.co/500x400/EFE9DE/161412?text=Udaipur+Family'"
                          alt="Udaipur Sunset" class="w-full h-48 object-cover rounded-xl">
                     <p class="font-hand text-2xl text-obsidian font-bold text-center mt-3">"Sharma Family Charter 👑"</p>
                     <p class="text-[10px] text-center uppercase tracking-widest text-obsidian/50 font-bold">Private Bus • Udaipur</p>
                 </div>
                 <div class="polaroid-card bg-white p-3.5 pb-6 rounded-2xl shadow-xl border border-obsidian/10 transition duration-300">
-                    <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=600&q=80" 
+                    <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=600&q=80"
                          onerror="this.src='https://placehold.co/500x400/EFE9DE/161412?text=Spiti+Odyssey'"
                          alt="Spiti Stars" class="w-full h-48 object-cover rounded-xl">
                     <p class="font-hand text-2xl text-obsidian font-bold text-center mt-3">"Postcards from 14,567 ft 📮"</p>
@@ -761,21 +532,16 @@
                 </div>
             </div>
 
-            <!-- Verified Written Guestbook Grid -->
-            <div id="reviewsGrid" class="grid md:grid-cols-3 gap-8 reveal-up">
-                <!-- Populated by JS -->
-            </div>
+            <div id="reviewsGrid" class="grid md:grid-cols-3 gap-8 reveal-up"></div>
         </div>
     </section>
 
-    <!-- Honest Comparison & FAQ Section -->
     <section class="py-20 bg-linen/40 border-b border-obsidian/10">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12 reveal-up">
                 <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-sienna">Clear Doubts Before Boarding</span>
                 <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-obsidian mt-2">Frequently Asked Questions</h2>
             </div>
-
             <div class="space-y-4 reveal-up">
                 <details class="luxury-card rounded-3xl p-6 group cursor-pointer" open>
                     <summary class="font-serif text-xl sm:text-2xl font-bold text-obsidian flex justify-between items-center list-none">
@@ -783,58 +549,47 @@
                         <i class="ph-bold ph-plus text-sienna group-open:rotate-45 transition text-xl"></i>
                     </summary>
                     <p class="text-sm text-obsidian/75 mt-3 leading-relaxed">
-                        Bilkul nahi! Humare har batch me 70% se zyada log akele hi aate hain. Humara Trip Captain boarding ke pehle ghante se hi ice-breaker games, music jamming aur team activities karwata hai. Pehle chai halt tak sab ek-dusre ke best friends ban chuke hote hain.
+                        Bilkul nahi! Humare har batch me 70% se zyada log akele hi aate hain. Humara Trip Captain boarding ke pehle ghante se hi ice-breaker games, music jamming aur team activities karwata hai.
                     </p>
                 </details>
-
                 <details class="luxury-card rounded-3xl p-6 group cursor-pointer">
                     <summary class="font-serif text-xl sm:text-2xl font-bold text-obsidian flex justify-between items-center list-none">
                         <span>2. Aapki khud ki Traveller hone se hume kya fark padta hai?</span>
                         <i class="ph-bold ph-plus text-sienna group-open:rotate-45 transition text-xl"></i>
                     </summary>
                     <p class="text-sm text-obsidian/75 mt-3 leading-relaxed">
-                        Aam travel agencies broker se sasti tempo traveller uthati hain jisme seat tooti hoti hai ya driver rude hota hai. Kyunki yeh <strong>WHY-CATION (Crossroads Travels) ki apni khud ki Luxury Traveller hai</strong>, isme pushback comfort, AC/Heater, studio sound system, curtains aur pahado ke expert captain ki 100% humari guarantee rehti hai.
+                        Kyunki yeh <strong>WHY-CATION (Crossroads Travels) ki apni khud ki Luxury Traveller hai</strong>, isme pushback comfort, AC/Heater, studio sound system, curtains aur pahado ke expert captain ki guarantee rehti hai.
                     </p>
                 </details>
-
                 <details class="luxury-card rounded-3xl p-6 group cursor-pointer">
                     <summary class="font-serif text-xl sm:text-2xl font-bold text-obsidian flex justify-between items-center list-none">
                         <span>3. Kya hum apni Family ya Friends ke liye puri Traveller Private book kar sakte hain?</span>
                         <i class="ph-bold ph-plus text-sienna group-open:rotate-45 transition text-xl"></i>
                     </summary>
                     <p class="text-sm text-obsidian/75 mt-3 leading-relaxed">
-                        Haan! Agar aap 8–12 family members ya friends hain, toh aap humari puri Luxury Traveller ko <strong>Private Charter</strong> par book kar sakte hain. Isme aapke ghar ke darwaze se pickup hoga aur itinerary aapke hisaab se chalegi.
+                        Haan! Agar aap 8–12 family members ya friends hain, toh aap humari puri Luxury Traveller ko <strong>Private Charter</strong> par book kar sakte hain.
                     </p>
                 </details>
             </div>
         </div>
     </section>
 
-    <!-- ============================================================================ -->
-    <!-- 5-COLUMN MAGAZINE MEGA-FOOTER WITH PREMIUM EMAIL CONCIERGE               -->
-    <!-- ============================================================================ -->
     <footer class="bg-oat pt-20 pb-32 text-obsidian border-t border-obsidian/10 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            
-            <!-- Pre-Footer WhatsApp & Email Concierge Dossier Banner -->
             <div class="bg-forest text-oat rounded-[36px] p-8 sm:p-12 mb-16 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8 border border-white/10">
                 <div class="space-y-2 max-w-2xl">
-                    <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-amber-300">2026–27 Expedition Lookbook & Private Desk</span>
-                    <h3 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight">
-                        Get All 4 Route PDFs & Cruiser Videos Instantly.
-                    </h3>
-                    <p class="text-xs sm:text-sm text-oat/75">
-                        Direct day-by-day itinerary, boutique stay photos, and real cabin footage of our 12+1 Luxury Maharaja Traveller via WhatsApp or Official Email.
-                    </p>
+                    <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-amber-300">2026–27 Expedition Lookbook &amp; Private Desk</span>
+                    <h3 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight">Get All 4 Route PDFs &amp; Cruiser Videos Instantly.</h3>
+                    <p class="text-xs sm:text-sm text-oat/75">Direct day-by-day itinerary, boutique stay photos, and real cabin footage via WhatsApp or Official Email.</p>
                 </div>
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full lg:w-auto">
-                    <a href="https://wa.me/919936291692?text=Hi%20Why-Cation!%20Please%20send%20me%20the%204%20Route%20PDF%20Dossiers%20and%20Luxury%20Traveller%20videos." 
+                    <a href="https://wa.me/919936291692?text=Hi%20Why-Cation!%20Please%20send%20me%20the%204%20Route%20PDF%20Dossiers%20and%20Luxury%20Traveller%20videos."
                        target="_blank"
                        class="bg-sienna hover:bg-amber-500 text-white px-7 py-4 rounded-full text-xs font-extrabold uppercase tracking-widest transition shadow-xl flex items-center justify-center gap-2.5">
                         <i class="ph-fill ph-whatsapp-logo text-xl"></i>
                         <span>WhatsApp Dossier</span>
                     </a>
-                    <a href="mailto:support@whycation.tours?subject=Request%20for%202026%20Expedition%20Dossier%20%26%20Tariff&body=Hi%20WHY-CATION%20Concierge%20Team%2C%0A%0APlease%20share%20the%20itinerary%20PDFs%20and%20upcoming%20batch%20details%20for%3A%0A-%20Preferred%20Route%3A%20%0A-%20Travel%20Mode%20(Solo%20%2F%20Friends%20%2F%20Family%20Charter)%3A%20%0A-%20Preferred%20Dates%3A%20%0A%0AThank%20you!" 
+                    <a href="mailto:support@whycation.tours?subject=Request%20for%202026%20Expedition%20Dossier%20%26%20Tariff"
                        class="bg-white/10 hover:bg-white hover:text-obsidian text-oat border border-white/20 px-7 py-4 rounded-full text-xs font-extrabold uppercase tracking-widest transition flex items-center justify-center gap-2.5 backdrop-blur-md">
                         <i class="ph-fill ph-envelope-open text-lg text-amber-300"></i>
                         <span>Email Concierge</span>
@@ -842,29 +597,16 @@
                 </div>
             </div>
 
-            <!-- 5-Column Architectural Footer Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-obsidian/10">
-                
-                <!-- Col 1: Brand Identity (4 cols) -->
                 <div class="lg:col-span-4 space-y-4">
-                    <div class="flex items-center gap-3">
-                        <span class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-obsidian">
-                            WHY-CATION <span class="italic font-normal text-sienna text-2xl">by Crossroads</span>
-                        </span>
-                    </div>
-                    <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-sienna">
-                        STRANGERS TODAY. STORIES FOREVER.
-                    </p>
+                    <span class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-obsidian">
+                        WHY-CATION <span class="italic font-normal text-sienna text-2xl">by Crossroads</span>
+                    </span>
+                    <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-sienna">STRANGERS TODAY. STORIES FOREVER.</p>
                     <p class="text-sm text-obsidian/70 leading-relaxed max-w-sm">
-                        India’s premier overland travel collective with our own in-house 12+1 Luxury Maharaja Tempo Traveller. Crafted for solo strangers, friend squads, and private families across 4 iconic domestic circuits.
+                        India’s premier overland travel collective with our own in-house 12+1 Luxury Maharaja Tempo Traveller.
                     </p>
-                    <div class="flex flex-wrap gap-2 pt-1 text-[11px] font-extrabold text-forest">
-                        <span class="px-3.5 py-1.5 rounded-full bg-linen">✓ 100% Own Luxury Fleet</span>
-                        <span class="px-3.5 py-1.5 rounded-full bg-linen">✓ Verified Female Safe</span>
-                    </div>
                 </div>
-
-                <!-- Col 2: 4 Signature Editions (3 cols) -->
                 <div class="lg:col-span-3 space-y-2.5 text-sm">
                     <p class="text-xs font-extrabold uppercase tracking-widest text-sienna mb-3">Our 4 Signature Editions</p>
                     <p onclick="openItineraryModal('manali')" class="cursor-pointer hover:text-sienna transition font-medium">01. Manali • Old Kasol • Sissu Snow</p>
@@ -872,8 +614,6 @@
                     <p onclick="openItineraryModal('udaipur')" class="cursor-pointer hover:text-sienna transition font-medium">03. Udaipur • Kumbhalgarh • Mt. Abu</p>
                     <p onclick="openItineraryModal('spiti')" class="cursor-pointer hover:text-sienna transition font-medium">04. Spiti Valley • Chandratal Lake</p>
                 </div>
-
-                <!-- Col 3: Travel Styles & Policies (2 cols) -->
                 <div class="lg:col-span-2 space-y-2.5 text-sm">
                     <p class="text-xs font-extrabold uppercase tracking-widest text-sienna mb-3">Travel Modes</p>
                     <a href="#four-editions" class="block hover:text-sienna transition font-medium">Solo Stranger Batches</a>
@@ -881,30 +621,19 @@
                     <a href="#cruiser-hotspots" class="block hover:text-sienna transition font-medium">Friends Trio (8% Off)</a>
                     <a href="#cruiser-hotspots" class="block hover:text-sienna transition font-medium">Family Bus Charter</a>
                 </div>
-
-                <!-- Col 4: Direct Captain & Official Email Desk (3 cols) -->
                 <div class="lg:col-span-3 space-y-3 text-sm">
-                    <p class="text-xs font-extrabold uppercase tracking-widest text-sienna mb-2">Direct Captain & Email Desk</p>
+                    <p class="text-xs font-extrabold uppercase tracking-widest text-sienna mb-2">Direct Captain &amp; Email Desk</p>
                     <a href="https://wa.me/919936291692" target="_blank" class="font-serif text-3xl font-bold text-obsidian hover:text-sienna transition block">+91 99362 91692</a>
-                    
-                    <!-- Premium Official Email Card -->
-                    <div class="p-3 rounded-2xl bg-milk border border-obsidian/10 shadow-sm flex items-center justify-between gap-2 group hover:border-sienna/40 transition">
-                        <a href="mailto:support@whycation.tours?subject=Trip%20Inquiry%20%E2%80%94%20WHY-CATION" class="flex items-center gap-2 text-xs font-extrabold text-obsidian hover:text-sienna transition truncate">
+                    <div class="p-3 rounded-2xl bg-milk border border-obsidian/10 shadow-sm flex items-center justify-between gap-2">
+                        <a href="mailto:support@whycation.tours" class="flex items-center gap-2 text-xs font-extrabold text-obsidian hover:text-sienna transition truncate">
                             <i class="ph-fill ph-envelope-simple text-sienna text-base shrink-0"></i>
                             <span class="truncate">support@whycation.tours</span>
                         </a>
-                        <button type="button" onclick="copyOfficialEmail()" title="Copy Email Address" class="px-2.5 py-1 rounded-lg bg-linen hover:bg-obsidian hover:text-oat text-[10px] font-extrabold uppercase tracking-wider text-obsidian transition shrink-0">
-                            Copy
-                        </button>
+                        <button type="button" onclick="copyOfficialEmail()" class="px-2.5 py-1 rounded-lg bg-linen hover:bg-obsidian hover:text-oat text-[10px] font-extrabold uppercase tracking-wider text-obsidian transition shrink-0">Copy</button>
                     </div>
-
-                    <p class="text-xs text-forest font-extrabold pt-0.5">✓ 24×7 WhatsApp & Priority Email Desk</p>
-                    <p class="text-xs text-obsidian/60">Boarding Hubs: Delhi NCR, Chandigarh, Haridwar, Jaipur & Doorstep Family Pickup</p>
                 </div>
-
             </div>
 
-            <!-- Bottom Copyright & Editorial Sign-off -->
             <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-obsidian/60">
                 <p>© 2026 WHY-CATION (Crossroads Travels). All Rights Reserved. 100% Own Luxury Fleet.</p>
                 <p class="font-hand text-2xl text-sienna mt-2 sm:mt-0">"Safar khubsurat hai manzil se bhi..."</p>
@@ -912,7 +641,7 @@
         </div>
     </footer>
 
-    <!-- MODAL 1: Interactive 30-Second Vibe Matcher Quiz -->
+    <!-- Modals (Same as original) -->
     <div id="vibeQuizModal" class="fixed inset-0 z-50 hidden bg-obsidian/70 backdrop-blur-sm flex items-center justify-center p-4" data-lenis-prevent>
         <div class="bg-oat max-w-lg w-full rounded-[32px] border border-obsidian/15 p-6 sm:p-9 shadow-2xl">
             <div class="flex justify-between items-center mb-6">
@@ -922,42 +651,27 @@
                 </div>
                 <button onclick="closeVibeQuiz()" class="w-10 h-10 rounded-full bg-linen flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
             </div>
-
             <div class="space-y-4">
-                <p class="text-xs font-bold uppercase tracking-wider text-obsidian/60">What kind of mood are you craving right now?</p>
-                <button onclick="recommendRoute('manali')" class="w-full text-left p-4 rounded-2xl bg-milk hover:bg-forest hover:text-oat border border-obsidian/10 transition flex items-center justify-between group">
-                    <div>
-                        <span class="font-bold text-sm block">❄️ Snow Peaks, Riverside Cafes & Bonfire Jamming</span>
-                        <span class="text-xs opacity-70">Best for First-Time Solo Strangers & Friends</span>
-                    </div>
+                <button onclick="recommendRoute('manali')" class="w-full text-left p-4 rounded-2xl bg-milk hover:bg-forest hover:text-oat border border-obsidian/10 transition flex items-center justify-between">
+                    <div><span class="font-bold text-sm block">❄️ Snow Peaks, Riverside Cafes &amp; Bonfire Jamming</span><span class="text-xs opacity-70">Best for First-Time Solo Strangers &amp; Friends</span></div>
                     <i class="ph-bold ph-caret-right"></i>
                 </button>
-                <button onclick="recommendRoute('rishikesh')" class="w-full text-left p-4 rounded-2xl bg-milk hover:bg-forest hover:text-oat border border-obsidian/10 transition flex items-center justify-between group">
-                    <div>
-                        <span class="font-bold text-sm block">🌊 White-Water Rafting & Short Himalayan Summit Trek</span>
-                        <span class="text-xs opacity-70">Best 4-Day Weekend Reset</span>
-                    </div>
+                <button onclick="recommendRoute('rishikesh')" class="w-full text-left p-4 rounded-2xl bg-milk hover:bg-forest hover:text-oat border border-obsidian/10 transition flex items-center justify-between">
+                    <div><span class="font-bold text-sm block">🌊 White-Water Rafting &amp; Short Himalayan Summit Trek</span><span class="text-xs opacity-70">Best 4-Day Weekend Reset</span></div>
                     <i class="ph-bold ph-caret-right"></i>
                 </button>
-                <button onclick="recommendRoute('udaipur')" class="w-full text-left p-4 rounded-2xl bg-milk hover:bg-forest hover:text-oat border border-obsidian/10 transition flex items-center justify-between group">
-                    <div>
-                        <span class="font-bold text-sm block">👑 Sunset Lakes, Royal Forts & Heritage Comfort</span>
-                        <span class="text-xs opacity-70">Best for Families, Couples & Chill Groups</span>
-                    </div>
+                <button onclick="recommendRoute('udaipur')" class="w-full text-left p-4 rounded-2xl bg-milk hover:bg-forest hover:text-oat border border-obsidian/10 transition flex items-center justify-between">
+                    <div><span class="font-bold text-sm block">👑 Sunset Lakes, Royal Forts &amp; Heritage Comfort</span><span class="text-xs opacity-70">Best for Families, Couples &amp; Chill Groups</span></div>
                     <i class="ph-bold ph-caret-right"></i>
                 </button>
-                <button onclick="recommendRoute('spiti')" class="w-full text-left p-4 rounded-2xl bg-milk hover:bg-forest hover:text-oat border border-obsidian/10 transition flex items-center justify-between group">
-                    <div>
-                        <span class="font-bold text-sm block">🌌 High-Altitude Monasteries & Milky Way Stargazing</span>
-                        <span class="text-xs opacity-70">The Ultimate 7-Day Bucket-List Adventure</span>
-                    </div>
+                <button onclick="recommendRoute('spiti')" class="w-full text-left p-4 rounded-2xl bg-milk hover:bg-forest hover:text-oat border border-obsidian/10 transition flex items-center justify-between">
+                    <div><span class="font-bold text-sm block">🌌 High-Altitude Monasteries &amp; Milky Way Stargazing</span><span class="text-xs opacity-70">The Ultimate 7-Day Bucket-List Adventure</span></div>
                     <i class="ph-bold ph-caret-right"></i>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL 2: Upgraded Multi-Tab Expedition Dossier Drawer -->
     <div id="itineraryModal" class="fixed inset-0 z-50 hidden bg-obsidian/70 backdrop-blur-sm flex items-center justify-center p-4" data-lenis-prevent>
         <div class="bg-oat max-w-2xl w-full rounded-[32px] border border-obsidian/15 p-6 sm:p-10 max-h-[88vh] overflow-y-auto shadow-2xl">
             <div class="flex justify-between items-start gap-4 border-b border-obsidian/10 pb-5">
@@ -965,47 +679,33 @@
                     <span id="itinSubtitle" class="text-xs font-extrabold uppercase tracking-widest text-sienna">Expedition Blueprint</span>
                     <h3 id="itinTitle" class="font-serif text-3xl sm:text-4xl font-bold text-obsidian mt-1">Route Name</h3>
                 </div>
-                <button onclick="closeItineraryModal()" class="w-10 h-10 rounded-full bg-linen hover:bg-sienna hover:text-white transition flex items-center justify-center">
-                    <i class="ph-bold ph-x"></i>
-                </button>
+                <button onclick="closeItineraryModal()" class="w-10 h-10 rounded-full bg-linen hover:bg-sienna hover:text-white transition flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
             </div>
-
-            <!-- Multi-Tab Dossier Switcher -->
             <div class="flex flex-wrap gap-2 mt-5">
                 <button onclick="switchModalTab('days')" id="mTab-days" class="px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-forest text-oat transition">Day-by-Day Plan</button>
-                <button onclick="switchModalTab('inclusions')" id="mTab-inclusions" class="px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-linen text-obsidian hover:bg-sienna hover:text-white transition">Stays & Inclusions</button>
+                <button onclick="switchModalTab('inclusions')" id="mTab-inclusions" class="px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-linen text-obsidian hover:bg-sienna hover:text-white transition">Stays &amp; Inclusions</button>
                 <button onclick="switchModalTab('packing')" id="mTab-packing" class="px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-linen text-obsidian hover:bg-sienna hover:text-white transition">Packing Checklist</button>
             </div>
-
-            <div id="itinDaysContainer" class="space-y-3.5 my-6">
-                <!-- Populated dynamically -->
-            </div>
-
+            <div id="itinDaysContainer" class="space-y-3.5 my-6"></div>
             <div class="bg-linen p-5 rounded-2xl flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <p class="text-xs font-extrabold text-forest uppercase tracking-wider">✓ Own Luxury Traveller Included</p>
-                    <p class="text-xs text-obsidian/70">Boutique Stays • Breakfast & Dinner • Bonfire • Captain</p>
+                    <p class="text-xs text-obsidian/70">Boutique Stays • Breakfast &amp; Dinner • Bonfire • Captain</p>
                 </div>
-                <button id="itinBookBtn" class="bg-obsidian hover:bg-sienna text-oat px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest transition">
-                    Reserve Spot on This Route
-                </button>
+                <button id="itinBookBtn" class="bg-obsidian hover:bg-sienna text-oat px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest transition">Reserve Spot on This Route</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL 3: Direct Booking / Invite Drawer (WhatsApp + BookMyShow + Official Email Concierge) -->
     <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-obsidian/70 backdrop-blur-sm flex items-center justify-center p-4" data-lenis-prevent>
         <div class="bg-oat max-w-lg w-full rounded-[32px] border border-obsidian/15 p-6 sm:p-9 shadow-2xl">
             <div class="flex justify-between items-center mb-6">
                 <div>
-                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-sienna">Creator Invite & Event Reservation</span>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-sienna">Event Pass &amp; Trip Reservation</span>
                     <h3 class="font-serif text-3xl font-bold text-obsidian">Board With WHY-CATION</h3>
                 </div>
-                <button onclick="closeBookingDrawer()" class="w-10 h-10 rounded-full bg-linen flex items-center justify-center">
-                    <i class="ph-bold ph-x"></i>
-                </button>
+                <button onclick="closeBookingDrawer()" class="w-10 h-10 rounded-full bg-linen flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
             </div>
-
             <form onsubmit="submitBookingForm(event)" class="space-y-4 text-sm">
                 <div>
                     <label class="block text-xs font-extrabold uppercase tracking-wider text-obsidian/70 mb-1">Selected Event / Route / Quote</label>
@@ -1025,9 +725,9 @@
                     <div>
                         <label class="block text-xs font-extrabold uppercase tracking-wider text-obsidian/70 mb-1">Pass / Invite Mode</label>
                         <select id="bookJoinType" class="w-full bg-milk border border-obsidian/15 rounded-xl px-3 py-3 text-obsidian font-semibold">
-                            <option value="Female Creator — Free Entry (DM CREATOR)">Female Creator — Free Entry (DM CREATOR)</option>
-                            <option value="Single Pass — ₹2,950 (19 Dec Lucknow)">Single Pass — ₹2,950 (19 Dec Lucknow)</option>
-                            <option value="Couple Pass — ₹4,950 (19 Dec Lucknow)">Couple Pass — ₹4,950 (19 Dec Lucknow)</option>
+                            <option value="Single Pass (31 Dec Baithak-E-Ghazal)">Single Pass (31 Dec Baithak-E-Ghazal)</option>
+                            <option value="Couple Pass (31 Dec Baithak-E-Ghazal)">Couple Pass (31 Dec Baithak-E-Ghazal)</option>
+                            <option value="VIP Table Reservation (31 Dec)">VIP Table Reservation (31 Dec)</option>
                             <option value="Solo Stranger (1 Spot)">Solo Stranger (1 Spot)</option>
                             <option value="Friends Trio / Squad (3-6 Spots)">Friends Trio / Squad (3-6 Spots)</option>
                             <option value="Full Family Private Traveller Charter">Full Family Private Traveller Charter</option>
@@ -1036,7 +736,7 @@
                     <div>
                         <label class="block text-xs font-extrabold uppercase tracking-wider text-obsidian/70 mb-1">Preferred Date / Batch</label>
                         <select id="bookBatchTime" class="w-full bg-milk border border-obsidian/15 rounded-xl px-3 py-3 text-obsidian font-semibold">
-                            <option value="Sat, 19 Dec 2026 • 7:00 PM Onwards">Sat, 19 Dec 2026 • 7:00 PM Onwards</option>
+                            <option value="Thu, 31 Dec 2026 • 7:00 PM Onwards">Thu, 31 Dec 2026 • 7:00 PM Onwards</option>
                             <option value="This Friday Evening Batch">This Friday Evening Batch</option>
                             <option value="Next Weekend Batch">Next Weekend Batch</option>
                             <option value="Dec Christmas / New Year Batch">Dec Christmas / New Year Batch</option>
@@ -1049,8 +749,7 @@
                         <i class="ph-fill ph-whatsapp-logo text-lg"></i>
                         <span>Send via WhatsApp (+91 99362 91692)</span>
                     </button>
-                    <a href="https://in.bookmyshow.com" target="_blank" rel="noopener noreferrer"
-                       class="w-full bg-obsidian hover:bg-sienna text-white font-bold py-3.5 rounded-xl text-xs tracking-wide transition flex items-center justify-center gap-2">
+                    <a href="https://in.bookmyshow.com" target="_blank" rel="noopener noreferrer" class="w-full bg-obsidian hover:bg-sienna text-white font-bold py-3.5 rounded-xl text-xs tracking-wide transition flex items-center justify-center gap-2">
                         <span>Book Online on</span>
                         <span class="font-black text-sm">book<span class="bg-bms text-white px-1 rounded mx-0.5 italic">my</span>show</span>
                     </a>
@@ -1063,7 +762,6 @@
         </div>
     </div>
 
-    <!-- MODAL 4: Write a Review Modal -->
     <div id="reviewModal" class="fixed inset-0 z-50 hidden bg-obsidian/70 backdrop-blur-sm flex items-center justify-center p-4" data-lenis-prevent>
         <div class="bg-oat max-w-md w-full rounded-[32px] border border-obsidian/15 p-6 sm:p-8 shadow-2xl">
             <div class="flex justify-between items-center mb-4">
@@ -1071,10 +769,10 @@
                 <button onclick="toggleReviewModal(false)" class="w-9 h-9 rounded-full bg-linen flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
             </div>
             <form onsubmit="submitNewReview(event)" class="space-y-3.5 text-sm">
-                <input type="text" id="revAuthor" required placeholder="Your Name & Age (e.g., Riya Sen, 26)" class="w-full bg-milk border border-obsidian/15 rounded-xl px-4 py-3 text-obsidian">
+                <input type="text" id="revAuthor" required placeholder="Your Name &amp; Age (e.g., Riya Sen, 26)" class="w-full bg-milk border border-obsidian/15 rounded-xl px-4 py-3 text-obsidian">
                 <select id="revTrip" class="w-full bg-milk border border-obsidian/15 rounded-xl px-4 py-3 text-obsidian font-semibold">
-                    <option value="19 Dec Creator Night • Lucknow">19 Dec Creator Night • Lucknow</option>
-                    <option value="Solo Stranger • Manali & Sissu">Solo Stranger • Manali & Sissu</option>
+                    <option value="31 Dec Baithak-E-Ghazal • NYE">31 Dec Baithak-E-Ghazal • NYE</option>
+                    <option value="Solo Stranger • Manali &amp; Sissu">Solo Stranger • Manali &amp; Sissu</option>
                     <option value="Solo Stranger • Spiti Valley">Solo Stranger • Spiti Valley</option>
                     <option value="Friends Group • Rishikesh Chopta">Friends Group • Rishikesh Chopta</option>
                     <option value="Family Private Charter • Udaipur">Family Private Charter • Udaipur</option>
@@ -1085,7 +783,6 @@
         </div>
     </div>
 
-    <!-- Toast Notification -->
     <div id="luxuryToast" class="fixed top-24 right-6 z-50 hidden bg-obsidian text-oat px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3.5 max-w-sm border border-white/15">
         <i class="ph-fill ph-seal-check text-2xl text-amber-300"></i>
         <div>
@@ -1095,22 +792,13 @@
     </div>
 
     <script>
-        // 1. Initialize Lenis Smooth Inertia Scroll
         let lenis;
         if (typeof Lenis !== 'undefined') {
-            lenis = new Lenis({
-                duration: 1.25,
-                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                smoothWheel: true
-            });
-            function raf(time) {
-                lenis.raf(time);
-                requestAnimationFrame(raf);
-            }
+            lenis = new Lenis({ duration: 1.25, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+            function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
             requestAnimationFrame(raf);
         }
 
-        // Smooth scroll for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 const targetId = this.getAttribute('href');
@@ -1125,7 +813,6 @@
             });
         });
 
-        // Scroll Progress Bar Listener
         window.addEventListener('scroll', () => {
             const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
             const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -1133,46 +820,16 @@
             document.getElementById('scrollProgress').style.transform = `scaleX(${scrolled})`;
         });
 
-        // Copy Official Email Helper
         function copyOfficialEmail() {
             navigator.clipboard.writeText('support@whycation.tours');
             showLuxuryToast('Email Address Copied!', 'support@whycation.tours copied to clipboard.');
         }
 
-        // 2. 24-Hours Vibe Moments Data
         const vibeMoments = [
-            {
-                badge: '📍 Boarding Point • Scented Warm Cabin',
-                time: 'Hour 01 • Breaking The Ice',
-                title: '"Shuru ke 20 minute sab shant hote hain, phir..."',
-                desc: 'Jaise hi aap humari Luxury Traveller me kadam rakhte hain, warm ambient lights aur coffee ki khushboo aapka darr khatam kar deti hai. Humara Trip Captain bina kisi awkwardness ke "2 Truths & 1 Lie" aur travel bingo shuru karwata hai — aur toll cross karne se pehle hi poori bus has rahi hoti hai.',
-                perks: 'Welcome Kit • Hydration Bar • Ice-Breaker Cards',
-                image: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=85'
-            },
-            {
-                badge: '📍 Murthal / Foothill Highway Halt • 01:30 AM',
-                time: 'Midnight • Kulhad Chai & Jamming',
-                title: '"90s Bollywood vs Indie Acoustic Wars"',
-                desc: 'Pahado ki thandi hawa shuru hote hi hum ek iconic foothill dhaba par garma-garam kulhad chai aur parathe ke liye rukte hain. Wapas Traveller me baith kar studio-tuned sound system par antakshari aur late-night jamming chalti hai.',
-                perks: 'Studio Cabin Audio • Recliner Blankets • Chai Halt',
-                image: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85'
-            },
-            {
-                badge: '📍 Secret Mountain Viewpoint • 04:30 PM',
-                time: 'Day 02 & 03 • Shared Sunsets',
-                title: '"Koi akela nahi chalta, har kisi ke pass 11 dost hote hain"',
-                desc: 'Chahe Sissu waterfall ho, Tungnath ki choti ho ya Udaipur ki Pichola jheel — hum bheed-bhaad wale tourist points se hatkar secret cafes aur sunset trails par jate hain. Aapki candid photos lene ke liye 11 naye dost hamesha taiyaar rehte hain!',
-                perks: 'Polaroid Group Photos • Hidden Cafes • Zero Rush Pace',
-                image: 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1000&q=85'
-            },
-            {
-                badge: '📍 Boutique Mountain Camp • 11:00 PM',
-                time: 'Final Night • Under A Billion Stars',
-                title: '"Strangers on Friday. Family by Monday."',
-                desc: 'Pahado ki thand me jalte hue bonfire ke charo taraf baith kar jab zindagi ki kahaniyan aur sapne share hote hain, tab samajh aata hai ki WHY-CATION sirf ek trip nahi, ek therapy hai.',
-                perks: 'Private Bonfire • Acoustic Guitar • Lifelong Tribe',
-                image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85'
-            }
+            { badge: '📍 Boarding Point • Scented Warm Cabin', time: 'Hour 01 • Breaking The Ice', title: '"Shuru ke 20 minute sab shant hote hain, phir..."', desc: 'Jaise hi aap humari Luxury Traveller me kadam rakhte hain, warm ambient lights aur coffee ki khushboo aapka darr khatam kar deti hai. Humara Trip Captain bina kisi awkwardness ke "2 Truths & 1 Lie" aur travel bingo shuru karwata hai — aur toll cross karne se pehle hi poori bus has rahi hoti hai.', perks: 'Welcome Kit • Hydration Bar • Ice-Breaker Cards', image: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=85' },
+            { badge: '📍 Murthal / Foothill Highway Halt • 01:30 AM', time: 'Midnight • Kulhad Chai & Jamming', title: '"90s Bollywood vs Indie Acoustic Wars"', desc: 'Pahado ki thandi hawa shuru hote hi hum ek iconic foothill dhaba par garma-garam kulhad chai aur parathe ke liye rukte hain. Wapas Traveller me baith kar studio-tuned sound system par antakshari aur late-night jamming chalti hai.', perks: 'Studio Cabin Audio • Recliner Blankets • Chai Halt', image: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85' },
+            { badge: '📍 Secret Mountain Viewpoint • 04:30 PM', time: 'Day 02 & 03 • Shared Sunsets', title: '"Koi akela nahi chalta, har kisi ke pass 11 dost hote hain"', desc: 'Chahe Sissu waterfall ho, Tungnath ki choti ho ya Udaipur ki Pichola jheel — hum bheed-bhaad wale tourist points se hatkar secret cafes aur sunset trails par jate hain.', perks: 'Polaroid Group Photos • Hidden Cafes • Zero Rush Pace', image: 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1000&q=85' },
+            { badge: '📍 Boutique Mountain Camp • 11:00 PM', time: 'Final Night • Under A Billion Stars', title: '"Strangers on Friday. Family by Monday."', desc: 'Pahado ki thand me jalte hue bonfire ke charo taraf baith kar jab zindagi ki kahaniyan aur sapne share hote hain, tab samajh aata hai ki WHY-CATION sirf ek trip nahi, ek therapy hai.', perks: 'Private Bonfire • Acoustic Guitar • Lifelong Tribe', image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85' }
         ];
 
         function switchVibeMoment(idx) {
@@ -1183,205 +840,54 @@
             document.getElementById('vibeStageTitle').innerText = m.title;
             document.getElementById('vibeStageDesc').innerText = m.desc;
             document.getElementById('vibeStagePerks').innerText = m.perks;
-
             document.querySelectorAll('.vibe-tab').forEach((btn, i) => {
-                if (i === idx) {
-                    btn.className = 'vibe-tab text-left p-5 rounded-3xl bg-obsidian text-oat transition shadow-lg';
-                } else {
-                    btn.className = 'vibe-tab text-left p-5 rounded-3xl bg-milk hover:bg-linen text-obsidian border border-obsidian/10 transition';
-                }
+                btn.className = (i === idx)
+                    ? 'vibe-tab text-left p-5 rounded-3xl bg-obsidian text-oat transition shadow-lg'
+                    : 'vibe-tab text-left p-5 rounded-3xl bg-milk hover:bg-linen text-obsidian border border-obsidian/10 transition';
             });
         }
 
-        // 3. The 4 Curated Domestic Expeditions Data
         const fourRoutes = [
-            {
-                id: 'manali',
-                edition: 'EDITION 01 • HIMACHAL OVERLAND',
-                title: 'Manali, Old Kasol & Sissu Snow Valley',
-                tags: ['stranger', 'family'],
-                badge: '#1 Bestseller for Solo Strangers',
-                duration: '5 Days / 4 Nights',
-                soloPrice: '₹11,999',
-                charterPrice: '₹1,12,000',
-                spotsLeft: 'Only 3 Spots Open',
-                batchMix: 'Current Batch: 6 Solo Strangers • 3 Friends • 3 Open',
-                image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=85',
-                summary: 'Cross the iconic Atal Tunnel into Sissu snow peaks, hop riverside cafes in Old Manali & Kasol, and jam around pinewood bonfires.',
-                highlights: ['Atal Tunnel & Sissu', 'Old Manali Cafe Crawl', 'Kasol Parvati River Camp', 'Bonfire & Acoustic Night'],
-                days: [
-                    'Day 01: Evening assembly & boarding our own Luxury Traveller. Ice-breaker bingo, midnight dhaba chai & overnight climb.',
-                    'Day 02: Check into boutique apple-orchard stay in Manali. Explore Hidimba cedar forest & sunset cafe hopping in Old Manali.',
-                    'Day 03: Drive through Atal Tunnel into Lahaul’s Sissu Snow Valley. Snow activities & evening acoustic bonfire session.',
-                    'Day 04: Scenic Parvati Valley drive to Kasol & Manikaran. Riverside luxury camp stay under starlit skies.',
-                    'Day 05: Slow mountain breakfast, Polaroid memory exchange & comfortable recliner journey back home.'
-                ],
-                inclusions: [
-                    'Round-trip transit in our own 12+1 Luxury Maharaja Tempo Traveller (zero broker buses).',
-                    '2 Nights Boutique Mountain View Stay in Manali + 1 Night Riverside Luxury Swiss Camp in Kasol.',
-                    '4 Breakfasts & 4 Dinners + 2 Private Acoustic Bonfire Sessions & Experienced Trip Captain.'
-                ],
-                packing: [
-                    'Heavy down jacket / windproof parka & 2 pairs of thermal inners.',
-                    'Waterproof ankle shoes, woollen socks, UV sunglasses & powerbank.'
-                ]
-            },
-            {
-                id: 'rishikesh',
-                edition: 'EDITION 02 • GARHWAL HIMALAYAS',
-                title: 'Rishikesh Rafting, Chopta & Tungnath Peak',
-                tags: ['stranger', 'family'],
-                badge: 'Ultimate 4-Day Weekend Reset',
-                duration: '4 Days / 3 Nights',
-                soloPrice: '₹8,499',
-                charterPrice: '₹79,000',
-                spotsLeft: '4 Spots Open',
-                batchMix: 'Current Batch: 5 Solo Strangers • 3 Friends • 4 Open',
-                image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=85',
-                summary: 'Conquer 16km white-water rapids on the emerald Ganges, sleep in Alpine meadows at Chopta, and summit Chandrashila at sunrise.',
-                highlights: ['16KM Ganges Rafting', 'Tungnath (Highest Shiva Temple)', 'Chandrashila 360° Sunrise', 'Deoriatal Mirror Lake'],
-                days: [
-                    'Day 01: Late-night boarding in our Luxury Cruiser. Overnight highway jamming and sunrise halt at Devprayag Sangam.',
-                    'Day 02: Short forest walk to Deoriatal Lake and check into Swiss camps amidst Chopta alpine meadows.',
-                    'Day 03: Guided trek to Tungnath & Chandrashila Summit (12,083 ft) for breathtaking views of Nanda Devi.',
-                    'Day 04: Thrilling 16km white-water rafting in Rishikesh, cliff jumping, Beatles Ashram cafe lunch & return.'
-                ],
-                inclusions: [
-                    'Entire journey in our own 12+1 Maharaja Cruiser with pushback loungers.',
-                    '2 Nights Alpine Swiss Camps in Chopta + 16KM Certified Ganga Rafting in Rishikesh.',
-                    '3 Breakfasts, 3 Dinners, Guided Summit Trek, Forest Permits & Bonfire.'
-                ],
-                packing: [
-                    'Good grip trekking shoes, fleece jacket, thermal inner & woollen beanie.',
-                    'Quick-dry t-shirt & shorts for river rafting + torch for sunrise trek.'
-                ]
-            },
-            {
-                id: 'udaipur',
-                edition: 'EDITION 03 • ROYAL MEWAR & HILLS',
-                title: 'Udaipur Lakes, Kumbhalgarh & Mount Abu',
-                tags: ['family', 'stranger'],
-                badge: 'Most Loved by Families & Squads',
-                duration: '4 Days / 3 Nights',
-                soloPrice: '₹10,499',
-                charterPrice: '₹96,000',
-                spotsLeft: 'Open for Batch & Family Charter',
-                batchMix: 'Available for Solo Batch & Full Family Private Bus',
-                image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1000&q=85',
-                summary: 'Sunset boat rides on Lake Pichola, heritage haveli dinners, UNESCO fortress ramparts of Kumbhalgarh, and misty Mount Abu hills.',
-                highlights: ['Lake Pichola Private Boat', 'Bahubali Hills Golden Hour', 'Kumbhalgarh Great Wall', 'Mount Abu Nakki Lake'],
-                days: [
-                    'Day 01: Board our Chauffeur-driven Luxury Traveller with Rajasthani welcome treats and cinema screening on the move.',
-                    'Day 02: Arrival in Udaipur. Boutique heritage stay, City Palace, Gangaur Ghat & private sunset boat cruise on Lake Pichola.',
-                    'Day 03: Drive to the mighty Kumbhalgarh Fort (world’s second-longest wall) and ascend to cool Mount Abu hills.',
-                    'Day 04: Sunrise at Bahubali Hills overlooking Badi Lake, authentic Rajasthani thali & royal ride back.'
-                ],
-                inclusions: [
-                    'Chauffeur-driven round trip in our own 12+1 Luxury Cruiser.',
-                    '2 Nights Boutique Heritage Pool Hotel in Udaipur + 1 Night Resort in Mount Abu.',
-                    'Lake Pichola Sunset Boat Ride, Breakfasts & Royal Rooftop Dinners.'
-                ],
-                packing: [
-                    'Ethnic/fusion outfits for heritage Haveli photoshoots & sunset cruise.',
-                    'Light winter jacket for breezy Mount Abu evenings & walking sneakers.'
-                ]
-            },
-            {
-                id: 'spiti',
-                edition: 'EDITION 04 • THE MIDDLE LAND ODYSSEY',
-                title: 'Spiti Valley, Kaza & Chandratal Moon Lake',
-                tags: ['stranger'],
-                badge: 'Once-In-A-Lifetime Expedition',
-                duration: '7 Days / 6 Nights',
-                soloPrice: '₹18,999',
-                charterPrice: '₹1,68,000',
-                spotsLeft: 'Last 2 Spots Left',
-                batchMix: 'Current Batch: 8 Solo Explorers • 2 Friends • 2 Open',
-                image: 'https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=1000&q=85',
-                summary: 'Cross Kunzum La pass, send a postcard from the world’s highest post office at Hikkim, and camp beside turquoise Chandratal Lake.',
-                highlights: ['Chandratal Moon Lake Camp', 'Key Monastery & Chicham Bridge', 'Hikkim Highest Post Office', 'Kalpa & Kinnaur Cliffs'],
-                days: [
-                    'Day 01-02: Ascend through Shimla and Kinnaur’s dramatic cliffside roads to Kalpa & Nako Lake in our high-torque Traveller.',
-                    'Day 03-04: Enter Spiti Valley. Explore 1000-year-old Tabo Monastery, Key Monastery, and Asia’s highest bridge at Chicham.',
-                    'Day 05: Visit iconic high-altitude villages of Langza (Buddha statue), Komic, and post a letter from Hikkim (14,567 ft).',
-                    'Day 06-07: Cross Kunzum La to camp near the magical Chandratal Lake, returning via Atal Tunnel & Manali.'
-                ],
-                inclusions: [
-                    'High-altitude expedition in our heated 12+1 Luxury Cruiser with Emergency Oxygen Cylinder.',
-                    '6 Nights stays in boutique hotels, authentic homestays & Chandratal camps.',
-                    '6 Breakfasts, 6 Dinners, All Inner-Line Permits & Veteran Spiti Captain.'
-                ],
-                packing: [
-                    '3-layer sub-zero protection (thermals, fleece mid-layer, -15°C down parka).',
-                    'Waterproof gloves, woollen socks, UV sunglasses, thermos flask & cold cream.'
-                ]
-            }
+            { id: 'manali', edition: 'EDITION 01 • HIMACHAL OVERLAND', title: 'Manali, Old Kasol & Sissu Snow Valley', tags: ['stranger', 'family'], badge: '#1 Bestseller for Solo Strangers', duration: '5 Days / 4 Nights', soloPrice: '₹11,999', charterPrice: '₹1,12,000', spotsLeft: 'Only 3 Spots Open', batchMix: 'Current Batch: 6 Solo Strangers • 3 Friends • 3 Open', image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=85', summary: 'Cross the iconic Atal Tunnel into Sissu snow peaks, hop riverside cafes in Old Manali & Kasol, and jam around pinewood bonfires.', highlights: ['Atal Tunnel & Sissu', 'Old Manali Cafe Crawl', 'Kasol Parvati River Camp', 'Bonfire & Acoustic Night'], days: ['Day 01: Evening assembly & boarding our own Luxury Traveller.', 'Day 02: Manali boutique stay & Old Manali cafes.', 'Day 03: Atal Tunnel & Sissu snow.', 'Day 04: Kasol river camp.', 'Day 05: Return journey.'], inclusions: ['Own 12+1 Luxury Traveller', 'Boutique stays', 'Breakfast & Dinner'], packing: ['Thermal wear', 'Waterproof shoes'] },
+            { id: 'rishikesh', edition: 'EDITION 02 • GARHWAL HIMALAYAS', title: 'Rishikesh Rafting, Chopta & Tungnath Peak', tags: ['stranger', 'family'], badge: 'Ultimate 4-Day Weekend Reset', duration: '4 Days / 3 Nights', soloPrice: '₹8,499', charterPrice: '₹79,000', spotsLeft: '4 Spots Open', batchMix: 'Current Batch: 5 Solo Strangers • 3 Friends • 4 Open', image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=85', summary: 'Conquer 16km white-water rapids on the emerald Ganges, sleep in Alpine meadows at Chopta, and summit Chandrashila at sunrise.', highlights: ['16KM Ganges Rafting', 'Tungnath', 'Chandrashila Sunrise', 'Deoriatal Lake'], days: ['Day 01: Board Luxury Cruiser.', 'Day 02: Chopta alpine camps.', 'Day 03: Tungnath & Chandrashila trek.', 'Day 04: Rafting & return.'], inclusions: ['Own Luxury Cruiser', 'Swiss camps', 'Rafting & meals'], packing: ['Trekking shoes', 'Fleece jacket'] },
+            { id: 'udaipur', edition: 'EDITION 03 • ROYAL MEWAR & HILLS', title: 'Udaipur Lakes, Kumbhalgarh & Mount Abu', tags: ['family', 'stranger'], badge: 'Most Loved by Families & Squads', duration: '4 Days / 3 Nights', soloPrice: '₹10,499', charterPrice: '₹96,000', spotsLeft: 'Open for Batch & Family Charter', batchMix: 'Available for Solo Batch & Full Family Private Bus', image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1000&q=85', summary: 'Sunset boat rides on Lake Pichola, heritage haveli dinners, Kumbhalgarh fort, and misty Mount Abu hills.', highlights: ['Lake Pichola Boat', 'Bahubali Hills', 'Kumbhalgarh Fort', 'Mount Abu'], days: ['Day 01: Board Cruiser.', 'Day 02: Udaipur boat ride.', 'Day 03: Kumbhalgarh & Mount Abu.', 'Day 04: Return.'], inclusions: ['Own Luxury Cruiser', 'Heritage stays', 'Boat & meals'], packing: ['Ethnic/fusion wear', 'Sneakers'] },
+            { id: 'spiti', edition: 'EDITION 04 • THE MIDDLE LAND ODYSSEY', title: 'Spiti Valley, Kaza & Chandratal Moon Lake', tags: ['stranger'], badge: 'Once-In-A-Lifetime Expedition', duration: '7 Days / 6 Nights', soloPrice: '₹18,999', charterPrice: '₹1,68,000', spotsLeft: 'Last 2 Spots Left', batchMix: 'Current Batch: 8 Solo Explorers • 2 Friends • 2 Open', image: 'https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=1000&q=85', summary: 'Cross Kunzum La pass, post from Hikkim, and camp beside Chandratal Lake.', highlights: ['Chandratal Camp', 'Key Monastery', 'Hikkim Post Office', 'Kalpa'], days: ['Day 01-02: Kinnaur & Kalpa.', 'Day 03-04: Kaza & Key.', 'Day 05: Langza & Hikkim.', 'Day 06-07: Chandratal & return.'], inclusions: ['Heated Cruiser', 'Permits & oxygen', 'Stays & meals'], packing: ['3-layer winter gear', 'Gloves'] }
         ];
 
         function renderExpeditions(filter = 'all') {
             const grid = document.getElementById('expeditionsGrid');
             const list = filter === 'all' ? fourRoutes : fourRoutes.filter(r => r.tags.includes(filter));
-
             grid.innerHTML = list.map(exp => `
                 <article onmouseenter="toggleCursor(true)" onmouseleave="toggleCursor(false)" class="luxury-card rounded-[36px] overflow-hidden flex flex-col justify-between">
                     <div>
                         <div onclick="openItineraryModal('${exp.id}')" class="relative h-72 sm:h-80 overflow-hidden cursor-pointer">
-                            <img src="${exp.image}" 
-                                 onerror="this.src='https://placehold.co/900x600/EFE9DE/161412?text=${encodeURIComponent(exp.title)}'"
-                                 alt="${exp.title}" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+                            <img src="${exp.image}" alt="${exp.title}" class="w-full h-full object-cover hover:scale-105 transition duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-obsidian/75 via-transparent to-transparent"></div>
                             <div class="absolute top-4 left-4 right-4 flex justify-between items-center">
-                                <span class="bg-oat/95 backdrop-blur-md text-obsidian text-[11px] font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-sm">
-                                    ${exp.badge}
-                                </span>
-                                <span class="bg-sienna text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full shadow-sm">
-                                    ${exp.spotsLeft}
-                                </span>
+                                <span class="bg-oat/95 backdrop-blur-md text-obsidian text-[11px] font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">${exp.badge}</span>
+                                <span class="bg-sienna text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full">${exp.spotsLeft}</span>
                             </div>
                             <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs bg-obsidian/75 backdrop-blur-md px-4 py-2 rounded-full border border-white/15">
-                                <span class="font-semibold flex items-center gap-2">
-                                    <i class="ph-fill ph-users-three text-amber-300"></i>
-                                    ${exp.batchMix}
-                                </span>
+                                <span class="font-semibold flex items-center gap-2"><i class="ph-fill ph-users-three text-amber-300"></i>${exp.batchMix}</span>
                             </div>
                         </div>
-
                         <div class="p-7 sm:p-9">
-                            <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-widest text-sienna">
-                                <span>${exp.edition}</span>
-                                <span>${exp.duration}</span>
-                            </div>
-                            <h3 onclick="openItineraryModal('${exp.id}')" class="font-serif text-3xl sm:text-4xl font-bold text-obsidian mt-2 leading-tight hover:text-sienna cursor-pointer transition">
-                                ${exp.title}
-                            </h3>
+                            <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-widest text-sienna"><span>${exp.edition}</span><span>${exp.duration}</span></div>
+                            <h3 onclick="openItineraryModal('${exp.id}')" class="font-serif text-3xl sm:text-4xl font-bold text-obsidian mt-2 leading-tight hover:text-sienna cursor-pointer transition">${exp.title}</h3>
                             <p class="text-sm text-obsidian/75 mt-3 leading-relaxed">${exp.summary}</p>
-
-                            <div class="flex flex-wrap gap-2 mt-5">
-                                ${exp.highlights.map(h => `
-                                    <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-linen text-obsidian/85">✦ ${h}</span>
-                                `).join('')}
-                            </div>
+                            <div class="flex flex-wrap gap-2 mt-5">${exp.highlights.map(h => `<span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-linen text-obsidian/85">✦ ${h}</span>`).join('')}</div>
                         </div>
                     </div>
-
                     <div class="px-7 pb-7 sm:px-9 sm:pb-9">
                         <div class="pt-6 border-t border-obsidian/10 flex flex-wrap items-center justify-between gap-4">
                             <div>
                                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-obsidian/55 block">Solo / Group Batch Spot</span>
-                                <div class="flex items-baseline gap-1.5">
-                                    <span class="font-serif text-3xl sm:text-4xl font-bold text-obsidian">${exp.soloPrice}</span>
-                                    <span class="text-xs text-obsidian/60 font-semibold">/ person</span>
-                                </div>
+                                <div class="flex items-baseline gap-1.5"><span class="font-serif text-3xl sm:text-4xl font-bold text-obsidian">${exp.soloPrice}</span><span class="text-xs text-obsidian/60 font-semibold">/ person</span></div>
                                 <span class="text-[11px] font-bold text-forest block mt-0.5">Full Family Private Bus Charter: ${exp.charterPrice}</span>
                             </div>
-
                             <div class="flex items-center gap-2.5">
-                                <button onclick="openItineraryModal('${exp.id}')" class="px-5 py-3.5 rounded-full bg-linen hover:bg-obsidian hover:text-white text-obsidian text-xs font-extrabold uppercase tracking-wider transition">
-                                    Full Dossier
-                                </button>
-                                <button onclick="openBookingDrawer('${exp.title}')" class="px-6 py-3.5 rounded-full bg-sienna hover:bg-obsidian text-white text-xs font-extrabold uppercase tracking-wider transition shadow-md">
-                                    Join Batch
-                                </button>
+                                <button onclick="openItineraryModal('${exp.id}')" class="px-5 py-3.5 rounded-full bg-linen hover:bg-obsidian hover:text-white text-obsidian text-xs font-extrabold uppercase tracking-wider transition">Full Dossier</button>
+                                <button onclick="openBookingDrawer('${exp.title}')" class="px-6 py-3.5 rounded-full bg-sienna hover:bg-obsidian text-white text-xs font-extrabold uppercase tracking-wider transition shadow-md">Join Batch</button>
                             </div>
                         </div>
                     </div>
@@ -1391,15 +897,12 @@
 
         function filterTrips(type, btn) {
             renderExpeditions(type);
-            document.querySelectorAll('.trip-filter').forEach(b => {
-                b.className = 'trip-filter px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition';
-            });
+            document.querySelectorAll('.trip-filter').forEach(b => b.className = 'trip-filter px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition');
             btn.className = 'trip-filter px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-forest text-oat transition';
         }
 
-        // Live Batch Calendar Data & Renderer
         const batchSchedules = [
-            { month: 'dec', dates: 'Dec 19, 2026 • 7:00 PM Onwards', route: 'Creator Night & Party • Lucknow', status: 'Free Creator Entry', mix: 'Single ₹2,950 • Couple ₹4,950 • BookMyShow', price: '₹2,950', pill: 'bg-sienna text-white' },
+            { month: 'dec', dates: 'Dec 31, 2026 • 7:00 PM Onwards', route: 'Baithak-E-Ghazal • New Year\'s Eve', status: 'Limited Seating', mix: 'VIP Entry • BookMyShow Live', price: 'VIP Pass', pill: 'bg-sienna text-white' },
             { month: 'dec', dates: 'Dec 24 – Dec 28, 2026', route: 'Christmas Edition: Manali & Sissu', status: 'Last 2 Spots Left', mix: '7 Solo Strangers • 3 Friends Joined', price: '₹12,999', pill: 'bg-sienna text-white' },
             { month: 'dec', dates: 'Dec 29 – Jan 02, 2027', route: 'New Year Eve: Chopta & Rishikesh', status: 'Filling Fast • 3 Left', mix: '6 Solo Strangers • 3 Friends Joined', price: '₹9,999', pill: 'bg-sienna text-white' },
             { month: 'jan', dates: 'Jan 09 – Jan 15, 2027', route: 'Winter Spiti Whiteout Expedition', status: '2 Explorer Seats Left', mix: '8 Solo Explorers • 2 Friends Joined', price: '₹18,999', pill: 'bg-obsidian text-oat' },
@@ -1419,18 +922,11 @@
                             <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${b.pill}">${b.status}</span>
                         </div>
                         <h4 class="font-serif text-2xl font-bold text-obsidian">${b.route}</h4>
-                        <p class="text-xs font-bold text-forest bg-sage/70 px-3 py-1.5 rounded-xl mt-3 inline-block">
-                            👥 ${b.mix}
-                        </p>
+                        <p class="text-xs font-bold text-forest bg-sage/70 px-3 py-1.5 rounded-xl mt-3 inline-block">👥 ${b.mix}</p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-obsidian/10 flex items-center justify-between">
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase text-obsidian/50 block">Starting Pass / Spot</span>
-                            <span class="font-serif text-2xl font-bold text-obsidian">${b.price}</span>
-                        </div>
-                        <button onclick="openBookingDrawer('${b.route} (${b.dates})')" class="bg-obsidian hover:bg-sienna text-oat px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider transition">
-                            Hold Spot
-                        </button>
+                        <div><span class="text-[10px] font-extrabold uppercase text-obsidian/50 block">Starting Pass / Spot</span><span class="font-serif text-2xl font-bold text-obsidian">${b.price}</span></div>
+                        <button onclick="openBookingDrawer('${b.route} (${b.dates})')" class="bg-obsidian hover:bg-sienna text-oat px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider transition">Hold Spot</button>
                     </div>
                 </div>
             `).join('');
@@ -1438,34 +934,15 @@
 
         function filterBatchCalendar(month, btn) {
             renderBatchCalendar(month);
-            document.querySelectorAll('.cal-tab').forEach(b => {
-                b.className = 'cal-tab px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition';
-            });
+            document.querySelectorAll('.cal-tab').forEach(b => b.className = 'cal-tab px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition');
             btn.className = 'cal-tab px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-obsidian text-oat transition';
         }
 
-        // 5. Interactive Hotspots on Our Luxury Traveller
         const hotspotsData = [
-            {
-                tag: 'HOTSPOT 01 • BUSINESS-CLASS COMFORT',
-                title: '180° Maharaja Cloud Loungers',
-                desc: 'Generous legroom, calf-support & fresh hotel-grade warm blankets so 10-hour mountain climbs feel effortless.'
-            },
-            {
-                tag: 'HOTSPOT 02 • ACOUSTIC JAMMING LOUNGE',
-                title: 'Warm Mood Lighting & Studio Sound',
-                desc: 'Custom warm LED cove lighting and surround acoustic speakers built for midnight Spotify battles and unplugged guitar sessions.'
-            },
-            {
-                tag: 'HOTSPOT 03 • ON-BOARD CONCIERGE BAR',
-                title: 'Hydration Cooler, Charging & First-Aid',
-                desc: 'Dedicated fast-charging ports at every row, chilled water & coffee bar, motion-comfort kit, and portable altitude oxygen can.'
-            },
-            {
-                tag: 'HOTSPOT 04 • SAFETY & HILL EXPERTISE',
-                title: 'In-House Hill Captain & Live Family GPS',
-                desc: 'Driven by our own permanent veteran mountain pilot (never a grumpy broker driver) with live GPS tracking link for your parents.'
-            }
+            { tag: 'HOTSPOT 01 • BUSINESS-CLASS COMFORT', title: '180° Maharaja Cloud Loungers', desc: 'Generous legroom, calf-support & fresh hotel-grade warm blankets so 10-hour mountain climbs feel effortless.' },
+            { tag: 'HOTSPOT 02 • ACOUSTIC JAMMING LOUNGE', title: 'Warm Mood Lighting & Studio Sound', desc: 'Custom warm LED cove lighting and surround acoustic speakers built for midnight Spotify battles and unplugged guitar sessions.' },
+            { tag: 'HOTSPOT 03 • ON-BOARD CONCIERGE BAR', title: 'Hydration Cooler, Charging & First-Aid', desc: 'Dedicated fast-charging ports at every row, chilled water & coffee bar, motion-comfort kit, and portable altitude oxygen can.' },
+            { tag: 'HOTSPOT 04 • SAFETY & HILL EXPERTISE', title: 'In-House Hill Captain & Live Family GPS', desc: 'Driven by our own permanent veteran mountain pilot (never a grumpy broker driver) with live GPS tracking link for your parents.' }
         ];
 
         function selectHotspot(index) {
@@ -1475,28 +952,18 @@
             document.getElementById('hsDesc').innerText = h.desc;
         }
 
-        // 6. Instant Trip & Charter Calculator
         let calcStyle = 'solo';
         function setCalcStyle(style) {
             calcStyle = style;
             ['solo', 'friends', 'family'].forEach(s => {
                 const b = document.getElementById(`cStyle-${s}`);
-                b.className = (s === style)
-                    ? 'c-style-btn py-3 px-2 rounded-2xl text-xs font-extrabold bg-forest text-oat transition'
-                    : 'c-style-btn py-3 px-2 rounded-2xl text-xs font-extrabold bg-linen text-obsidian hover:bg-obsidian/10 transition';
+                b.className = (s === style) ? 'c-style-btn py-3 px-2 rounded-2xl text-xs font-extrabold bg-forest text-oat transition' : 'c-style-btn py-3 px-2 rounded-2xl text-xs font-extrabold bg-linen text-obsidian hover:bg-obsidian/10 transition';
             });
-
             const range = document.getElementById('paxRange');
             const sliderWrap = document.getElementById('paxSliderWrap');
-            if (style === 'solo') {
-                range.value = 1;
-                sliderWrap.classList.remove('hidden');
-            } else if (style === 'friends') {
-                range.value = 4;
-                sliderWrap.classList.remove('hidden');
-            } else {
-                sliderWrap.classList.add('hidden');
-            }
+            if (style === 'solo') { range.value = 1; sliderWrap.classList.remove('hidden'); }
+            else if (style === 'friends') { range.value = 4; sliderWrap.classList.remove('hidden'); }
+            else { sliderWrap.classList.add('hidden'); }
             updateCalculator();
         }
 
@@ -1506,14 +973,11 @@
             const soloRate = parseInt(opt.getAttribute('data-solo'));
             const charterRate = parseInt(opt.getAttribute('data-charter'));
             const pax = parseInt(document.getElementById('paxRange').value);
-
             document.getElementById('paxCountDisplay').innerText = pax === 1 ? '1 Solo Guest' : `${pax} Guests`;
-
             const badgeEl = document.getElementById('calcBadge');
             const totalEl = document.getElementById('calcTotal');
             const perTextEl = document.getElementById('calcPerText');
             const perksEl = document.getElementById('calcPerks');
-
             if (calcStyle === 'family') {
                 badgeEl.innerText = 'Full Private Family Luxury Traveller Charter';
                 totalEl.innerText = '₹' + charterRate.toLocaleString('en-IN');
@@ -1521,78 +985,44 @@
                 perksEl.innerText = '100% private vehicle for your family, doorstep pickup, flexible halt timings & premium family suites.';
             } else if (calcStyle === 'friends' || pax >= 4) {
                 const discountedPerHead = Math.round(soloRate * 0.92);
-                const total = discountedPerHead * pax;
+                totalEl.innerText = '₹' + (discountedPerHead * pax).toLocaleString('en-IN');
                 badgeEl.innerText = 'Friends Squad Privilege (8% Group Discount Applied)';
-                totalEl.innerText = '₹' + total.toLocaleString('en-IN');
                 perTextEl.innerText = `total for ${pax} friends (₹${discountedPerHead.toLocaleString('en-IN')}/person)`;
                 perksEl.innerText = 'Includes Own Luxury Traveller, Boutique Stays, Meals, Bonfire & Trip Host.';
             } else {
-                const total = soloRate * pax;
+                totalEl.innerText = '₹' + (soloRate * pax).toLocaleString('en-IN');
                 badgeEl.innerText = 'Solo Stranger All-Inclusive Pass';
-                totalEl.innerText = '₹' + total.toLocaleString('en-IN');
                 perTextEl.innerText = pax === 1 ? 'for 1 solo spot' : `total for ${pax} spots`;
                 perksEl.innerText = 'Age-matched verified batch, Own Luxury Traveller, Boutique Stays, Meals & Bonfire.';
             }
         }
 
-        function bookCalculatedPlan() {
-            const route = document.getElementById('calcRoute').value;
-            const price = document.getElementById('calcTotal').innerText;
-            openBookingDrawer(`${route} — ${calcStyle.toUpperCase()} (${price})`);
-        }
+        function bookCalculatedPlan() { openBookingDrawer(`${document.getElementById('calcRoute').value} — ${calcStyle.toUpperCase()} (${document.getElementById('calcTotal').innerText})`); }
 
-        // 7. Verified Guestbook Reviews
         const reviewsList = [
-            {
-                author: 'Aarushi Khanna, 25 • South Delhi',
-                trip: 'Solo Stranger • Manali & Sissu',
-                quote: 'Mere sare dosto ne last moment ditch kar diya tha. Maine darte-darte WHY-CATION ka solo batch join kiya. Inki khud ki Luxury Traveller itni royal aur clean thi, aur pehle hi ghante me hum 12 strangers aise ghul-mil gaye jaise college ke dost hon!'
-            },
-            {
-                author: 'Alex Will & Squad • Gurgaon',
-                trip: 'Friends Group • Rishikesh Chopta',
-                quote: 'Pahado me khud gaadi chala kar thakne se 100 guna behtar hai inki Luxury Traveller me jana. Raat bhar cabin me acoustic jamming hui, driver bhaiya super polite the aur Tungnath trek par humari poori gang ban gayi.'
-            },
-            {
-                author: 'Rajeshwari Singhania & Family (11 Pax) • Jaipur',
-                trip: 'Family Private Charter • Udaipur',
-                quote: 'Humne apni family ke liye inki puri Luxury Traveller charter ki thi. Kyunki gaadi inki apni hai (broker ki nahi), andar ki cleanliness, curtains, legroom aur hotels bilkul 5-star standard ke the. Parents bahut khush hue!'
-            }
+            { author: 'Aarushi Khanna, 25 • South Delhi', trip: 'Solo Stranger • Manali & Sissu', quote: 'Mere sare dosto ne last moment ditch kar diya tha. Maine darte-darte WHY-CATION ka solo batch join kiya. Inki khud ki Luxury Traveller itni royal aur clean thi!' },
+            { author: 'Alex Will & Squad • Gurgaon', trip: 'Friends Group • Rishikesh Chopta', quote: 'Raat bhar cabin me acoustic jamming hui, driver bhaiya super polite the aur Tungnath trek par humari poori gang ban gayi.' },
+            { author: 'Rajeshwari Singhania & Family (11 Pax) • Jaipur', trip: 'Family Private Charter • Udaipur', quote: 'Humne apni family ke liye inki puri Luxury Traveller charter ki thi. Parents bahut khush hue!' }
         ];
 
         function renderReviews() {
-            const grid = document.getElementById('reviewsGrid');
-            grid.innerHTML = reviewsList.map(r => `
+            document.getElementById('reviewsGrid').innerHTML = reviewsList.map(r => `
                 <div class="luxury-card rounded-[32px] p-8 flex flex-col justify-between bg-milk">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-linen text-forest">${r.trip}</span>
-                            <span class="text-sienna text-sm">★★★★★</span>
-                        </div>
+                        <div class="flex items-center justify-between mb-4"><span class="text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-linen text-forest">${r.trip}</span><span class="text-sienna text-sm">★★★★★</span></div>
                         <p class="font-serif italic text-xl sm:text-2xl text-obsidian leading-relaxed">"${r.quote}"</p>
                     </div>
                     <div class="pt-5 mt-6 border-t border-obsidian/10 flex items-center justify-between">
-                        <div>
-                            <h5 class="text-xs font-extrabold uppercase tracking-wider text-obsidian">${r.author}</h5>
-                            <span class="text-[11px] text-forest font-bold">✓ Verified WHY-CATION Traveller</span>
-                        </div>
+                        <div><h5 class="text-xs font-extrabold uppercase tracking-wider text-obsidian">${r.author}</h5><span class="text-[11px] text-forest font-bold">✓ Verified WHY-CATION Traveller</span></div>
                         <i class="ph-duotone ph-seal-check text-2xl text-sienna"></i>
                     </div>
                 </div>
             `).join('');
         }
 
-        // 8. Modals & Multi-Tab Dossier Controls
-        function openVibeQuiz() {
-            document.getElementById('vibeQuizModal').classList.remove('hidden');
-        }
-        function closeVibeQuiz() {
-            document.getElementById('vibeQuizModal').classList.add('hidden');
-        }
-        function recommendRoute(routeId) {
-            closeVibeQuiz();
-            openItineraryModal(routeId);
-        }
+        function openVibeQuiz() { document.getElementById('vibeQuizModal').classList.remove('hidden'); }
+        function closeVibeQuiz() { document.getElementById('vibeQuizModal').classList.add('hidden'); }
+        function recommendRoute(routeId) { closeVibeQuiz(); openItineraryModal(routeId); }
 
         let currentModalRoute = null;
         function openItineraryModal(id) {
@@ -1602,57 +1032,23 @@
             document.getElementById('itinSubtitle').innerText = `${exp.edition} • ${exp.duration}`;
             document.getElementById('itinTitle').innerText = exp.title;
             switchModalTab('days');
-            document.getElementById('itinBookBtn').onclick = () => {
-                closeItineraryModal();
-                openBookingDrawer(exp.title);
-            };
+            document.getElementById('itinBookBtn').onclick = () => { closeItineraryModal(); openBookingDrawer(exp.title); };
             document.getElementById('itineraryModal').classList.remove('hidden');
         }
 
         function switchModalTab(tab) {
             if (!currentModalRoute) return;
             ['days', 'inclusions', 'packing'].forEach(t => {
-                document.getElementById(`mTab-${t}`).className = (t === tab)
-                    ? 'px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-forest text-oat transition'
-                    : 'px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-linen text-obsidian hover:bg-sienna hover:text-white transition';
+                document.getElementById(`mTab-${t}`).className = (t === tab) ? 'px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-forest text-oat transition' : 'px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-linen text-obsidian hover:bg-sienna hover:text-white transition';
             });
-
             const container = document.getElementById('itinDaysContainer');
-            if (tab === 'days') {
-                container.innerHTML = currentModalRoute.days.map((d, i) => `
-                    <div class="p-4 rounded-2xl bg-milk border border-obsidian/10 flex gap-4 items-start">
-                        <span class="font-serif italic text-2xl font-bold text-sienna shrink-0">0${i + 1}</span>
-                        <p class="text-sm text-obsidian/85 leading-relaxed">${d}</p>
-                    </div>
-                `).join('');
-            } else if (tab === 'inclusions') {
-                container.innerHTML = currentModalRoute.inclusions.map(inc => `
-                    <div class="p-4 rounded-2xl bg-milk border border-obsidian/10 flex gap-3 items-center">
-                        <i class="ph-fill ph-check-circle text-forest text-xl shrink-0"></i>
-                        <p class="text-sm text-obsidian/85 font-semibold">${inc}</p>
-                    </div>
-                `).join('');
-            } else {
-                container.innerHTML = currentModalRoute.packing.map(pk => `
-                    <div class="p-4 rounded-2xl bg-milk border border-obsidian/10 flex gap-3 items-center">
-                        <i class="ph-fill ph-backpack text-sienna text-xl shrink-0"></i>
-                        <p class="text-sm text-obsidian/85 font-semibold">${pk}</p>
-                    </div>
-                `).join('');
-            }
+            const items = currentModalRoute[tab] || [];
+            container.innerHTML = items.map((d, i) => `<div class="p-4 rounded-2xl bg-milk border border-obsidian/10 flex gap-4 items-start"><span class="font-serif italic text-2xl font-bold text-sienna shrink-0">0${i + 1}</span><p class="text-sm text-obsidian/85 leading-relaxed">${d}</p></div>`).join('');
         }
 
-        function closeItineraryModal() {
-            document.getElementById('itineraryModal').classList.add('hidden');
-        }
-
-        function openBookingDrawer(routeTitle) {
-            document.getElementById('bookRouteInput').value = routeTitle;
-            document.getElementById('bookingModal').classList.remove('hidden');
-        }
-        function closeBookingDrawer() {
-            document.getElementById('bookingModal').classList.add('hidden');
-        }
+        function closeItineraryModal() { document.getElementById('itineraryModal').classList.add('hidden'); }
+        function openBookingDrawer(routeTitle) { document.getElementById('bookRouteInput').value = routeTitle; document.getElementById('bookingModal').classList.remove('hidden'); }
+        function closeBookingDrawer() { document.getElementById('bookingModal').classList.add('hidden'); }
 
         function submitBookingForm(e) {
             e.preventDefault();
@@ -1661,56 +1057,26 @@
             const route = document.getElementById('bookRouteInput').value;
             const joinType = document.getElementById('bookJoinType').value;
             const batchTime = document.getElementById('bookBatchTime').value;
-
-            const captainWhatsApp = "919936291692";
-            const message = `*CREATOR — WHY-CATION INVITE / PASS REQUEST* ✨\n\n` +
-                            `👤 *Name / Handle:* ${name}\n` +
-                            `📱 *Phone:* ${userPhone}\n` +
-                            `🎉 *Event / Route:* ${route}\n` +
-                            `🎟️ *Mode:* ${joinType}\n` +
-                            `📅 *Date / Batch:* ${batchTime}\n\n` +
-                            `Hi! Mujhe Creator Collaboration Night / booking details bhej dijiye.`;
-
-            const waUrl = `https://wa.me/${captainWhatsApp}?text=${encodeURIComponent(message)}`;
-            window.open(waUrl, '_blank');
-
+            const message = `*WHY-CATION PASS / RESERVATION REQUEST* ✨\n\n👤 *Name:* ${name}\n📱 *Phone:* ${userPhone}\n🎉 *Event/Route:* ${route}\n🎟️ *Mode:* ${joinType}\n📅 *Date:* ${batchTime}`;
+            window.open(`https://wa.me/919936291692?text=${encodeURIComponent(message)}`, '_blank');
             closeBookingDrawer();
             showLuxuryToast(`Opening WhatsApp, ${name}!`, `Connecting directly with Host (+91 99362 91692).`);
             e.target.reset();
         }
 
         function submitBookingEmail() {
-            const name = document.getElementById('bookUserName').value || 'Creator / Guest';
+            const name = document.getElementById('bookUserName').value || 'Guest';
             const userPhone = document.getElementById('bookUserPhone').value || 'Not provided';
             const route = document.getElementById('bookRouteInput').value;
-            const joinType = document.getElementById('bookJoinType').value;
-            const batchTime = document.getElementById('bookBatchTime').value;
-
-            const subject = `WHY-CATION Inquiry: ${route} — ${name}`;
-            const body = `Hi WHY-CATION Team,\n\n` +
-                         `I would like to apply / request details for:\n\n` +
-                         `• Name / Handle: ${name}\n` +
-                         `• Contact / WhatsApp: ${userPhone}\n` +
-                         `• Event / Route / Quote: ${route}\n` +
-                         `• Pass / Invite Mode: ${joinType}\n` +
-                         `• Preferred Date / Batch: ${batchTime}\n\n` +
-                         `Looking forward to hearing from you.\n\nWarm regards,\n${name}`;
-
-            window.location.href = `mailto:support@whycation.tours?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = `mailto:support@whycation.tours?subject=${encodeURIComponent(`WHY-CATION Inquiry: ${route} — ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nPhone: ${userPhone}\nRoute/Event: ${route}`)}`;
             closeBookingDrawer();
             showLuxuryToast('Opening Your Email App!', 'Drafted directly to support@whycation.tours.');
         }
 
-        function toggleReviewModal(show) {
-            document.getElementById('reviewModal').classList.toggle('hidden', !show);
-        }
-
+        function toggleReviewModal(show) { document.getElementById('reviewModal').classList.toggle('hidden', !show); }
         function submitNewReview(e) {
             e.preventDefault();
-            const author = document.getElementById('revAuthor').value;
-            const trip = document.getElementById('revTrip').value;
-            const quote = document.getElementById('revQuote').value;
-            reviewsList.unshift({ author, trip, quote });
+            reviewsList.unshift({ author: document.getElementById('revAuthor').value, trip: document.getElementById('revTrip').value, quote: document.getElementById('revQuote').value });
             renderReviews();
             toggleReviewModal(false);
             showLuxuryToast('Pinned to Scrapbook!', 'Thank you for sharing your WHY-CATION memory.');
@@ -1726,33 +1092,36 @@
         }
 
         const cursorEl = document.getElementById('cursorFollower');
-        window.addEventListener('mousemove', (e) => {
-            if (cursorEl) {
-                cursorEl.style.left = e.clientX + 'px';
-                cursorEl.style.top = e.clientY + 'px';
-            }
-        });
-        function toggleCursor(active) {
-            if (cursorEl) cursorEl.classList.toggle('active', active);
-        }
+        window.addEventListener('mousemove', (e) => { if (cursorEl) { cursorEl.style.left = e.clientX + 'px'; cursorEl.style.top = e.clientY + 'px'; } });
+        function toggleCursor(active) { if (cursorEl) cursorEl.classList.toggle('active', active); }
 
         function initScrollReveal() {
             const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                    }
-                });
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); });
             }, { threshold: 0.12 });
-
             document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
         }
 
-        window.onload = function() {
+        async function loadHeroSection() {
+            const slot = document.getElementById('hero-slot');
+            if (!slot) return;
+            try {
+                const res = await fetch(slot.dataset.heroSrc, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                slot.innerHTML = await res.text();
+            } catch (err) {
+                // Fallback when opened via file:// without a local/live server
+                slot.innerHTML = `<section class="bg-[#0D0806] text-oat py-12 px-4 text-center border-b border-amber-300/20"><p class="font-serif text-3xl text-amber-300">Baithak-E-Ghazal • 31 Dec 2026</p><p class="text-xs text-oat/75 mt-2">Open via Live Server or Vercel so hero.html loads automatically.</p></section>`;
+            }
+            initScrollReveal();
+        }
+
+        window.onload = async function() {
             renderExpeditions('all');
             renderBatchCalendar('all');
             renderReviews();
             updateCalculator();
+            await loadHeroSection();
             initScrollReveal();
         };
     </script>

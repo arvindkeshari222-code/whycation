@@ -1,0 +1,631 @@
+<style>
+  /* WHY-CATION Dark Ultra-Luxury Hero — Scoped Styles (QR Removed) */
+  .wc-hero {
+    --wc-bg: #040406;
+    --wc-crimson: #5c101a;
+    --wc-gold: #d8a95d;
+    --wc-gold-light: #f8ebc8;
+    --wc-ink: #faf6ee;
+    --wc-muted: rgba(250, 246, 238, 0.72);
+    --wc-line: rgba(216, 169, 93, 0.28);
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 85% 58% at 50% -12%, rgba(216, 169, 93, 0.20), transparent 65%),
+      radial-gradient(circle at 84% 32%, rgba(126, 22, 36, 0.38), transparent 54%),
+      radial-gradient(circle at 14% 88%, rgba(200, 82, 40, 0.20), transparent 52%),
+      var(--wc-bg);
+    color: var(--wc-ink);
+    padding: clamp(2.5rem, 5vw, 4.75rem) 0 clamp(3rem, 6vw, 5.25rem);
+    border-bottom: 1px solid var(--wc-line);
+    isolation: isolate;
+  }
+
+  .wc-hero__grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.22;
+    background-image: radial-gradient(rgba(248, 235, 200, 0.24) 0.7px, transparent 0.7px);
+    background-size: 24px 24px;
+  }
+
+  .wc-hero__beam {
+    position: absolute;
+    top: -24%;
+    left: 50%;
+    width: min(1240px, 145vw);
+    height: 660px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 0;
+    background: conic-gradient(
+      from 180deg at 50% 0%,
+      transparent 92deg,
+      rgba(216, 169, 93, 0.16) 140deg,
+      rgba(166, 36, 52, 0.24) 180deg,
+      rgba(216, 169, 93, 0.18) 220deg,
+      transparent 268deg
+    );
+    filter: blur(46px);
+    animation: wcBeamPulse 9s ease-in-out infinite;
+  }
+
+  @keyframes wcBeamPulse {
+    0%, 100% { opacity: 0.65; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.07); }
+  }
+
+  .wc-hero__wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 3vw, 2rem);
+  }
+
+  .wc-stage {
+    position: relative;
+    border-radius: 36px;
+    border: 1px solid var(--wc-line);
+    background: linear-gradient(155deg, rgba(24, 13, 15, 0.94) 0%, rgba(9, 8, 11, 0.97) 52%, rgba(26, 14, 11, 0.95) 100%);
+    box-shadow:
+      0 48px 130px rgba(0, 0, 0, 0.9),
+      inset 0 1px 0 rgba(248, 235, 200, 0.24);
+    overflow: hidden;
+  }
+
+  .wc-stage::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: 26px;
+    border: 1px solid rgba(216, 169, 93, 0.14);
+    pointer-events: none;
+  }
+
+  .wc-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding: 1.05rem 2rem;
+    background: rgba(0, 0, 0, 0.52);
+    border-bottom: 1px solid rgba(216, 169, 93, 0.18);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+  }
+
+  .wc-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--wc-gold-light);
+  }
+
+  .wc-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #ef4444;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75);
+    animation: wcPing 1.9s infinite;
+  }
+
+  @keyframes wcPing {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+    75% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+  }
+
+  .wc-countdown {
+    color: var(--wc-gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wc-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(2rem, 4vw, 3.75rem);
+    align-items: center;
+    padding: clamp(2rem, 4.5vw, 3.75rem);
+  }
+
+  @media (max-width: 1023px) {
+    .wc-grid { grid-template-columns: 1fr; }
+  }
+
+  .wc-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: var(--wc-gold);
+    margin-bottom: 0.9rem;
+  }
+
+  .wc-kicker::before,
+  .wc-kicker::after {
+    content: "";
+    width: 30px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--wc-gold));
+  }
+
+  .wc-kicker::after {
+    background: linear-gradient(270deg, transparent, var(--wc-gold));
+  }
+
+  .wc-title {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(3.5rem, 7.6vw, 6.5rem);
+    line-height: 0.88;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    background: linear-gradient(125deg, #fff8e6 0%, #e9c278 40%, #fff2c6 62%, #b57b2a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+  }
+
+  .wc-quote {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    color: #f4d8a0;
+    margin-top: 0.9rem;
+    line-height: 1.15;
+  }
+
+  .wc-copy {
+    margin-top: 1.2rem;
+    max-width: 39rem;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--wc-muted);
+  }
+
+  .wc-copy strong {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .wc-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-top: 1.75rem;
+    max-width: 41rem;
+  }
+
+  @media (max-width: 639px) {
+    .wc-tabs { grid-template-columns: 1fr; }
+  }
+
+  .wc-tab {
+    position: relative;
+    text-align: left;
+    padding: 1rem 1.1rem;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--wc-ink);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .wc-tab:hover {
+    transform: translateY(-2px);
+    border-color: rgba(216, 169, 93, 0.58);
+  }
+
+  .wc-tab[aria-selected="true"] {
+    background: linear-gradient(145deg, rgba(216, 169, 93, 0.22), rgba(110, 22, 34, 0.48));
+    border-color: var(--wc-gold);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 240, 198, 0.2);
+  }
+
+  .wc-tab__tag {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--wc-gold);
+  }
+
+  .wc-tab__name {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-top: 0.22rem;
+  }
+
+  .wc-tab__note {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--wc-muted);
+    margin-top: 0.25rem;
+  }
+
+  /* Balanced 2-Column Ultra-Luxury CTA Row (QR Removed) */
+  .wc-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 1.65rem;
+    max-width: 36rem;
+  }
+
+  @media (max-width: 639px) {
+    .wc-actions { grid-template-columns: 1fr; }
+  }
+
+  .wc-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 1.08rem 1.4rem;
+    border-radius: 18px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  }
+
+  .wc-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+
+  .wc-btn--wa {
+    background: linear-gradient(135deg, #25d366 0%, #128c43 100%);
+    color: #06140c;
+    box-shadow: 0 16px 36px rgba(37, 211, 102, 0.26);
+  }
+
+  .wc-btn--bms {
+    background: linear-gradient(135deg, #f84464 0%, #b31938 100%);
+    color: #ffffff;
+    box-shadow: 0 16px 36px rgba(248, 68, 100, 0.28);
+  }
+
+  .wc-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem 1.5rem;
+    margin-top: 1.65rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.8rem;
+    color: var(--wc-muted);
+  }
+
+  .wc-contacts a {
+    color: var(--wc-gold-light);
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s ease;
+  }
+
+  .wc-contacts a:hover { color: #ffffff; }
+
+  .wc-poster-col {
+    position: relative;
+    max-width: 27.5rem;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .wc-poster-halo {
+    position: absolute;
+    inset: -12px;
+    border-radius: 36px;
+    background: linear-gradient(145deg, rgba(216, 169, 93, 0.38), transparent 45%, rgba(166, 36, 52, 0.38));
+    filter: blur(18px);
+    pointer-events: none;
+  }
+
+  .wc-poster-frame {
+    position: relative;
+    border-radius: 30px;
+    padding: 9px;
+    background: linear-gradient(150deg, rgba(248, 235, 200, 0.48), rgba(216, 169, 93, 0.14), rgba(255, 255, 255, 0.05));
+    box-shadow: 0 36px 95px rgba(0, 0, 0, 0.82);
+  }
+
+  .wc-poster-img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 22px;
+    display: block;
+    background: #120b0a;
+  }
+
+  .wc-reserve-dock {
+    margin-top: 1.4rem;
+    padding: 1.1rem 1.35rem;
+    border-radius: 22px;
+    background: rgba(8, 6, 8, 0.88);
+    border: 1px solid rgba(216, 169, 93, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .wc-reserve-dock__label {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--wc-gold);
+  }
+
+  .wc-reserve-dock__title {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: #ffffff;
+    line-height: 1.15;
+  }
+
+  .wc-reserve-btn {
+    padding: 0.78rem 1.3rem;
+    border-radius: 14px;
+    border: 0;
+    background: linear-gradient(135deg, #f8ebc8, #d8a95d);
+    color: #130f0c;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+
+  .wc-reserve-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+
+  .wc-credits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.95rem 2rem;
+    background: rgba(0, 0, 0, 0.64);
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: rgba(250, 246, 238, 0.56);
+  }
+</style>
+
+<section class="wc-hero" aria-label="Baithak-E-Ghazal New Year's Eve Hero">
+  <div class="wc-hero__grain"></div>
+  <div class="wc-hero__beam"></div>
+
+  <div class="wc-hero__wrap">
+    <div class="wc-stage">
+      <!-- Top Premiere & Live Countdown Bar -->
+      <div class="wc-topbar">
+        <span class="wc-live-pill">
+          <span class="wc-live-dot"></span>
+          New Year's Eve Premiere • 31 Dec 2026
+        </span>
+        <span class="wc-countdown" id="wcCountdown" aria-live="polite">
+          7:00 PM ONWARDS • LIMITED GUESTLIST
+        </span>
+      </div>
+
+      <div class="wc-grid">
+        <!-- Left Column: Editorial Headline, Interactive Seating & CTAs -->
+        <div>
+          <div class="wc-kicker">WHY-CATION PRESENTS</div>
+          <h1 class="wc-title">Baithak-E-Ghazal</h1>
+          <p class="wc-quote">"A slow evening to take you back in time..."</p>
+          <p class="wc-copy" id="wcTierSummary">
+            Candlelit royal mehfil, live ghazal, harmonium-tabla-sitar ki dhun, aur winter warmth — <strong>WHY-CATION</strong> ke saath. Advance reservation required.
+          </p>
+
+          <!-- Interactive Seating Tier Selector -->
+          <div class="wc-tabs" role="tablist" aria-label="Seating Options">
+            <button
+              type="button"
+              class="wc-tab"
+              role="tab"
+              aria-selected="true"
+              data-tier="lounge"
+              data-summary="Candlelit royal mehfil, live ghazal, harmonium-tabla-sitar ki dhun, aur winter warmth — WHY-CATION ke saath. Advance reservation required."
+              data-booking="Baithak-E-Ghazal (31 Dec) — Mehfil Lounge"
+            >
+              <span class="wc-tab__tag">Edition 01</span>
+              <span class="wc-tab__name">Mehfil Lounge</span>
+              <span class="wc-tab__note">Solo &amp; Couple Access</span>
+            </button>
+
+            <button
+              type="button"
+              class="wc-tab"
+              role="tab"
+              aria-selected="false"
+              data-tier="balcony"
+              data-summary="Elevated acoustic sightlines with warm lantern ambience and curated winter hospitality for intimate pairs."
+              data-booking="Baithak-E-Ghazal (31 Dec) — Lantern Balcony"
+            >
+              <span class="wc-tab__tag">Edition 02</span>
+              <span class="wc-tab__name">Lantern Balcony</span>
+              <span class="wc-tab__note">Intimate Sightlines</span>
+            </button>
+
+            <button
+              type="button"
+              class="wc-tab"
+              role="tab"
+              aria-selected="false"
+              data-tier="royal"
+              data-summary="Reserved front-row baithak seating with dedicated concierge host and midnight countdown toast."
+              data-booking="Baithak-E-Ghazal (31 Dec) — Royal Table"
+            >
+              <span class="wc-tab__tag">Edition 03</span>
+              <span class="wc-tab__name">Royal Table</span>
+              <span class="wc-tab__note">Priority Concierge</span>
+            </button>
+          </div>
+
+          <!-- Primary 2-Button CTA Row (QR Removed) -->
+          <div class="wc-actions">
+            <a
+              id="wcWaLink"
+              href="https://wa.me/919936291692?text=Hi%20WHY-CATION!%20Mujhe%20Baithak-E-Ghazal%20(31%20Dec)%20—%20Mehfil%20Lounge%20ki%20details%20chahiye."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="wc-btn wc-btn--wa"
+            >
+              <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+              <span>WhatsApp Desk</span>
+            </a>
+
+            <a
+              href="https://in.bookmyshow.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="wc-btn wc-btn--bms"
+            >
+              <i class="ph-fill ph-ticket text-lg"></i>
+              <span>BookMyShow</span>
+            </a>
+          </div>
+
+          <!-- Dual Contact Numbers & Email -->
+          <div class="wc-contacts">
+            <a href="tel:+919936291692">
+              <i class="ph-fill ph-phone-call"></i>
+              <span>+91 99362 91692</span>
+            </a>
+            <a href="tel:+919696634139">
+              <i class="ph-fill ph-phone-call"></i>
+              <span>+91 96966 34139</span>
+            </a>
+            <a href="mailto:support@whycation.tours">
+              <i class="ph-fill ph-envelope-simple"></i>
+              <span>support@whycation.tours</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Poster Frame + Detached Reserve Dock -->
+        <div class="wc-poster-col">
+          <div class="wc-poster-halo"></div>
+          <div class="wc-poster-frame">
+            <img
+              src="./thumbnail.jpg"
+              onerror="this.onerror=null;this.src='./thumbnail.png';"
+              alt="Baithak-E-Ghazal 31 December 2026 Poster"
+              class="wc-poster-img"
+            />
+          </div>
+
+          <div class="wc-reserve-dock">
+            <div>
+              <span class="wc-reserve-dock__label">Selected Seating</span>
+              <div class="wc-reserve-dock__title" id="wcSelectedLabel">Mehfil Lounge • 31 Dec</div>
+            </div>
+            <button
+              type="button"
+              class="wc-reserve-btn"
+              id="wcReserveBtn"
+              onclick="openBookingDrawer('Baithak-E-Ghazal (31 Dec) — Mehfil Lounge')"
+            >
+              Reserve Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wc-credits">
+        <span>Strangers Today. Stories Forever.</span>
+        <span>www.whycation.tours</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const tabs = document.querySelectorAll('.wc-tab');
+    const summaryEl = document.getElementById('wcTierSummary');
+    const labelEl = document.getElementById('wcSelectedLabel');
+    const reserveBtn = document.getElementById('wcReserveBtn');
+    const waLink = document.getElementById('wcWaLink');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+
+        const bookingText = tab.dataset.booking || 'Baithak-E-Ghazal — 31 Dec';
+        const shortName = bookingText.split('—')[1]?.trim() || 'Mehfil Lounge';
+
+        if (summaryEl && tab.dataset.summary) summaryEl.textContent = tab.dataset.summary;
+        if (labelEl) labelEl.textContent = `${shortName} • 31 Dec`;
+        if (reserveBtn) {
+          reserveBtn.onclick = () => {
+            if (typeof openBookingDrawer === 'function') openBookingDrawer(bookingText);
+          };
+        }
+        if (waLink) {
+          const msg = `Hi WHY-CATION! Mujhe ${bookingText} ki details chahiye.`;
+          waLink.href = `https://wa.me/919936291692?text=${encodeURIComponent(msg)}`;
+        }
+      });
+    });
+
+    const cdEl = document.getElementById('wcCountdown');
+    const target = new Date('2026-12-31T19:00:00+05:30').getTime();
+    function tick() {
+      if (!cdEl) return;
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        cdEl.textContent = 'LIVE TONIGHT • 7:00 PM ONWARDS';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      cdEl.textContent = `STARTS IN ${d}D ${h}H ${m}M`;
+    }
+    tick();
+    setInterval(tick, 60000);
+  })();
+</script>
