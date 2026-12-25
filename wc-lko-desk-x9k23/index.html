@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WHY-CATION — Bazm-E-Ghazal Ultra-Luxury Pass Studio</title>
+  <link id="siteFavicon" rel="icon" type="image/png" href="../favicon.png?v=2" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(216, 169, 93, 0.16), transparent 60%),
+        radial-gradient(circle at 85% 90%, rgba(126, 22, 36, 0.28), transparent 48%),
+        #050507;
+      color: #faf6ee;
+      min-height: 100vh;
+    }
+    .font-serif-lux { font-family: "Cormorant Garamond", Georgia, serif; }
+    .font-hand { font-family: "Caveat", cursive; }
+    .gold-text {
+      color: #e9c278;
+      background: linear-gradient(125deg, #fff8e6 0%, #e9c278 42%, #fff2c6 65%, #b57b2a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .pass-card {
+      position: relative;
+      background:
+        radial-gradient(ellipse 95% 58% at 50% -5%, rgba(216, 169, 93, 0.24), transparent 62%),
+        radial-gradient(circle at 92% 88%, rgba(138, 22, 38, 0.36), transparent 55%),
+        linear-gradient(160deg, #170d0f 0%, #09080b 52%, #1b0f0b 100%);
+      border: 1px solid rgba(216, 169, 93, 0.52);
+      box-shadow:
+        0 38px 100px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 244, 210, 0.28);
+    }
+    .pass-inner {
+      border: 1px solid rgba(216, 169, 93, 0.22);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.22));
+    }
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(216, 169, 93, 0.55), transparent);
+    }
+    .vip-seal {
+      background: linear-gradient(135deg, rgba(248, 235, 200, 0.16), rgba(216, 169, 93, 0.06));
+      border: 1px solid rgba(216, 169, 93, 0.45);
+    }
+    /* Clean solid export rendering (removes gray/brown veil & corner artifacts) */
+    .exporting.pass-card {
+      background: #120b0c !important;
+      box-shadow: none !important;
+      border: 1px solid rgba(216, 169, 93, 0.72) !important;
+    }
+    .exporting .pass-inner {
+      background: #170e10 !important;
+      border-color: rgba(216, 169, 93, 0.45) !important;
+      backdrop-filter: none !important;
+    }
+    .exporting .gold-text {
+      background: none !important;
+      -webkit-text-fill-color: #e9c278 !important;
+      color: #e9c278 !important;
+    }
+    .exporting .gold-divider {
+      background: rgba(216, 169, 93, 0.65) !important;
+    }
+    .exporting .vip-seal {
+      background: #231618 !important;
+      border-color: rgba(216, 169, 93, 0.55) !important;
+    }
+    .exporting .bg-black\/45,
+    .exporting .bg-white\/\[0\.045\] {
+      background: #1c1214 !important;
+    }
+    .input-lux {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(216, 169, 93, 0.24);
+      border-radius: 14px;
+      padding: 0.72rem 0.9rem;
+      color: #faf6ee;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .input-lux:focus { border-color: #d8a95d; }
+    .input-lux option { background: #120e0f; color: #faf6ee; }
+  </style>
+</head>
+<body class="py-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto">
+    <!-- Top Studio Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-5 border-b border-amber-300/20">
+      <div class="flex items-center gap-3">
+        <div class="flex items-center">
+          <img
+            data-brand-logo
+            alt="WHY-CATION"
+            class="h-11 w-auto max-w-[160px] object-contain rounded-lg bg-white/95 p-1"
+          />
+        </div>
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.3em] text-amber-300">WHY-CATION • Pass Studio</p>
+          <h1 class="font-serif-lux text-3xl sm:text-4xl font-bold gold-text leading-none">Ultra-Luxury Digital Pass</h1>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="btnPrivacy" type="button" class="px-4 py-2.5 rounded-xl border border-amber-300/35 text-amber-200 text-xs font-bold uppercase tracking-wider hover:bg-amber-300/10 transition">
+          Privacy: OFF
+        </button>
+        <button id="btnRandomId" type="button" class="px-4 py-2.5 rounded-xl border border-amber-300/35 text-amber-200 text-xs font-bold uppercase tracking-wider hover:bg-amber-300/10 transition">
+          New Pass ID
+        </button>
+        <button id="btnDownload" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-200 to-amber-500 text-[#140f0c] text-xs font-black uppercase tracking-wider hover:brightness-110 transition shadow-lg">
+          Download PNG
+        </button>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Controls -->
+      <div class="lg:col-span-5 rounded-3xl bg-white/[0.04] border border-amber-300/20 p-6 space-y-4">
+        <h2 class="text-xs font-extrabold uppercase tracking-[0.22em] text-amber-300 mb-1">Guest &amp; Pass Details</h2>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-white/65 mb-1.5">Guest Name</label>
+          <input id="inName" type="text" class="input-lux" value="" placeholder="Enter guest name" autocomplete="off" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-white/65 mb-1.5">Ticket Category</label>
+          <select id="inType" class="input-lux">
+            <optgroup label="Solo Passes">
+              <option value="SOLO" data-price="2450" data-guests="1" data-zone="Chair Sitting">Solo - Chair Sitting (₹2,450)</option>
+              <option value="SOLO" data-price="2950" data-guests="1" data-zone="Sofa Sitting">Solo - Sofa Sitting (₹2,950)</option>
+              <option value="SOLO" data-price="3450" data-guests="1" data-zone="Gadda Sitting">Solo - Gadda Sitting (₹3,450)</option>
+            </optgroup>
+            <optgroup label="Couple Passes">
+              <option value="COUPLE" data-price="4450" data-guests="2" data-zone="Chair Sitting">Couple - Chair Sitting (₹4,450)</option>
+              <option value="COUPLE" data-price="4950" data-guests="2" data-zone="Sofa Sitting" selected>Couple - Sofa Sitting (₹4,950)</option>
+              <option value="COUPLE" data-price="5450" data-guests="2" data-zone="Gadda Sitting">Couple - Gadda Sitting (₹5,450)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-white/65 mb-1.5">Pass ID</label>
+            <input id="inPassId" type="text" class="input-lux uppercase font-mono" value="WC-BEG-101" autocomplete="off" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-white/65 mb-1.5">Seating Tier</label>
+            <select id="inZone" class="input-lux">
+              <option value="Chair Sitting">Chair Sitting</option>
+              <option value="Sofa Sitting" selected>Sofa Sitting</option>
+              <option value="Gadda Sitting">Gadda Sitting</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-white/65 mb-1.5">Total (₹)</label>
+            <input id="inTotal" type="number" class="input-lux" value="4950" min="0" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-white/65 mb-1.5">Paid (₹)</label>
+            <input id="inPaid" type="number" class="input-lux" value="0" min="0" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-white/65 mb-1.5">Guests</label>
+            <input id="inGuests" type="number" class="input-lux" value="2" min="1" max="20" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-white/65 mb-1.5">Event Date &amp; Time</label>
+          <input id="inDate" type="text" class="input-lux" value="Fri, 01 Jan 2027 • 5:00 PM – 11:00 PM" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-white/65 mb-1.5">Venue Mode</label>
+          <input id="inVenue" type="text" class="input-lux" value="Hotel Vijay Paradise, Ring Road, Lucknow" />
+        </div>
+      </div>
+
+      <!-- Right: Clean Ultra-Luxury Pass Preview -->
+      <div class="lg:col-span-7 flex justify-center">
+        <div id="passCapture" class="pass-card w-full max-w-[440px] rounded-[32px] p-3">
+          <div class="pass-inner rounded-[24px] p-7 sm:p-8 relative overflow-hidden">
+            <!-- Top Row -->
+            <div class="flex items-center justify-between gap-3 pb-5">
+              <div class="flex items-center">
+                <img
+                  data-brand-logo
+                  alt="WHY-CATION"
+                  class="h-10 w-auto max-w-[140px] object-contain rounded bg-white/95 p-1"
+                />
+              </div>
+              <div class="text-right ml-auto">
+                <span class="block text-[9px] font-extrabold uppercase tracking-[0.28em] text-amber-300">Official Invitation Pass</span>
+                <span id="outPassId" class="font-mono text-xs font-bold text-white/95 tracking-widest">WC-BEG-101</span>
+              </div>
+            </div>
+
+            <div class="gold-divider"></div>
+
+            <!-- Event Title -->
+            <div class="text-center py-7">
+              <p class="text-[10px] font-extrabold uppercase tracking-[0.36em] text-amber-200/80 mb-2">New Year Special Mehfil</p>
+              <h2 class="font-serif-lux text-5xl sm:text-[54px] font-bold gold-text leading-[0.95]">Bazm-E-Ghazal</h2>
+              <p class="font-hand text-2xl text-amber-200/90 mt-2">"An intimate mehfil of poetry, music, and timeless melodies"</p>
+              <p id="outDate" class="text-[11px] font-bold uppercase tracking-[0.18em] text-white/85 mt-4">Fri, 01 Jan 2027 • 5:00 PM – 11:00 PM</p>
+            </div>
+
+            <div class="gold-divider"></div>
+
+            <!-- Guest & Details -->
+            <div class="py-6 space-y-5">
+              <div class="text-center">
+                <span class="text-[9px] font-extrabold uppercase tracking-[0.32em] text-amber-300 block">Admit Esteemed Guest</span>
+                <p id="outName" class="font-serif-lux text-4xl font-bold text-white mt-1 leading-tight">Esteemed Guest</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 text-center">
+                <div class="rounded-2xl bg-white/[0.045] border border-amber-300/25 p-3.5">
+                  <span class="block text-[9px] font-extrabold uppercase tracking-[0.24em] text-amber-300">Pass Edition</span>
+                  <span id="outType" class="block text-sm font-extrabold text-white mt-1">COUPLE (2)</span>
+                </div>
+                <div class="rounded-2xl bg-white/[0.045] border border-amber-300/25 p-3.5">
+                  <span class="block text-[9px] font-extrabold uppercase tracking-[0.24em] text-amber-300">Seating Tier</span>
+                  <span id="outZone" class="block text-sm font-extrabold text-white mt-1">Sofa Sitting</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="rounded-2xl bg-black/45 border border-white/10 py-3 px-2">
+                  <span class="block text-[9px] uppercase tracking-[0.2em] text-white/55">Total</span>
+                  <span id="outTotal" class="text-sm font-extrabold text-white mt-0.5 block">₹4,950</span>
+                </div>
+                <div class="rounded-2xl bg-black/45 border border-white/10 py-3 px-2">
+                  <span class="block text-[9px] uppercase tracking-[0.2em] text-white/55">Paid</span>
+                  <span id="outPaid" class="text-sm font-extrabold text-emerald-300 mt-0.5 block">₹0</span>
+                </div>
+                <div class="rounded-2xl bg-black/45 border border-amber-300/40 py-3 px-2">
+                  <span class="block text-[9px] uppercase tracking-[0.2em] text-amber-300">Balance</span>
+                  <span id="outBalance" class="text-sm font-extrabold text-amber-200 mt-0.5 block">₹4,950</span>
+                </div>
+              </div>
+
+              <div class="text-center text-xs text-white/75 leading-relaxed px-2">
+                <span class="text-amber-300 font-bold uppercase tracking-wider text-[10px] mr-1">Venue:</span>
+                <span id="outVenue">Hotel Vijay Paradise, Ring Road, Lucknow</span>
+              </div>
+            </div>
+
+            <!-- Clean VIP Seal -->
+            <div class="vip-seal rounded-2xl px-4 py-3.5 text-center">
+              <p class="text-[10px] font-black uppercase tracking-[0.28em] text-amber-200">✦ Private Guestlist • Non-Transferable ✦</p>
+              <p class="text-[10px] text-white/60 mt-1">Present this pass at the welcome desk on arrival.</p>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-5 pt-3.5 border-t border-amber-300/20 flex items-center justify-between gap-2 text-[10px] text-white/75 font-semibold">
+              <span>Concierge Desk</span>
+              <span class="text-amber-200/90">whycation.tours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LOGO_CANDIDATES = [
+      './logo.png',
+      '../logo.png',
+      'https://whycation.tours/logo.png'
+    ];
+    const FAVICON_CANDIDATES = [
+      './favicon.png?v=2',
+      '../favicon.png?v=2',
+      'https://whycation.tours/favicon.png?v=2'
+    ];
+
+    function makeFallbackLogo(compact = false) {
+      const box = document.createElement('div');
+      box.className = compact
+        ? 'h-10 px-2.5 rounded-lg border border-amber-300/45 bg-[#231618] flex items-center gap-1.5'
+        : 'h-11 px-3 rounded-lg border border-amber-300/45 bg-[#231618] flex items-center gap-2';
+      box.innerHTML = `
+        <span class="font-serif-lux text-xl font-bold text-amber-300 leading-none">W</span>
+        <span class="text-[10px] font-extrabold tracking-[0.2em] text-amber-100 uppercase">WHY-CATION</span>
+      `;
+      return box;
+    }
+
+    function loadImgWithFallback(img, candidates, compact) {
+      let idx = 0;
+      const onErr = () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          img.src = candidates[idx];
+        } else {
+          img.removeEventListener('error', onErr);
+          img.replaceWith(makeFallbackLogo(compact));
+        }
+      };
+      img.addEventListener('error', onErr);
+      img.src = candidates[0];
+    }
+
+    function initBrandLogos() {
+      const imgs = Array.from(document.querySelectorAll('img[data-brand-logo]'));
+      imgs.forEach((img, idx) => loadImgWithFallback(img, LOGO_CANDIDATES, idx === 1));
+
+      const fav = document.getElementById('siteFavicon');
+      if (fav) {
+        let fIdx = 0;
+        const probe = new Image();
+        const nextFav = () => {
+          if (fIdx >= FAVICON_CANDIDATES.length) return;
+          const url = FAVICON_CANDIDATES[fIdx++];
+          probe.onload = () => { fav.href = url; };
+          probe.onerror = nextFav;
+          probe.src = url;
+        };
+        nextFav();
+      }
+    }
+
+    let privacyMode = false;
+
+    const els = {
+      name: document.getElementById('inName'),
+      type: document.getElementById('inType'),
+      passId: document.getElementById('inPassId'),
+      total: document.getElementById('inTotal'),
+      paid: document.getElementById('inPaid'),
+      guests: document.getElementById('inGuests'),
+      zone: document.getElementById('inZone'),
+      date: document.getElementById('inDate'),
+      venue: document.getElementById('inVenue'),
+      outName: document.getElementById('outName'),
+      outType: document.getElementById('outType'),
+      outPassId: document.getElementById('outPassId'),
+      outZone: document.getElementById('outZone'),
+      outDate: document.getElementById('outDate'),
+      outVenue: document.getElementById('outVenue'),
+      outTotal: document.getElementById('outTotal'),
+      outPaid: document.getElementById('outPaid'),
+      outBalance: document.getElementById('outBalance'),
+    };
+
+    const fmtINR = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+
+    function renderPass() {
+      const rawName = els.name.value.trim() || 'Esteemed Guest';
+      const type = els.type.value;
+      const passId = (els.passId.value.trim() || 'WC-BEG-101').toUpperCase();
+      const total = Math.max(0, Number(els.total.value) || 0);
+      const paid = Math.max(0, Number(els.paid.value) || 0);
+      const balance = Math.max(0, total - paid);
+      const guests = Math.max(1, Number(els.guests.value) || 1);
+      const rawVenue = els.venue.value.trim() || 'Hotel Vijay Paradise, Ring Road, Lucknow';
+
+      els.outName.textContent = privacyMode ? 'VIP Guest' : rawName;
+      els.outType.textContent = `${type} (${guests})`;
+      els.outPassId.textContent = passId;
+      els.outZone.textContent = els.zone.value;
+      els.outDate.textContent = els.date.value.trim() || 'Fri, 01 Jan 2027 • 5:00 PM – 11:00 PM';
+      els.outVenue.textContent = privacyMode ? 'Shared privately with verified guests' : rawVenue;
+
+      if (privacyMode) {
+        els.outTotal.textContent = '••••';
+        els.outPaid.textContent = '••••';
+        els.outBalance.textContent = 'PRIVATE';
+      } else {
+        els.outTotal.textContent = fmtINR(total);
+        els.outPaid.textContent = fmtINR(paid);
+        els.outBalance.textContent = balance === 0 ? 'PAID' : fmtINR(balance);
+      }
+    }
+
+    document.getElementById('btnPrivacy').addEventListener('click', (e) => {
+      privacyMode = !privacyMode;
+      e.currentTarget.textContent = privacyMode ? 'Privacy: ON' : 'Privacy: OFF';
+      renderPass();
+    });
+
+    els.type.addEventListener('change', () => {
+      const opt = els.type.options[els.type.selectedIndex];
+      const defaultPrice = opt.getAttribute('data-price');
+      const defaultGuests = opt.getAttribute('data-guests');
+      const defaultZone = opt.getAttribute('data-zone');
+      if (defaultPrice) els.total.value = defaultPrice;
+      if (defaultGuests) els.guests.value = defaultGuests;
+      if (defaultZone) els.zone.value = defaultZone;
+      renderPass();
+    });
+
+    ['name', 'type', 'passId', 'total', 'paid', 'guests', 'zone', 'date', 'venue'].forEach((key) => {
+      els[key].addEventListener('input', renderPass);
+      els[key].addEventListener('change', renderPass);
+    });
+
+    document.getElementById('btnRandomId').addEventListener('click', () => {
+      const num = Math.floor(100 + Math.random() * 900);
+      els.passId.value = `WC-BEG-${num}`;
+      renderPass();
+    });
+
+    document.getElementById('btnDownload').addEventListener('click', async () => {
+      const btn = document.getElementById('btnDownload');
+      const node = document.getElementById('passCapture');
+      btn.textContent = 'Generating...';
+      btn.disabled = true;
+      node.classList.add('exporting');
+
+      const safeId = (els.passId.value || 'pass').trim().toLowerCase();
+      const safeName = privacyMode
+        ? 'vip'
+        : (els.name.value.trim() || 'guest').replace(/\s+/g, '-').toLowerCase();
+      const filename = `${safeId}-${safeName}.png`;
+
+      const triggerDownload = (dataUrl) => {
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      };
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const imgs = Array.from(node.querySelectorAll('img'));
+        await Promise.all(
+          imgs.map((img) => {
+            if (!img.complete || img.naturalWidth === 0) {
+              return new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+                setTimeout(res, 1200);
+              });
+            }
+            return Promise.resolve();
+          })
+        );
+
+        try {
+          const canvas = await html2canvas(node, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#050507',
+            logging: false,
+            removeContainer: true,
+          });
+          triggerDownload(canvas.toDataURL('image/png'));
+        } catch (corsErr) {
+          const canvas = await html2canvas(node, {
+            scale: 2,
+            useCORS: false,
+            allowTaint: true,
+            backgroundColor: '#050507',
+            logging: false,
+            removeContainer: true,
+            onclone: (clonedDoc) => {
+              clonedDoc.querySelectorAll('img').forEach((img) => {
+                if (!img.complete || img.naturalWidth === 0) {
+                  img.style.display = 'none';
+                }
+              });
+            },
+          });
+          triggerDownload(canvas.toDataURL('image/png'));
+        }
+      } catch (err) {
+        console.error('Download error:', err);
+        alert('Download failed: ' + (err && err.message ? err.message : 'Check console / Brave Shields.'));
+      } finally {
+        node.classList.remove('exporting');
+        btn.textContent = 'Download PNG';
+        btn.disabled = false;
+      }
+    });
+
+    initBrandLogos();
+    renderPass();
+  </script>
+</body>
+</html>
