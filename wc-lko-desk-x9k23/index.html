@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WHY-CATION — Bazm-E-Ghazal Ultra-Luxury Pass Studio</title>
-  <link id="siteFavicon" rel="icon" type="image/png" href="../favicon.png?v=2" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=2" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,16 +52,19 @@
       background: linear-gradient(135deg, rgba(248, 235, 200, 0.16), rgba(216, 169, 93, 0.06));
       border: 1px solid rgba(216, 169, 93, 0.45);
     }
-    /* Clean solid export rendering (removes gray/brown veil & corner artifacts) */
-    .exporting.pass-card {
+    .exporting.pass-card,
+    .exporting .pass-card {
       background: #120b0c !important;
       box-shadow: none !important;
+      border-radius: 0 !important;
       border: 1px solid rgba(216, 169, 93, 0.72) !important;
     }
     .exporting .pass-inner {
       background: #170e10 !important;
+      border-radius: 0 !important;
       border-color: rgba(216, 169, 93, 0.45) !important;
       backdrop-filter: none !important;
+      overflow: visible !important;
     }
     .exporting .gold-text {
       background: none !important;
@@ -98,13 +101,7 @@
     <!-- Top Studio Header -->
     <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-5 border-b border-amber-300/20">
       <div class="flex items-center gap-3">
-        <div class="flex items-center">
-          <img
-            data-brand-logo
-            alt="WHY-CATION"
-            class="h-11 w-auto max-w-[160px] object-contain rounded-lg bg-white/95 p-1"
-          />
-        </div>
+        <img src="./logo.png" alt="WHY-CATION" class="h-11 w-auto object-contain rounded-lg" onerror="this.style.display='none'" />
         <div>
           <p class="text-[10px] font-extrabold uppercase tracking-[0.3em] text-amber-300">WHY-CATION • Pass Studio</p>
           <h1 class="font-serif-lux text-3xl sm:text-4xl font-bold gold-text leading-none">Ultra-Luxury Digital Pass</h1>
@@ -186,7 +183,7 @@
 
         <div>
           <label class="block text-[11px] font-bold uppercase tracking-wider text-white/65 mb-1.5">Venue Mode</label>
-          <input id="inVenue" type="text" class="input-lux" value="Hotel Vijay Paradise, Ring Road, Lucknow" />
+          <input id="inVenue" type="text" class="input-lux" value="Lucknow (Exact location shared privately)" />
         </div>
       </div>
 
@@ -196,13 +193,7 @@
           <div class="pass-inner rounded-[24px] p-7 sm:p-8 relative overflow-hidden">
             <!-- Top Row -->
             <div class="flex items-center justify-between gap-3 pb-5">
-              <div class="flex items-center">
-                <img
-                  data-brand-logo
-                  alt="WHY-CATION"
-                  class="h-10 w-auto max-w-[140px] object-contain rounded bg-white/95 p-1"
-                />
-              </div>
+              <img src="./logo.png" alt="WHY-CATION" class="h-10 w-auto object-contain rounded" onerror="this.style.display='none'" />
               <div class="text-right ml-auto">
                 <span class="block text-[9px] font-extrabold uppercase tracking-[0.28em] text-amber-300">Official Invitation Pass</span>
                 <span id="outPassId" class="font-mono text-xs font-bold text-white/95 tracking-widest">WC-BEG-101</span>
@@ -256,7 +247,7 @@
 
               <div class="text-center text-xs text-white/75 leading-relaxed px-2">
                 <span class="text-amber-300 font-bold uppercase tracking-wider text-[10px] mr-1">Venue:</span>
-                <span id="outVenue">Hotel Vijay Paradise, Ring Road, Lucknow</span>
+                <span id="outVenue">Lucknow (Exact location shared privately)</span>
               </div>
             </div>
 
@@ -278,63 +269,6 @@
   </div>
 
   <script>
-    const LOGO_CANDIDATES = [
-      './logo.png',
-      '../logo.png',
-      'https://whycation.tours/logo.png'
-    ];
-    const FAVICON_CANDIDATES = [
-      './favicon.png?v=2',
-      '../favicon.png?v=2',
-      'https://whycation.tours/favicon.png?v=2'
-    ];
-
-    function makeFallbackLogo(compact = false) {
-      const box = document.createElement('div');
-      box.className = compact
-        ? 'h-10 px-2.5 rounded-lg border border-amber-300/45 bg-[#231618] flex items-center gap-1.5'
-        : 'h-11 px-3 rounded-lg border border-amber-300/45 bg-[#231618] flex items-center gap-2';
-      box.innerHTML = `
-        <span class="font-serif-lux text-xl font-bold text-amber-300 leading-none">W</span>
-        <span class="text-[10px] font-extrabold tracking-[0.2em] text-amber-100 uppercase">WHY-CATION</span>
-      `;
-      return box;
-    }
-
-    function loadImgWithFallback(img, candidates, compact) {
-      let idx = 0;
-      const onErr = () => {
-        idx += 1;
-        if (idx < candidates.length) {
-          img.src = candidates[idx];
-        } else {
-          img.removeEventListener('error', onErr);
-          img.replaceWith(makeFallbackLogo(compact));
-        }
-      };
-      img.addEventListener('error', onErr);
-      img.src = candidates[0];
-    }
-
-    function initBrandLogos() {
-      const imgs = Array.from(document.querySelectorAll('img[data-brand-logo]'));
-      imgs.forEach((img, idx) => loadImgWithFallback(img, LOGO_CANDIDATES, idx === 1));
-
-      const fav = document.getElementById('siteFavicon');
-      if (fav) {
-        let fIdx = 0;
-        const probe = new Image();
-        const nextFav = () => {
-          if (fIdx >= FAVICON_CANDIDATES.length) return;
-          const url = FAVICON_CANDIDATES[fIdx++];
-          probe.onload = () => { fav.href = url; };
-          probe.onerror = nextFav;
-          probe.src = url;
-        };
-        nextFav();
-      }
-    }
-
     let privacyMode = false;
 
     const els = {
@@ -368,7 +302,7 @@
       const paid = Math.max(0, Number(els.paid.value) || 0);
       const balance = Math.max(0, total - paid);
       const guests = Math.max(1, Number(els.guests.value) || 1);
-      const rawVenue = els.venue.value.trim() || 'Hotel Vijay Paradise, Ring Road, Lucknow';
+      const rawVenue = els.venue.value.trim() || 'Lucknow (Exact location shared privately)';
 
       els.outName.textContent = privacyMode ? 'VIP Guest' : rawName;
       els.outType.textContent = `${type} (${guests})`;
@@ -416,6 +350,101 @@
       renderPass();
     });
 
+    function saveUrl(url, filename, revoke = false) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(() => {
+        link.remove();
+        if (revoke) URL.revokeObjectURL(url);
+      }, 1500);
+    }
+
+    async function imgToDataUrl(img) {
+      if (!img || !img.complete || !img.naturalWidth) return '';
+      try {
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        c.getContext('2d').drawImage(img, 0, 0);
+        return c.toDataURL('image/png');
+      } catch {
+        return '';
+      }
+    }
+
+    async function tryHtml2Canvas(node, filename) {
+      const canvas = await html2canvas(node, {
+        scale: 3,
+        useCORS: true,
+        backgroundColor: '#050507',
+        logging: false,
+        onclone: (doc) => {
+          doc.querySelectorAll('img').forEach((img) => {
+            if (!img.complete || !img.naturalWidth) img.style.display = 'none';
+          });
+        },
+      });
+      try {
+        const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+        if (blob) {
+          saveUrl(URL.createObjectURL(blob), filename, true);
+          return true;
+        }
+      } catch {}
+      try {
+        saveUrl(canvas.toDataURL('image/png'), filename, false);
+        return true;
+      } catch {}
+      return false;
+    }
+
+    async function trySvgFallback(node, filename) {
+      const rect = node.getBoundingClientRect();
+      const w = Math.max(1, Math.round(rect.width));
+      const h = Math.max(1, Math.round(rect.height));
+      const clone = node.cloneNode(true);
+      clone.style.margin = '0';
+      clone.style.width = `${w}px`;
+
+      const srcImgs = Array.from(node.querySelectorAll('img'));
+      const dstImgs = Array.from(clone.querySelectorAll('img'));
+      for (let i = 0; i < srcImgs.length; i++) {
+        const dataUrl = await imgToDataUrl(srcImgs[i]);
+        if (dataUrl && dstImgs[i]) {
+          dstImgs[i].src = dataUrl;
+        } else if (dstImgs[i]) {
+          dstImgs[i].remove();
+        }
+      }
+
+      const styles = Array.from(document.querySelectorAll('style'))
+        .map((s) => `<style>${s.textContent}</style>`)
+        .join('');
+      const xhtml = new XMLSerializer().serializeToString(clone);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">${styles}${xhtml}</div></foreignObject></svg>`;
+      const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+
+      const img = await new Promise((res, rej) => {
+        const el = new Image();
+        el.onload = () => res(el);
+        el.onerror = rej;
+        el.src = svgDataUrl;
+      });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w * 3;
+      canvas.height = h * 3;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#050507';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      saveUrl(canvas.toDataURL('image/png'), filename, false);
+      return true;
+    }
+
     document.getElementById('btnDownload').addEventListener('click', async () => {
       const btn = document.getElementById('btnDownload');
       const node = document.getElementById('passCapture');
@@ -423,70 +452,19 @@
       btn.disabled = true;
       node.classList.add('exporting');
 
-      const safeId = (els.passId.value || 'pass').trim().toLowerCase();
-      const safeName = privacyMode
-        ? 'vip'
-        : (els.name.value.trim() || 'guest').replace(/\s+/g, '-').toLowerCase();
-      const filename = `${safeId}-${safeName}.png`;
-
-      const triggerDownload = (dataUrl) => {
-        const link = document.createElement('a');
-        link.download = filename;
-        link.href = dataUrl;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-      };
-
       try {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        const safeId = (els.passId.value || 'pass').trim().toLowerCase();
+        const safeName = privacyMode ? 'vip' : (els.name.value.trim() || 'guest').replace(/\s+/g, '-').toLowerCase();
+        const filename = `${safeId}-${safeName}.png`;
 
-        const imgs = Array.from(node.querySelectorAll('img'));
-        await Promise.all(
-          imgs.map((img) => {
-            if (!img.complete || img.naturalWidth === 0) {
-              return new Promise((res) => {
-                img.addEventListener('load', res, { once: true });
-                img.addEventListener('error', res, { once: true });
-                setTimeout(res, 1200);
-              });
-            }
-            return Promise.resolve();
-          })
-        );
-
-        try {
-          const canvas = await html2canvas(node, {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: '#050507',
-            logging: false,
-            removeContainer: true,
-          });
-          triggerDownload(canvas.toDataURL('image/png'));
-        } catch (corsErr) {
-          const canvas = await html2canvas(node, {
-            scale: 2,
-            useCORS: false,
-            allowTaint: true,
-            backgroundColor: '#050507',
-            logging: false,
-            removeContainer: true,
-            onclone: (clonedDoc) => {
-              clonedDoc.querySelectorAll('img').forEach((img) => {
-                if (!img.complete || img.naturalWidth === 0) {
-                  img.style.display = 'none';
-                }
-              });
-            },
-          });
-          triggerDownload(canvas.toDataURL('image/png'));
+        const ok = (await tryHtml2Canvas(node, filename)) || (await trySvgFallback(node, filename));
+        if (!ok) {
+          window.print();
         }
       } catch (err) {
-        console.error('Download error:', err);
-        alert('Download failed: ' + (err && err.message ? err.message : 'Check console / Brave Shields.'));
+        console.error(err);
+        alert('Download failed. Please try again.');
       } finally {
         node.classList.remove('exporting');
         btn.textContent = 'Download PNG';
@@ -494,7 +472,6 @@
       }
     });
 
-    initBrandLogos();
     renderPass();
   </script>
 </body>
