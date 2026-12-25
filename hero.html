@@ -1,357 +1,286 @@
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
 <style>
-  /* WHY-CATION Dark Ultra-Luxury Hero — Scoped Styles (QR Removed) */
   .wc-hero {
-    --wc-bg: #040406;
-    --wc-crimson: #5c101a;
-    --wc-gold: #d8a95d;
-    --wc-gold-light: #f8ebc8;
-    --wc-ink: #faf6ee;
-    --wc-muted: rgba(250, 246, 238, 0.72);
-    --wc-line: rgba(216, 169, 93, 0.28);
+    --bg: #070607;
+    --surface: #110d0e;
+    --surface-2: #181113;
+    --ink: #f7f2e7;
+    --muted: rgba(247, 242, 231, 0.68);
+    --gold: #d6ad67;
+    --gold-soft: #f3dfb6;
+    --line: rgba(214, 173, 103, 0.22);
+    --line-strong: rgba(214, 173, 103, 0.55);
+
     position: relative;
     overflow: hidden;
     background:
-      radial-gradient(ellipse 85% 58% at 50% -12%, rgba(216, 169, 93, 0.20), transparent 65%),
-      radial-gradient(circle at 84% 32%, rgba(126, 22, 36, 0.38), transparent 54%),
-      radial-gradient(circle at 14% 88%, rgba(200, 82, 40, 0.20), transparent 52%),
-      var(--wc-bg);
-    color: var(--wc-ink);
-    padding: clamp(2.5rem, 5vw, 4.75rem) 0 clamp(3rem, 6vw, 5.25rem);
-    border-bottom: 1px solid var(--wc-line);
+      radial-gradient(ellipse 75% 48% at 50% -8%, rgba(214, 173, 103, 0.14), transparent 65%),
+      radial-gradient(circle at 88% 24%, rgba(112, 22, 36, 0.24), transparent 52%),
+      var(--bg);
+    color: var(--ink);
+    padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-family: "Plus Jakarta Sans", sans-serif;
     isolation: isolate;
   }
 
-  .wc-hero__grain {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.22;
-    background-image: radial-gradient(rgba(248, 235, 200, 0.24) 0.7px, transparent 0.7px);
-    background-size: 24px 24px;
-  }
-
-  .wc-hero__beam {
-    position: absolute;
-    top: -24%;
-    left: 50%;
-    width: min(1240px, 145vw);
-    height: 660px;
-    transform: translateX(-50%);
-    pointer-events: none;
-    z-index: 0;
-    background: conic-gradient(
-      from 180deg at 50% 0%,
-      transparent 92deg,
-      rgba(216, 169, 93, 0.16) 140deg,
-      rgba(166, 36, 52, 0.24) 180deg,
-      rgba(216, 169, 93, 0.18) 220deg,
-      transparent 268deg
-    );
-    filter: blur(46px);
-    animation: wcBeamPulse 9s ease-in-out infinite;
-  }
-
-  @keyframes wcBeamPulse {
-    0%, 100% { opacity: 0.65; transform: translateX(-50%) scale(1); }
-    50% { opacity: 1; transform: translateX(-50%) scale(1.07); }
-  }
-
   .wc-hero__wrap {
-    position: relative;
-    z-index: 2;
-    max-width: 80rem;
+    max-width: 78rem;
     margin: 0 auto;
     padding: 0 clamp(1rem, 3vw, 2rem);
   }
 
-  .wc-stage {
-    position: relative;
-    border-radius: 36px;
-    border: 1px solid var(--wc-line);
-    background: linear-gradient(155deg, rgba(24, 13, 15, 0.94) 0%, rgba(9, 8, 11, 0.97) 52%, rgba(26, 14, 11, 0.95) 100%);
-    box-shadow:
-      0 48px 130px rgba(0, 0, 0, 0.9),
-      inset 0 1px 0 rgba(248, 235, 200, 0.24);
+  .wc-frame {
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: linear-gradient(180deg, rgba(22, 16, 18, 0.92), rgba(9, 7, 8, 0.98));
+    box-shadow: 0 36px 110px rgba(0, 0, 0, 0.78);
     overflow: hidden;
   }
 
-  .wc-stage::before {
-    content: "";
-    position: absolute;
-    inset: 12px;
-    border-radius: 26px;
-    border: 1px solid rgba(216, 169, 93, 0.14);
-    pointer-events: none;
-  }
-
-  .wc-topbar {
+  .wc-meta-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem 1.25rem;
-    padding: 1.05rem 2rem;
-    background: rgba(0, 0, 0, 0.52);
-    border-bottom: 1px solid rgba(216, 169, 93, 0.18);
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.26em;
+    gap: 0.75rem 1.5rem;
+    padding: 0.95rem 2rem;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.015);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
+    color: var(--muted);
   }
 
-  .wc-live-pill {
+  .wc-meta-bar__live {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    color: var(--wc-gold-light);
+    gap: 0.55rem;
+    color: var(--gold-soft);
   }
 
-  .wc-live-dot {
-    width: 8px;
-    height: 8px;
+  .wc-dot {
+    width: 6px;
+    height: 6px;
     border-radius: 999px;
-    background: #ef4444;
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75);
-    animation: wcPing 1.9s infinite;
-  }
-
-  @keyframes wcPing {
-    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
-    75% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    background: var(--gold);
   }
 
   .wc-countdown {
-    color: var(--wc-gold);
+    color: var(--gold);
     font-variant-numeric: tabular-nums;
   }
 
   .wc-grid {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: clamp(2rem, 4vw, 3.75rem);
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
     align-items: center;
-    padding: clamp(2rem, 4.5vw, 3.75rem);
+    padding: clamp(2.25rem, 5vw, 4rem) clamp(1.5rem, 3.5vw, 3.25rem);
   }
 
   @media (max-width: 1023px) {
     .wc-grid { grid-template-columns: 1fr; }
   }
 
-  .wc-kicker {
+  .wc-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.36em;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
     text-transform: uppercase;
-    color: var(--wc-gold);
-    margin-bottom: 0.9rem;
+    color: var(--gold);
   }
 
-  .wc-kicker::before,
-  .wc-kicker::after {
+  .wc-eyebrow::after {
     content: "";
-    width: 30px;
+    width: 44px;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--wc-gold));
-  }
-
-  .wc-kicker::after {
-    background: linear-gradient(270deg, transparent, var(--wc-gold));
+    background: var(--line-strong);
   }
 
   .wc-title {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(3.5rem, 7.6vw, 6.5rem);
-    line-height: 0.88;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    background: linear-gradient(125deg, #fff8e6 0%, #e9c278 40%, #fff2c6 62%, #b57b2a 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+    margin: 1rem 0 0;
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(3.4rem, 7vw, 5.9rem);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    color: var(--ink);
   }
 
-  .wc-quote {
-    font-family: "Caveat", cursive;
-    font-size: clamp(1.7rem, 3vw, 2.3rem);
-    color: #f4d8a0;
-    margin-top: 0.9rem;
+  .wc-title em {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--gold-soft);
+  }
+
+  .wc-subtitle {
+    margin: 1rem 0 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+    color: var(--gold);
+    letter-spacing: 0.01em;
+  }
+
+  .wc-lead {
+    margin: 1.15rem 0 0;
+    max-width: 37rem;
+    font-size: 0.96rem;
+    line-height: 1.78;
+    color: var(--muted);
+  }
+
+  .wc-lead strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .wc-tiers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.85rem;
+    max-width: 42rem;
+  }
+
+  @media (max-width: 639px) {
+    .wc-tiers { grid-template-columns: 1fr; }
+  }
+
+  .wc-tier {
+    text-align: left;
+    padding: 1rem 1.1rem;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+  }
+
+  .wc-tier:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-1px);
+  }
+
+  .wc-tier[aria-selected="true"] {
+    background: linear-gradient(180deg, rgba(214, 173, 103, 0.14), rgba(214, 173, 103, 0.04));
+    border-color: var(--gold);
+  }
+
+  .wc-tier__code {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .wc-tier__name {
+    display: block;
+    margin-top: 0.3rem;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 500;
     line-height: 1.15;
   }
 
-  .wc-copy {
-    margin-top: 1.2rem;
-    max-width: 39rem;
-    font-size: 1rem;
-    line-height: 1.75;
-    color: var(--wc-muted);
+  .wc-tier__price {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
   }
 
-  .wc-copy strong {
-    color: #ffffff;
-    font-weight: 700;
-  }
-
-  .wc-tabs {
+  .wc-cta-row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.8rem;
-    margin-top: 1.75rem;
-    max-width: 41rem;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    max-width: 42rem;
   }
 
   @media (max-width: 639px) {
-    .wc-tabs { grid-template-columns: 1fr; }
-  }
-
-  .wc-tab {
-    position: relative;
-    text-align: left;
-    padding: 1rem 1.1rem;
-    border-radius: 22px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.035);
-    color: var(--wc-ink);
-    cursor: pointer;
-    backdrop-filter: blur(10px);
-    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .wc-tab:hover {
-    transform: translateY(-2px);
-    border-color: rgba(216, 169, 93, 0.58);
-  }
-
-  .wc-tab[aria-selected="true"] {
-    background: linear-gradient(145deg, rgba(216, 169, 93, 0.22), rgba(110, 22, 34, 0.48));
-    border-color: var(--wc-gold);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 240, 198, 0.2);
-  }
-
-  .wc-tab__tag {
-    display: block;
-    font-size: 0.62rem;
-    font-weight: 800;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--wc-gold);
-  }
-
-  .wc-tab__name {
-    display: block;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.1;
-    margin-top: 0.22rem;
-  }
-
-  .wc-tab__note {
-    display: block;
-    font-size: 0.72rem;
-    color: var(--wc-muted);
-    margin-top: 0.25rem;
-  }
-
-  /* Balanced 2-Column Ultra-Luxury CTA Row (QR Removed) */
-  .wc-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
-    margin-top: 1.65rem;
-    max-width: 36rem;
-  }
-
-  @media (max-width: 639px) {
-    .wc-actions { grid-template-columns: 1fr; }
+    .wc-cta-row { grid-template-columns: 1fr; }
   }
 
   .wc-btn {
-    position: relative;
-    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.65rem;
-    padding: 1.08rem 1.4rem;
-    border-radius: 18px;
-    font-size: 0.76rem;
-    font-weight: 800;
-    letter-spacing: 0.16em;
+    gap: 0.55rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: 14px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     text-decoration: none;
-    cursor: pointer;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    white-space: nowrap;
+    transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
   }
 
-  .wc-btn:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.06);
+  .wc-btn:hover { transform: translateY(-1px); opacity: 0.96; }
+
+  .wc-btn--primary {
+    background: var(--gold-soft);
+    color: #140f0b;
   }
 
-  .wc-btn--wa {
-    background: linear-gradient(135deg, #25d366 0%, #128c43 100%);
-    color: #06140c;
-    box-shadow: 0 16px 36px rgba(37, 211, 102, 0.26);
+  .wc-btn--secondary {
+    background: rgba(248, 68, 100, 0.14);
+    color: #ffd6de;
+    border: 1px solid rgba(248, 68, 100, 0.45);
   }
 
-  .wc-btn--bms {
-    background: linear-gradient(135deg, #f84464 0%, #b31938 100%);
-    color: #ffffff;
-    box-shadow: 0 16px 36px rgba(248, 68, 100, 0.28);
+  .wc-btn--district {
+    background: rgba(139, 92, 246, 0.14);
+    color: #e9d5ff;
+    border: 1px solid rgba(167, 139, 250, 0.45);
   }
 
   .wc-contacts {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.7rem 1.5rem;
+    gap: 0.75rem 1.75rem;
     margin-top: 1.65rem;
     padding-top: 1.2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid var(--line);
     font-size: 0.8rem;
-    color: var(--wc-muted);
   }
 
   .wc-contacts a {
-    color: var(--wc-gold-light);
-    font-weight: 700;
+    color: var(--muted);
     text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
     transition: color 0.2s ease;
   }
 
-  .wc-contacts a:hover { color: #ffffff; }
+  .wc-contacts a:hover { color: var(--gold-soft); }
 
-  .wc-poster-col {
-    position: relative;
-    max-width: 27.5rem;
+  .wc-poster-wrap {
+    max-width: 26rem;
     width: 100%;
     margin: 0 auto;
   }
 
-  .wc-poster-halo {
-    position: absolute;
-    inset: -12px;
-    border-radius: 36px;
-    background: linear-gradient(145deg, rgba(216, 169, 93, 0.38), transparent 45%, rgba(166, 36, 52, 0.38));
-    filter: blur(18px);
-    pointer-events: none;
-  }
-
-  .wc-poster-frame {
-    position: relative;
-    border-radius: 30px;
-    padding: 9px;
-    background: linear-gradient(150deg, rgba(248, 235, 200, 0.48), rgba(216, 169, 93, 0.14), rgba(255, 255, 255, 0.05));
-    box-shadow: 0 36px 95px rgba(0, 0, 0, 0.82);
+  .wc-poster-card {
+    padding: 10px;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
   }
 
   .wc-poster-img {
@@ -359,160 +288,147 @@
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: top center;
-    border-radius: 22px;
+    border-radius: 16px;
     display: block;
-    background: #120b0a;
+    background: var(--surface);
   }
 
-  .wc-reserve-dock {
-    margin-top: 1.4rem;
-    padding: 1.1rem 1.35rem;
-    border-radius: 22px;
-    background: rgba(8, 6, 8, 0.88);
-    border: 1px solid rgba(216, 169, 93, 0.38);
+  .wc-dock {
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.02);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    backdrop-filter: blur(14px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
   }
 
-  .wc-reserve-dock__label {
-    font-size: 0.62rem;
-    font-weight: 800;
+  .wc-dock__kicker {
+    font-size: 0.6rem;
+    font-weight: 700;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--wc-gold);
+    color: var(--gold);
   }
 
-  .wc-reserve-dock__title {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-style: italic;
-    font-size: 1.35rem;
-    color: #ffffff;
-    line-height: 1.15;
+  .wc-dock__value {
+    margin-top: 0.15rem;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.2rem;
+    color: var(--ink);
   }
 
-  .wc-reserve-btn {
-    padding: 0.78rem 1.3rem;
-    border-radius: 14px;
-    border: 0;
-    background: linear-gradient(135deg, #f8ebc8, #d8a95d);
-    color: #130f0c;
-    font-size: 0.72rem;
-    font-weight: 900;
-    letter-spacing: 0.16em;
+  .wc-reserve {
+    padding: 0.72rem 1.15rem;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--gold-soft);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     cursor: pointer;
     white-space: nowrap;
-    transition: transform 0.2s ease, filter 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
   }
 
-  .wc-reserve-btn:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.06);
+  .wc-reserve:hover {
+    background: var(--gold-soft);
+    color: #140f0b;
   }
 
-  .wc-credits {
+  .wc-footer {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.95rem 2rem;
-    background: rgba(0, 0, 0, 0.64);
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.26em;
+    padding: 0.9rem 2rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: rgba(250, 246, 238, 0.56);
+    color: var(--muted);
   }
 </style>
 
-<section class="wc-hero" aria-label="Baithak-E-Ghazal New Year's Eve Hero">
-  <div class="wc-hero__grain"></div>
-  <div class="wc-hero__beam"></div>
-
+<section class="wc-hero" aria-label="Bazm-E-Ghazal Mehfil Hero">
   <div class="wc-hero__wrap">
-    <div class="wc-stage">
-      <!-- Top Premiere & Live Countdown Bar -->
-      <div class="wc-topbar">
-        <span class="wc-live-pill">
-          <span class="wc-live-dot"></span>
-          New Year's Eve Premiere • 31 Dec 2026
+    <div class="wc-frame">
+      <div class="wc-meta-bar">
+        <span class="wc-meta-bar__live">
+          <span class="wc-dot"></span>
+          01 January 2027 • 5:00 PM – 11:00 PM
         </span>
         <span class="wc-countdown" id="wcCountdown" aria-live="polite">
-          7:00 PM ONWARDS • LIMITED GUESTLIST
+          Hotel Vijay Paradise, Ring Road, Lucknow
         </span>
       </div>
 
       <div class="wc-grid">
-        <!-- Left Column: Editorial Headline, Interactive Seating & CTAs -->
         <div>
-          <div class="wc-kicker">WHY-CATION PRESENTS</div>
-          <h1 class="wc-title">Baithak-E-Ghazal</h1>
-          <p class="wc-quote">"A slow evening to take you back in time..."</p>
-          <p class="wc-copy" id="wcTierSummary">
-            Candlelit royal mehfil, live ghazal, harmonium-tabla-sitar ki dhun, aur winter warmth — <strong>WHY-CATION</strong> ke saath. Advance reservation required.
+          <div class="wc-eyebrow">Why-Cation Editorial</div>
+          <h1 class="wc-title">Bazm-e-<em>Ghazal</em></h1>
+          <p class="wc-subtitle">An intimate mehfil of poetry, music, and timeless melodies</p>
+          <p class="wc-lead" id="wcTierSummary">
+            Candlelit seating opposite Jagrani Hospital at <strong>Hotel Vijay Paradise, Ring Road, Lucknow</strong>. Curated acoustic evening with limited guestlist capacity.
           </p>
 
-          <!-- Interactive Seating Tier Selector -->
-          <div class="wc-tabs" role="tablist" aria-label="Seating Options">
+          <div class="wc-tiers" role="tablist" aria-label="Seating Tiers">
             <button
               type="button"
-              class="wc-tab"
+              class="wc-tier"
               role="tab"
               aria-selected="true"
-              data-tier="lounge"
-              data-summary="Candlelit royal mehfil, live ghazal, harmonium-tabla-sitar ki dhun, aur winter warmth — WHY-CATION ke saath. Advance reservation required."
-              data-booking="Baithak-E-Ghazal (31 Dec) — Mehfil Lounge"
+              data-summary="Structured chair seating with balanced sightlines for solo guests and couples."
+              data-booking="Bazm-E-Ghazal (01 Jan) — Chair Sitting"
+              data-label="Chair Sitting • ₹2,450 / ₹4,450"
             >
-              <span class="wc-tab__tag">Edition 01</span>
-              <span class="wc-tab__name">Mehfil Lounge</span>
-              <span class="wc-tab__note">Solo &amp; Couple Access</span>
+              <span class="wc-tier__code">Tier I</span>
+              <span class="wc-tier__name">Chair Sitting</span>
+              <span class="wc-tier__price">₹2,450 Solo · ₹4,450 Couple</span>
             </button>
 
             <button
               type="button"
-              class="wc-tab"
+              class="wc-tier"
               role="tab"
               aria-selected="false"
-              data-tier="balcony"
-              data-summary="Elevated acoustic sightlines with warm lantern ambience and curated winter hospitality for intimate pairs."
-              data-booking="Baithak-E-Ghazal (31 Dec) — Lantern Balcony"
+              data-summary="Upholstered lounge sofas with warm lantern lighting and relaxed group spacing."
+              data-booking="Bazm-E-Ghazal (01 Jan) — Sofa Sitting"
+              data-label="Sofa Sitting • ₹2,950 / ₹4,950"
             >
-              <span class="wc-tab__tag">Edition 02</span>
-              <span class="wc-tab__name">Lantern Balcony</span>
-              <span class="wc-tab__note">Intimate Sightlines</span>
+              <span class="wc-tier__code">Tier II</span>
+              <span class="wc-tier__name">Sofa Sitting</span>
+              <span class="wc-tier__price">₹2,950 Solo · ₹4,950 Couple</span>
             </button>
 
             <button
               type="button"
-              class="wc-tab"
+              class="wc-tier"
               role="tab"
               aria-selected="false"
-              data-tier="royal"
-              data-summary="Reserved front-row baithak seating with dedicated concierge host and midnight countdown toast."
-              data-booking="Baithak-E-Ghazal (31 Dec) — Royal Table"
+              data-summary="Low-floor traditional gadda baithak closest to the stage for an unhurried mehfil."
+              data-booking="Bazm-E-Ghazal (01 Jan) — Gadda Sitting"
+              data-label="Gadda Sitting • ₹3,450 / ₹5,450"
             >
-              <span class="wc-tab__tag">Edition 03</span>
-              <span class="wc-tab__name">Royal Table</span>
-              <span class="wc-tab__note">Priority Concierge</span>
+              <span class="wc-tier__code">Tier III</span>
+              <span class="wc-tier__name">Gadda Sitting</span>
+              <span class="wc-tier__price">₹3,450 Solo · ₹5,450 Couple</span>
             </button>
           </div>
 
-          <!-- Primary 2-Button CTA Row (QR Removed) -->
-          <div class="wc-actions">
+          <div class="wc-cta-row">
             <a
               id="wcWaLink"
-              href="https://wa.me/919936291692?text=Hi%20WHY-CATION!%20Mujhe%20Baithak-E-Ghazal%20(31%20Dec)%20—%20Mehfil%20Lounge%20ki%20details%20chahiye."
+              href="https://wa.me/919936291692?text=Hi%20WHY-CATION!%20Mujhe%20Bazm-E-Ghazal%20(01%20Jan)%20—%20Chair%20Sitting%20ki%20details%20chahiye."
               target="_blank"
               rel="noopener noreferrer"
-              class="wc-btn wc-btn--wa"
+              class="wc-btn wc-btn--primary"
             >
-              <i class="ph-fill ph-whatsapp-logo text-lg"></i>
               <span>WhatsApp Desk</span>
             </a>
 
@@ -520,62 +436,58 @@
               href="https://in.bookmyshow.com"
               target="_blank"
               rel="noopener noreferrer"
-              class="wc-btn wc-btn--bms"
+              class="wc-btn wc-btn--secondary"
             >
-              <i class="ph-fill ph-ticket text-lg"></i>
               <span>BookMyShow</span>
+            </a>
+
+            <a
+              href="https://www.district.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="wc-btn wc-btn--district"
+            >
+              <span>District</span>
             </a>
           </div>
 
-          <!-- Dual Contact Numbers & Email -->
           <div class="wc-contacts">
-            <a href="tel:+919936291692">
-              <i class="ph-fill ph-phone-call"></i>
-              <span>+91 99362 91692</span>
-            </a>
-            <a href="tel:+919696634139">
-              <i class="ph-fill ph-phone-call"></i>
-              <span>+91 96966 34139</span>
-            </a>
-            <a href="mailto:support@whycation.tours">
-              <i class="ph-fill ph-envelope-simple"></i>
-              <span>support@whycation.tours</span>
-            </a>
+            <a href="tel:+919936291692">+91 99362 91692</a>
+            <a href="tel:+919696634139">+91 96966 34139</a>
+            <a href="mailto:support@whycation.tours">support@whycation.tours</a>
           </div>
         </div>
 
-        <!-- Right Column: Poster Frame + Detached Reserve Dock -->
-        <div class="wc-poster-col">
-          <div class="wc-poster-halo"></div>
-          <div class="wc-poster-frame">
+        <div class="wc-poster-wrap">
+          <div class="wc-poster-card">
             <img
               src="./thumbnail.jpg"
               onerror="this.onerror=null;this.src='./thumbnail.png';"
-              alt="Baithak-E-Ghazal 31 December 2026 Poster"
+              alt="Bazm-E-Ghazal 01 January 2027 Poster"
               class="wc-poster-img"
             />
           </div>
 
-          <div class="wc-reserve-dock">
+          <div class="wc-dock">
             <div>
-              <span class="wc-reserve-dock__label">Selected Seating</span>
-              <div class="wc-reserve-dock__title" id="wcSelectedLabel">Mehfil Lounge • 31 Dec</div>
+              <span class="wc-dock__kicker">Selected Tier</span>
+              <div class="wc-dock__value" id="wcSelectedLabel">Chair Sitting • ₹2,450 / ₹4,450</div>
             </div>
             <button
               type="button"
-              class="wc-reserve-btn"
+              class="wc-reserve"
               id="wcReserveBtn"
-              onclick="openBookingDrawer('Baithak-E-Ghazal (31 Dec) — Mehfil Lounge')"
+              onclick="openBookingDrawer('Bazm-E-Ghazal (01 Jan) — Chair Sitting')"
             >
-              Reserve Now
+              Reserve
             </button>
           </div>
         </div>
       </div>
 
-      <div class="wc-credits">
+      <div class="wc-footer">
         <span>Strangers Today. Stories Forever.</span>
-        <span>www.whycation.tours</span>
+        <span>whycation.tours</span>
       </div>
     </div>
   </div>
@@ -583,22 +495,20 @@
 
 <script>
   (function () {
-    const tabs = document.querySelectorAll('.wc-tab');
+    const tiers = document.querySelectorAll('.wc-tier');
     const summaryEl = document.getElementById('wcTierSummary');
     const labelEl = document.getElementById('wcSelectedLabel');
     const reserveBtn = document.getElementById('wcReserveBtn');
     const waLink = document.getElementById('wcWaLink');
 
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
-        tab.setAttribute('aria-selected', 'true');
+    tiers.forEach((tier) => {
+      tier.addEventListener('click', () => {
+        tiers.forEach((t) => t.setAttribute('aria-selected', 'false'));
+        tier.setAttribute('aria-selected', 'true');
 
-        const bookingText = tab.dataset.booking || 'Baithak-E-Ghazal — 31 Dec';
-        const shortName = bookingText.split('—')[1]?.trim() || 'Mehfil Lounge';
-
-        if (summaryEl && tab.dataset.summary) summaryEl.textContent = tab.dataset.summary;
-        if (labelEl) labelEl.textContent = `${shortName} • 31 Dec`;
+        const bookingText = tier.dataset.booking || 'Bazm-E-Ghazal (01 Jan) — Chair Sitting';
+        if (summaryEl && tier.dataset.summary) summaryEl.textContent = tier.dataset.summary;
+        if (labelEl && tier.dataset.label) labelEl.textContent = tier.dataset.label;
         if (reserveBtn) {
           reserveBtn.onclick = () => {
             if (typeof openBookingDrawer === 'function') openBookingDrawer(bookingText);
@@ -612,18 +522,18 @@
     });
 
     const cdEl = document.getElementById('wcCountdown');
-    const target = new Date('2026-12-31T19:00:00+05:30').getTime();
+    const target = new Date('2027-01-01T17:00:00+05:30').getTime();
     function tick() {
       if (!cdEl) return;
       const diff = target - Date.now();
       if (diff <= 0) {
-        cdEl.textContent = 'LIVE TONIGHT • 7:00 PM ONWARDS';
+        cdEl.textContent = 'Live Now • 5:00 PM – 11:00 PM';
         return;
       }
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000) / 60000);
-      cdEl.textContent = `STARTS IN ${d}D ${h}H ${m}M`;
+      cdEl.textContent = `Starts in ${d}d ${h}h ${m}m`;
     }
     tick();
     setInterval(tick, 60000);
