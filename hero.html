@@ -205,7 +205,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Ultra-Luxury Partner & Concierge Cards */
   .wc-partner-row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -222,8 +221,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.85rem;
-    padding: 0.92rem 1.05rem;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
     border-radius: 16px;
     text-decoration: none;
     border: 1px solid var(--line);
@@ -238,56 +237,56 @@
     background: linear-gradient(160deg, rgba(214, 173, 103, 0.11), rgba(255, 255, 255, 0.02));
   }
 
-  .wc-partner__left {
-    display: flex;
+  .wc-partner__brand {
+    display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.6rem;
     min-width: 0;
   }
 
-  .wc-partner__badge {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
+  .wc-partner__logo-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     flex-shrink: 0;
-    border: 1px solid rgba(247, 242, 231, 0.14);
   }
 
-  .wc-partner__badge--wa {
-    background: rgba(37, 211, 102, 0.14);
-    border-color: rgba(37, 211, 102, 0.35);
-    color: #7ef0a8;
+  .wc-partner__logo-box--dark {
+    background: #140f17;
+    border-color: rgba(214, 173, 103, 0.35);
   }
 
-  .wc-partner__badge--bms {
-    background: rgba(248, 68, 100, 0.16);
-    border-color: rgba(248, 68, 100, 0.42);
-    color: #ff9cb0;
+  .wc-partner__logo {
+    height: 20px;
+    width: auto;
+    max-width: 104px;
+    object-fit: contain;
+    display: block;
   }
 
-  .wc-partner__badge--district {
-    background: rgba(167, 139, 250, 0.16);
-    border-color: rgba(196, 181, 253, 0.42);
-    color: #e9d5ff;
+  .wc-partner__meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
   }
 
   .wc-partner__sub {
-    display: block;
-    font-size: 0.58rem;
+    font-size: 0.56rem;
     font-weight: 700;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
-  .wc-partner__name {
-    display: block;
-    margin-top: 0.12rem;
-    font-size: 0.84rem;
+  .wc-partner__label {
+    margin-top: 0.16rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.02em;
     color: var(--gold-soft);
     white-space: nowrap;
   }
@@ -295,7 +294,6 @@
   .wc-partner__arrow {
     font-size: 0.85rem;
     color: var(--gold);
-    opacity: 0.85;
   }
 
   .wc-contacts {
@@ -475,15 +473,18 @@
               rel="noopener noreferrer"
               class="wc-partner"
             >
-              <span class="wc-partner__left">
-                <span class="wc-partner__badge wc-partner__badge--wa" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M20.5 3.5A11 11 0 0 0 3.6 16.8L2 22l5.4-1.5A11 11 0 1 0 20.5 3.5Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3.2.9.9-3.1-.2-.3A9 9 0 1 1 12 20.5Zm5-6.8c-.3-.1-1.6-.8-1.9-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.3 8.1 8.1 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.4-.5.2-.4v-.4l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.7 1.1 3.1 1.3 3.3 2.2 3.4 5.4 4.6c2.6 1 3.1.8 3.7.8.6 0 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5s-.3-.2-.6-.3Z" />
-                  </svg>
+              <span class="wc-partner__brand">
+                <span class="wc-partner__logo-box wc-partner__logo-box--dark">
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                    onerror="this.onerror=null;this.src='./whatsapp-logo.png';"
+                    alt="WhatsApp"
+                    class="wc-partner__logo"
+                  />
                 </span>
-                <span>
+                <span class="wc-partner__meta">
                   <span class="wc-partner__sub">Direct</span>
-                  <span class="wc-partner__name">WhatsApp</span>
+                  <span class="wc-partner__label">WhatsApp</span>
                 </span>
               </span>
               <span class="wc-partner__arrow">↗</span>
@@ -495,16 +496,18 @@
               rel="noopener noreferrer"
               class="wc-partner"
             >
-              <span class="wc-partner__left">
-                <span class="wc-partner__badge wc-partner__badge--bms" aria-hidden="true">
-                  <svg width="20" height="14" viewBox="0 0 28 18" fill="none">
-                    <rect x="1.5" y="1.5" width="25" height="15" rx="3" stroke="currentColor" stroke-width="2" />
-                    <path d="M7.5 12.5V5.5h3.6c1.6 0 2.5.7 2.5 1.9 0 .9-.5 1.4-1.2 1.6.9.2 1.5.8 1.5 1.8 0 1.2-1 1.7-2.6 1.7H7.5Zm9.1 0V5.5h2.1l2.2 4.1 2.2-4.1h2.1v7h-1.8V8.5l-1.9 3.4h-1.2l-1.9-3.4v4h-1.8Z" fill="currentColor" />
-                  </svg>
+              <span class="wc-partner__brand">
+                <span class="wc-partner__logo-box">
+                  <img
+                    src="./bookmyshow-logo.png"
+                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://cdn.brandfetch.io/id-38t-2-0/theme/dark/logo.svg';}else{this.closest('.wc-partner__logo-box').style.display='none';}"
+                    alt="BookMyShow"
+                    class="wc-partner__logo"
+                  />
                 </span>
-                <span>
+                <span class="wc-partner__meta">
                   <span class="wc-partner__sub">Ticketing</span>
-                  <span class="wc-partner__name">BookMyShow</span>
+                  <span class="wc-partner__label">BookMyShow</span>
                 </span>
               </span>
               <span class="wc-partner__arrow">↗</span>
@@ -516,16 +519,18 @@
               rel="noopener noreferrer"
               class="wc-partner"
             >
-              <span class="wc-partner__left">
-                <span class="wc-partner__badge wc-partner__badge--district" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 2.75 19.75 12 12 21.25 4.25 12 12 2.75Z" stroke="currentColor" stroke-width="1.9" />
-                    <circle cx="12" cy="12" r="2.6" fill="currentColor" />
-                  </svg>
+              <span class="wc-partner__brand">
+                <span class="wc-partner__logo-box wc-partner__logo-box--dark">
+                  <img
+                    src="./district-logo.png"
+                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://cdn.brandfetch.io/district.in/theme/light/logo.svg';}else{this.closest('.wc-partner__logo-box').style.display='none';}"
+                    alt="District"
+                    class="wc-partner__logo"
+                  />
                 </span>
-                <span>
+                <span class="wc-partner__meta">
                   <span class="wc-partner__sub">Partner</span>
-                  <span class="wc-partner__name">District</span>
+                  <span class="wc-partner__label">District</span>
                 </span>
               </span>
               <span class="wc-partner__arrow">↗</span>
