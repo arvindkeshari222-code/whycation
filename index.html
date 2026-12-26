@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WHY-CATION — Baithak-E-Ghazal (31 Dec, New Year's Eve) &amp; Luxury Traveller Expeditions</title>
+    <title>WHY-CATION — Bazm-E-Ghazal (1 Jan, 5:00 PM – 11:00 PM) &amp; Luxury Traveller Expeditions</title>
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon.png?v=2">
     <link rel="shortcut icon" href="./favicon.png?v=2">
@@ -17,6 +17,15 @@
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
     <script>
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.addEventListener('load', function () {
+            if (!window.location.hash) {
+                window.scrollTo(0, 0);
+            }
+        });
+
         tailwind.config = {
             theme: {
                 extend: {
@@ -165,7 +174,7 @@
     <div id="scrollProgress" class="fixed top-0 left-0 right-0 h-1 bg-sienna z-50 scale-x-0 transition-transform duration-75"></div>
     <div id="cursorFollower" class="hidden lg:flex text-center leading-tight px-2">Explore<br>Edition</div>
 
-    <a href="https://wa.me/919936291692?text=Hi%20WHY-CATION!%20Mujhe%20Baithak-E-Ghazal%20(31%20Dec%2C%20New%20Year's%20Eve)%20passes%20ki%20details%20chahiye."
+    <a href="https://wa.me/919936291692?text=Hi%20WHY-CATION!%20Mujhe%20Bazm-E-Ghazal%20(1%20Jan%2C%205%20PM%20%E2%80%93%2011%20PM)%20passes%20ki%20details%20chahiye."
        target="_blank" rel="noopener noreferrer"
        class="fixed bottom-20 sm:bottom-6 right-5 z-40 bg-[#25D366] hover:bg-obsidian text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-all duration-300 hover:scale-105 border border-white/20">
         <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
@@ -176,14 +185,14 @@
         <div class="flex items-center gap-2.5 pl-2">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping"></span>
             <span class="text-[11px] sm:text-xs font-medium tracking-wide">
-                <strong class="text-amber-300">31 Dec • 7 PM:</strong> Baithak-E-Ghazal
+                <strong class="text-amber-300">1 Jan • 5 PM – 11 PM:</strong> Bazm-E-Ghazal
             </span>
         </div>
         <div class="flex items-center gap-1.5">
-            <a href="https://in.bookmyshow.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-white text-obsidian hover:bg-amber-300 transition inline-flex items-center gap-1">
-                <span>book<span class="bg-bms text-white px-1 rounded mx-0.5 italic font-black">my</span>show</span>
+            <a href="https://www.district.in/events/bazmeghazal-jan1-2027-buy-tickets?disableSSR=true" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-[#6d28d9] text-white hover:bg-[#7c3aed] transition inline-flex items-center gap-1">
+                <span>District</span>
             </a>
-            <button onclick="openBookingDrawer('Baithak-E-Ghazal — 31 Dec, New Year\'s Eve Special')" class="px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sienna hover:bg-amber-600 text-white transition flex items-center gap-1">
+            <button onclick="openBookingDrawer('Bazm-E-Ghazal — 1 Jan, 5:00 PM – 11:00 PM')" class="px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sienna hover:bg-amber-600 text-white transition flex items-center gap-1">
                 <span>Reserve</span>
                 <i class="ph-bold ph-arrow-up-right"></i>
             </button>
@@ -194,11 +203,11 @@
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <span class="font-semibold flex items-center gap-2">
                 <i class="ph-fill ph-sparkle text-amber-300"></i>
-                31 DECEMBER 2026 • 7:00 PM ONWARDS • NEW YEAR'S EVE SPECIAL
+                1 JANUARY 2027 • 5:00 PM – 11:00 PM • NEW YEAR SPECIAL MEHFIL
             </span>
             <div class="hidden md:flex items-center gap-5 text-oat/85">
-                <span>✦ Baithak-E-Ghazal • Live Mehfil</span>
-                <a href="mailto:support@whycation.tours?subject=Baithak-E-Ghazal%2031%20Dec%20%E2%80%94%20WHY-CATION" class="hover:text-amber-300 transition flex items-center gap-1.5 normal-case tracking-wider font-bold">
+                <span>✦ Bazm-E-Ghazal • Hotel Vijay Paradise, Lucknow</span>
+                <a href="mailto:support@whycation.tours?subject=Bazm-E-Ghazal%201%20Jan%20%E2%80%94%20WHY-CATION" class="hover:text-amber-300 transition flex items-center gap-1.5 normal-case tracking-wider font-bold">
                     <i class="ph-fill ph-envelope-simple text-amber-300"></i>
                     <span>support@whycation.tours</span>
                 </a>
@@ -245,7 +254,7 @@
                         <i class="ph-fill ph-compass text-amber-300 text-sm"></i>
                         <span>Find My Trip</span>
                     </button>
-                    <button onclick="openBookingDrawer('Baithak-E-Ghazal — 31 Dec, New Year\'s Eve Special')" class="bg-gradient-to-r from-amber-500 to-sienna hover:from-amber-400 hover:to-amber-600 text-white px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-widest transition flex items-center gap-1.5 shadow-lg">
+                    <button onclick="openBookingDrawer('Bazm-E-Ghazal — 1 Jan, 5:00 PM – 11:00 PM')" class="bg-gradient-to-r from-amber-500 to-sienna hover:from-amber-400 hover:to-amber-600 text-white px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-widest transition flex items-center gap-1.5 shadow-lg">
                         <span>Book Pass</span>
                         <i class="ph-bold ph-arrow-right text-sm"></i>
                     </button>
@@ -260,13 +269,13 @@
     <!-- Infinite Editorial Marquee -->
     <div class="bg-linen py-4 border-b border-obsidian/10 overflow-hidden">
         <div class="marquee-track flex items-center gap-12 text-xs font-extrabold uppercase tracking-[0.22em] text-obsidian/75">
-            <span>✦ 31 DEC BAITHAK-E-GHAZAL • NEW YEAR'S EVE SPECIAL</span>
-            <span>✦ VIP SEATING • BOOKMYSHOW LIVE</span>
+            <span>✦ 1 JAN BAZM-E-GHAZAL • 5:00 PM – 11:00 PM</span>
+            <span>✦ VIP SEATING • DISTRICT BY ZOMATO LIVE</span>
             <span>✦ 100% IN-HOUSE LUXURY TRAVELLER</span>
             <span>✦ MANALI • RISHIKESH • UDAIPUR • SPITI</span>
             <span>✦ CALL / WHATSAPP • +91 99362 91692</span>
-            <span>✦ 31 DEC BAITHAK-E-GHAZAL • NEW YEAR'S EVE SPECIAL</span>
-            <span>✦ VIP SEATING • BOOKMYSHOW LIVE</span>
+            <span>✦ 1 JAN BAZM-E-GHAZAL • HOTEL VIJAY PARADISE, LUCKNOW</span>
+            <span>✦ VIP SEATING • DISTRICT BY ZOMATO LIVE</span>
             <span>✦ 100% IN-HOUSE LUXURY TRAVELLER</span>
             <span>✦ MANALI • RISHIKESH • UDAIPUR • SPITI</span>
         </div>
@@ -375,7 +384,7 @@
                 <div class="flex flex-wrap gap-2">
                     <button onclick="filterBatchCalendar('all', this)" class="cal-tab px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-obsidian text-oat transition">All Batches</button>
                     <button onclick="filterBatchCalendar('nov', this)" class="cal-tab px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition">November</button>
-                    <button onclick="filterBatchCalendar('dec', this)" class="cal-tab px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition">Dec (Xmas &amp; NYE)</button>
+                    <button onclick="filterBatchCalendar('dec', this)" class="cal-tab px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition">Dec Batches</button>
                     <button onclick="filterBatchCalendar('jan', this)" class="cal-tab px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-milk text-obsidian border border-obsidian/10 hover:bg-linen transition">January Snow</button>
                 </div>
             </div>
@@ -643,7 +652,7 @@
         </div>
     </footer>
 
-    <!-- Modals (Same as original) -->
+    <!-- Modals -->
     <div id="vibeQuizModal" class="fixed inset-0 z-50 hidden bg-obsidian/70 backdrop-blur-sm flex items-center justify-center p-4" data-lenis-prevent>
         <div class="bg-oat max-w-lg w-full rounded-[32px] border border-obsidian/15 p-6 sm:p-9 shadow-2xl">
             <div class="flex justify-between items-center mb-6">
@@ -727,9 +736,9 @@
                     <div>
                         <label class="block text-xs font-extrabold uppercase tracking-wider text-obsidian/70 mb-1">Pass / Invite Mode</label>
                         <select id="bookJoinType" class="w-full bg-milk border border-obsidian/15 rounded-xl px-3 py-3 text-obsidian font-semibold">
-                            <option value="Single Pass (31 Dec Baithak-E-Ghazal)">Single Pass (31 Dec Baithak-E-Ghazal)</option>
-                            <option value="Couple Pass (31 Dec Baithak-E-Ghazal)">Couple Pass (31 Dec Baithak-E-Ghazal)</option>
-                            <option value="VIP Table Reservation (31 Dec)">VIP Table Reservation (31 Dec)</option>
+                            <option value="Solo Pass (1 Jan Bazm-E-Ghazal)">Solo Pass (1 Jan Bazm-E-Ghazal)</option>
+                            <option value="Couple Pass (1 Jan Bazm-E-Ghazal)">Couple Pass (1 Jan Bazm-E-Ghazal)</option>
+                            <option value="VIP Seating Reservation (1 Jan)">VIP Seating Reservation (1 Jan)</option>
                             <option value="Solo Stranger (1 Spot)">Solo Stranger (1 Spot)</option>
                             <option value="Friends Trio / Squad (3-6 Spots)">Friends Trio / Squad (3-6 Spots)</option>
                             <option value="Full Family Private Traveller Charter">Full Family Private Traveller Charter</option>
@@ -738,10 +747,10 @@
                     <div>
                         <label class="block text-xs font-extrabold uppercase tracking-wider text-obsidian/70 mb-1">Preferred Date / Batch</label>
                         <select id="bookBatchTime" class="w-full bg-milk border border-obsidian/15 rounded-xl px-3 py-3 text-obsidian font-semibold">
-                            <option value="Thu, 31 Dec 2026 • 7:00 PM Onwards">Thu, 31 Dec 2026 • 7:00 PM Onwards</option>
+                            <option value="Fri, 1 Jan 2027 • 5:00 PM – 11:00 PM">Fri, 1 Jan 2027 • 5:00 PM – 11:00 PM</option>
                             <option value="This Friday Evening Batch">This Friday Evening Batch</option>
                             <option value="Next Weekend Batch">Next Weekend Batch</option>
-                            <option value="Dec Christmas / New Year Batch">Dec Christmas / New Year Batch</option>
+                            <option value="January Snow Batch">January Snow Batch</option>
                             <option value="Custom Family Dates">Custom Family Dates</option>
                         </select>
                     </div>
@@ -751,9 +760,9 @@
                         <i class="ph-fill ph-whatsapp-logo text-lg"></i>
                         <span>Send via WhatsApp (+91 99362 91692)</span>
                     </button>
-                    <a href="https://in.bookmyshow.com" target="_blank" rel="noopener noreferrer" class="w-full bg-obsidian hover:bg-sienna text-white font-bold py-3.5 rounded-xl text-xs tracking-wide transition flex items-center justify-center gap-2">
-                        <span>Book Online on</span>
-                        <span class="font-black text-sm">book<span class="bg-bms text-white px-1 rounded mx-0.5 italic">my</span>show</span>
+                    <a href="https://www.district.in/events/bazmeghazal-jan1-2027-buy-tickets?disableSSR=true" target="_blank" rel="noopener noreferrer" class="w-full bg-[#6d28d9] hover:bg-[#7c3aed] text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-widest transition flex items-center justify-center gap-2">
+                        <span>Book Online on District by Zomato</span>
+                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
                     </a>
                     <button type="button" onclick="submitBookingEmail()" class="w-full bg-milk hover:bg-forest hover:text-oat text-obsidian border border-obsidian/15 font-bold py-3 rounded-xl text-xs uppercase tracking-widest transition flex items-center justify-center gap-2">
                         <i class="ph-fill ph-envelope-simple text-base text-sienna"></i>
@@ -773,7 +782,7 @@
             <form onsubmit="submitNewReview(event)" class="space-y-3.5 text-sm">
                 <input type="text" id="revAuthor" required placeholder="Your Name &amp; Age (e.g., Riya Sen, 26)" class="w-full bg-milk border border-obsidian/15 rounded-xl px-4 py-3 text-obsidian">
                 <select id="revTrip" class="w-full bg-milk border border-obsidian/15 rounded-xl px-4 py-3 text-obsidian font-semibold">
-                    <option value="31 Dec Baithak-E-Ghazal • NYE">31 Dec Baithak-E-Ghazal • NYE</option>
+                    <option value="1 Jan Bazm-E-Ghazal • 5 PM – 11 PM">1 Jan Bazm-E-Ghazal • 5 PM – 11 PM</option>
                     <option value="Solo Stranger • Manali &amp; Sissu">Solo Stranger • Manali &amp; Sissu</option>
                     <option value="Solo Stranger • Spiti Valley">Solo Stranger • Spiti Valley</option>
                     <option value="Friends Group • Rishikesh Chopta">Friends Group • Rishikesh Chopta</option>
@@ -904,12 +913,12 @@
         }
 
         const batchSchedules = [
-            { month: 'dec', dates: 'Dec 31, 2026 • 7:00 PM Onwards', route: 'Baithak-E-Ghazal • New Year\'s Eve', status: 'Limited Seating', mix: 'VIP Entry • BookMyShow Live', price: 'VIP Pass', pill: 'bg-sienna text-white' },
-            { month: 'dec', dates: 'Dec 24 – Dec 28, 2026', route: 'Christmas Edition: Manali & Sissu', status: 'Last 2 Spots Left', mix: '7 Solo Strangers • 3 Friends Joined', price: '₹12,999', pill: 'bg-sienna text-white' },
-            { month: 'dec', dates: 'Dec 29 – Jan 02, 2027', route: 'New Year Eve: Chopta & Rishikesh', status: 'Filling Fast • 3 Left', mix: '6 Solo Strangers • 3 Friends Joined', price: '₹9,999', pill: 'bg-sienna text-white' },
+            { month: 'jan', dates: 'Jan 01, 2027 • 5:00 PM – 11:00 PM', route: 'Bazm-E-Ghazal • Hotel Vijay Paradise, Lucknow', status: 'Limited Seating', mix: 'VIP Entry • District by Zomato Live', price: '₹2,450 – ₹5,450', pill: 'bg-sienna text-white' },
+            { month: 'dec', dates: 'Dec 27 – Dec 31, 2026', route: 'Year-End Edition: Manali & Sissu', status: 'Last 2 Spots Left', mix: '7 Solo Strangers • 3 Friends Joined', price: '₹12,999', pill: 'bg-sienna text-white' },
+            { month: 'jan', dates: 'Jan 01 – Jan 04, 2027', route: 'New Year Batch: Chopta & Rishikesh', status: 'Filling Fast • 3 Left', mix: '6 Solo Strangers • 3 Friends Joined', price: '₹9,999', pill: 'bg-sienna text-white' },
             { month: 'jan', dates: 'Jan 09 – Jan 15, 2027', route: 'Winter Spiti Whiteout Expedition', status: '2 Explorer Seats Left', mix: '8 Solo Explorers • 2 Friends Joined', price: '₹18,999', pill: 'bg-obsidian text-oat' },
-            { month: 'nov', dates: 'Nov 27 – Dec 01, 2026', route: 'Manali, Old Kasol & Sissu Snow', status: 'Only 3 Spots Left', mix: '6 Solo Strangers • 3 Friends (65% Female)', price: '₹11,999', pill: 'bg-sienna text-white' },
-            { month: 'dec', dates: 'Dec 11 – Dec 14, 2026', route: 'Udaipur Lakes & Mount Abu Royal', status: 'Open for Solo & Family', mix: '4 Solo • 4 Friends • Charter Open', price: '₹10,499', pill: 'bg-forest text-oat' }
+            { month: 'nov', dates: 'Nov 27 – Dec 01, 2026', route: 'Manali, Old Kasol & Sissu Snow', status: 'Completed Batch', mix: '6 Solo Strangers • 3 Friends (65% Female)', price: '₹11,999', pill: 'bg-forest text-oat' },
+            { month: 'dec', dates: 'Dec 18 – Dec 23, 2026', route: 'Udaipur Lakes & Mount Abu Royal', status: 'Open for Solo & Family', mix: '4 Solo • 4 Friends • Charter Open', price: '₹10,499', pill: 'bg-forest text-oat' }
         ];
 
         function renderBatchCalendar(month = 'all') {
@@ -1112,8 +1121,7 @@
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 slot.innerHTML = await res.text();
             } catch (err) {
-                // Fallback when opened via file:// without a local/live server
-                slot.innerHTML = `<section class="bg-[#0D0806] text-oat py-12 px-4 text-center border-b border-amber-300/20"><p class="font-serif text-3xl text-amber-300">Baithak-E-Ghazal • 31 Dec 2026</p><p class="text-xs text-oat/75 mt-2">Open via Live Server or Vercel so hero.html loads automatically.</p></section>`;
+                slot.innerHTML = `<section class="bg-[#0D0806] text-oat py-12 px-4 text-center border-b border-amber-300/20"><p class="font-serif text-3xl text-amber-300">Bazm-E-Ghazal • 1 Jan 2027 (5:00 PM – 11:00 PM)</p><p class="text-xs text-oat/75 mt-2">Hotel Vijay Paradise, Ring Road, Lucknow • Open via Live Server or Vercel so hero.html loads automatically.</p></section>`;
             }
             initScrollReveal();
         }
@@ -1125,6 +1133,9 @@
             updateCalculator();
             await loadHeroSection();
             initScrollReveal();
+            if (!window.location.hash) {
+                window.scrollTo(0, 0);
+            }
         };
     </script>
 </body>
