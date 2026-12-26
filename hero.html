@@ -8,6 +8,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #070607;
+    }
+
     .wc-hero {
       --bg: #070607;
       --surface: #110d0e;
@@ -599,6 +605,15 @@
 
   <script>
     (function () {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      window.addEventListener('load', function () {
+        if (!window.location.hash) {
+          window.scrollTo(0, 0);
+        }
+      });
+
       const tiers = document.querySelectorAll('.wc-tier');
       const summaryEl = document.getElementById('wcTierSummary');
       const labelEl = document.getElementById('wcSelectedLabel');
