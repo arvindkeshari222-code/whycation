@@ -210,15 +210,16 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* 2-Column Highlighted Action Buttons */
     .wc-partner-row {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.8rem;
-      margin-top: 1.55rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.65rem;
       max-width: 44rem;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 600px) {
       .wc-partner-row { grid-template-columns: 1fr; }
     }
 
@@ -226,26 +227,48 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.85rem 1rem;
+      gap: 0.85rem;
+      padding: 0.95rem 1.2rem;
       border-radius: 16px;
       text-decoration: none;
       border: 1px solid var(--line);
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
       color: var(--ink);
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
     }
 
     .wc-partner:hover {
       transform: translateY(-2px);
-      border-color: var(--line-strong);
-      background: linear-gradient(160deg, rgba(214, 173, 103, 0.11), rgba(255, 255, 255, 0.02));
+    }
+
+    /* WhatsApp Highlight */
+    .wc-partner--wa {
+      border-color: rgba(37, 211, 102, 0.35);
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.14), rgba(17, 13, 14, 0.9));
+    }
+
+    .wc-partner--wa:hover {
+      border-color: rgba(37, 211, 102, 0.75);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.18);
+    }
+
+    /* District Purple Highlight */
+    .wc-partner--district {
+      border-color: rgba(139, 92, 246, 0.65);
+      background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
+      box-shadow: 0 10px 26px rgba(109, 40, 217, 0.35);
+    }
+
+    .wc-partner--district:hover {
+      border-color: #a78bfa;
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      box-shadow: 0 14px 32px rgba(124, 58, 237, 0.48);
     }
 
     .wc-partner__brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.75rem;
       min-width: 0;
     }
 
@@ -253,17 +276,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 34px;
-      padding: 0 9px;
+      height: 38px;
+      padding: 0 10px;
       border-radius: 10px;
-      background: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #140f17;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       flex-shrink: 0;
     }
 
-    .wc-partner__logo-box--dark {
-      background: #140f17;
-      border-color: rgba(214, 173, 103, 0.35);
+    .wc-partner__logo-box--purple {
+      background: #5b21b6;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .wc-partner__logo {
@@ -274,6 +297,16 @@
       display: block;
     }
 
+    .wc-district-fallback {
+      display: none;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1;
+    }
+
     .wc-partner__meta {
       display: flex;
       flex-direction: column;
@@ -281,24 +314,26 @@
     }
 
     .wc-partner__sub {
-      font-size: 0.56rem;
+      font-size: 0.58rem;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.78);
     }
 
     .wc-partner__label {
-      margin-top: 0.16rem;
-      font-size: 0.78rem;
+      margin-top: 0.18rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: var(--gold-soft);
+      color: #ffffff;
       white-space: nowrap;
     }
 
     .wc-partner__arrow {
-      font-size: 0.85rem;
-      color: var(--gold);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      opacity: 0.9;
     }
 
     .wc-contacts {
@@ -473,14 +508,38 @@
 
             <div class="wc-partner-row">
               <a
+                href="https://www.district.in/events/bazmeghazal-jan1-2027-buy-tickets?disableSSR=true"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="wc-partner wc-partner--district"
+              >
+                <span class="wc-partner__brand">
+                  <span class="wc-partner__logo-box wc-partner__logo-box--purple">
+                    <img
+                      src="./district-badge.png"
+                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./wc-lko-desk-x9k23/district-badge.png';}else{this.style.display='none';this.nextElementSibling.style.display='inline-block';}"
+                      alt="District"
+                      class="wc-partner__logo"
+                    />
+                    <span class="wc-district-fallback">district</span>
+                  </span>
+                  <span class="wc-partner__meta">
+                    <span class="wc-partner__sub">Book Tickets On</span>
+                    <span class="wc-partner__label">District by Zomato</span>
+                  </span>
+                </span>
+                <span class="wc-partner__arrow">↗</span>
+              </a>
+
+              <a
                 id="wcWaLink"
                 href="https://wa.me/919936291692?text=Hi%20WHY-CATION!%20Mujhe%20Bazm-E-Ghazal%20(01%20Jan)%20—%20Chair%20Sitting%20ki%20details%20chahiye."
                 target="_blank"
                 rel="noopener noreferrer"
-                class="wc-partner"
+                class="wc-partner wc-partner--wa"
               >
                 <span class="wc-partner__brand">
-                  <span class="wc-partner__logo-box wc-partner__logo-box--dark">
+                  <span class="wc-partner__logo-box">
                     <img
                       src="./whatsapp-logo.png"
                       onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./wc-lko-desk-x9k23/whatsapp-logo.png';}else{this.closest('.wc-partner__logo-box').style.display='none';}"
@@ -489,54 +548,8 @@
                     />
                   </span>
                   <span class="wc-partner__meta">
-                    <span class="wc-partner__sub">Direct</span>
-                    <span class="wc-partner__label">WhatsApp</span>
-                  </span>
-                </span>
-                <span class="wc-partner__arrow">↗</span>
-              </a>
-
-              <a
-                href="https://in.bookmyshow.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="wc-partner"
-              >
-                <span class="wc-partner__brand">
-                  <span class="wc-partner__logo-box">
-                    <img
-                      src="./bms-badge.png"
-                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./wc-lko-desk-x9k23/bms-badge.png';}else{this.closest('.wc-partner__logo-box').style.display='none';}"
-                      alt="BookMyShow"
-                      class="wc-partner__logo"
-                    />
-                  </span>
-                  <span class="wc-partner__meta">
-                    <span class="wc-partner__sub">Ticketing</span>
-                    <span class="wc-partner__label">BookMyShow</span>
-                  </span>
-                </span>
-                <span class="wc-partner__arrow">↗</span>
-              </a>
-
-              <a
-                href="https://www.district.in/events/bazmeghazal-jan1-2027-buy-tickets?disableSSR=true"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="wc-partner"
-              >
-                <span class="wc-partner__brand">
-                  <span class="wc-partner__logo-box wc-partner__logo-box--dark">
-                    <img
-                      src="./district-badge.png"
-                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./wc-lko-desk-x9k23/district-badge.png';}else{this.closest('.wc-partner__logo-box').style.display='none';}"
-                      alt="District"
-                      class="wc-partner__logo"
-                    />
-                  </span>
-                  <span class="wc-partner__meta">
-                    <span class="wc-partner__sub">Partner</span>
-                    <span class="wc-partner__label">District</span>
+                    <span class="wc-partner__sub">Direct Desk</span>
+                    <span class="wc-partner__label">Book on WhatsApp</span>
                   </span>
                 </span>
                 <span class="wc-partner__arrow">↗</span>
