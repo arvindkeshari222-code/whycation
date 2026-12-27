@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bazm-E-Ghazal — WHY-CATION</title>
+  <title>Bazm-E-Ghazal — WHY-CATION (Club Dancing Donalds, Antas Mall)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -157,11 +157,39 @@
       font-weight: 600;
     }
 
+    /* Inclusions Grid */
+    .wc-inclusions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1.25rem;
+      margin: 1.25rem 0 1.65rem;
+      padding: 1rem 1.25rem;
+      border-radius: 16px;
+      background: rgba(214, 173, 103, 0.04);
+      border: 1px solid rgba(214, 173, 103, 0.12);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 540px) {
+      .wc-inclusions { grid-template-columns: 1fr; }
+    }
+
+    .wc-inc-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .wc-inc-item span {
+      color: var(--gold);
+    }
+
     .wc-tiers {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.75rem;
-      margin-top: 1.85rem;
+      margin-top: 1.35rem;
       max-width: 44rem;
     }
 
@@ -211,12 +239,13 @@
     .wc-tier__price {
       display: block;
       margin-top: 0.3rem;
-      font-size: 0.75rem;
-      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-soft);
       font-variant-numeric: tabular-nums;
     }
 
-    /* 2-Column Highlighted Action Buttons */
+    /* Action Buttons */
     .wc-partner-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -247,7 +276,6 @@
       transform: translateY(-2px);
     }
 
-    /* WhatsApp Highlight */
     .wc-partner--wa {
       border-color: rgba(37, 211, 102, 0.35);
       background: linear-gradient(135deg, rgba(37, 211, 102, 0.14), rgba(17, 13, 14, 0.9));
@@ -258,7 +286,6 @@
       box-shadow: 0 12px 28px rgba(37, 211, 102, 0.18);
     }
 
-    /* District Purple Highlight */
     .wc-partner--district {
       border-color: rgba(139, 92, 246, 0.65);
       background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
@@ -406,7 +433,7 @@
     .wc-dock__value {
       margin-top: 0.15rem;
       font-family: "Fraunces", Georgia, serif;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: var(--ink);
     }
 
@@ -455,7 +482,7 @@
             01 January 2027 • 5:00 PM – 11:00 PM
           </span>
           <span class="wc-countdown" id="wcCountdown" aria-live="polite">
-            Hotel Vijay Paradise, Ring Road, Lucknow
+            Club Dancing Donalds, Antas Mall, Gomti Nagar, Lucknow
           </span>
         </div>
 
@@ -465,8 +492,19 @@
             <h1 class="wc-title">Bazm-e-<em>Ghazal</em></h1>
             <p class="wc-subtitle">An intimate mehfil of poetry, music, and timeless melodies</p>
             <p class="wc-lead" id="wcTierSummary">
-              Candlelit seating opposite Jagrani Hospital at <strong>Hotel Vijay Paradise, Ring Road, Lucknow</strong>. Curated acoustic evening with limited guestlist capacity.
+              Special New Year evening at <strong>Club Dancing Donalds, Antas Mall, Gomti Nagar, Lucknow</strong>. Traditional open-air/indoor mehfil setup with warm bonfires, unlimited dinner, and live music.
             </p>
+
+            <!-- Handwritten Inclusions Added -->
+            <div class="wc-inclusions">
+              <div class="wc-inc-item"><span>✦</span> Unlimited Tea & Coffee</div>
+              <div class="wc-inc-item"><span>✦</span> Live Ghazal & Music</div>
+              <div class="wc-inc-item"><span>✦</span> Welcome Drinks</div>
+              <div class="wc-inc-item"><span>✦</span> Female Anchor & Host</div>
+              <div class="wc-inc-item"><span>✦</span> Unlimited Dinner</div>
+              <div class="wc-inc-item"><span>✦</span> Male & Female Bouncers</div>
+              <div class="wc-inc-item" style="grid-column: span 2;"><span>✦</span> Multiple Bonfires to keep our guests warm</div>
+            </div>
 
             <div class="wc-tiers" role="tablist" aria-label="Seating Tiers">
               <button
@@ -474,13 +512,13 @@
                 class="wc-tier"
                 role="tab"
                 aria-selected="true"
-                data-summary="Structured chair seating with balanced sightlines for solo guests and couples."
+                data-summary="Comfortable structured chair seating with clear, balanced sightlines to the stage."
                 data-booking="Bazm-E-Ghazal (01 Jan) — Chair Sitting"
-                data-label="Chair Sitting • ₹2,450 / ₹4,450"
+                data-label="Chair Sitting • ₹1,299"
               >
                 <span class="wc-tier__code">Tier I</span>
                 <span class="wc-tier__name">Chair Sitting</span>
-                <span class="wc-tier__price">₹2,450 Solo · ₹4,450 Couple</span>
+                <span class="wc-tier__price">₹1,299/-</span>
               </button>
 
               <button
@@ -488,13 +526,13 @@
                 class="wc-tier"
                 role="tab"
                 aria-selected="false"
-                data-summary="Upholstered lounge sofas with warm lantern lighting and relaxed group spacing."
+                data-summary="Plush comfortable sofa seating with warm lantern lighting and relaxed group setup."
                 data-booking="Bazm-E-Ghazal (01 Jan) — Sofa Sitting"
-                data-label="Sofa Sitting • ₹2,950 / ₹4,950"
+                data-label="Sofa Sitting • ₹1,499"
               >
                 <span class="wc-tier__code">Tier II</span>
                 <span class="wc-tier__name">Sofa Sitting</span>
-                <span class="wc-tier__price">₹2,950 Solo · ₹4,950 Couple</span>
+                <span class="wc-tier__price">₹1,499/-</span>
               </button>
 
               <button
@@ -502,161 +540,5 @@
                 class="wc-tier"
                 role="tab"
                 aria-selected="false"
-                data-summary="Low-floor traditional gadda baithak closest to the stage for an unhurried mehfil."
-                data-booking="Bazm-E-Ghazal (01 Jan) — Gadda Sitting"
-                data-label="Gadda Sitting • ₹3,450 / ₹5,450"
-              >
-                <span class="wc-tier__code">Tier III</span>
-                <span class="wc-tier__name">Gadda Sitting</span>
-                <span class="wc-tier__price">₹3,450 Solo · ₹5,450 Couple</span>
-              </button>
-            </div>
-
-            <div class="wc-partner-row">
-              <a
-                href="https://www.district.in/events/bazmeghazal-jan1-2027-buy-tickets?disableSSR=true"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="wc-partner wc-partner--district"
-              >
-                <span class="wc-partner__brand">
-                  <span class="wc-partner__logo-box wc-partner__logo-box--purple">
-                    <img
-                      src="./district-badge.png"
-                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./wc-lko-desk-x9k23/district-badge.png';}else{this.style.display='none';this.nextElementSibling.style.display='inline-block';}"
-                      alt="District"
-                      class="wc-partner__logo"
-                    />
-                    <span class="wc-district-fallback">district</span>
-                  </span>
-                  <span class="wc-partner__meta">
-                    <span class="wc-partner__sub">Book Tickets On</span>
-                    <span class="wc-partner__label">District by Zomato</span>
-                  </span>
-                </span>
-                <span class="wc-partner__arrow">↗</span>
-              </a>
-
-              <a
-                id="wcWaLink"
-                href="https://wa.me/919936291692?text=Hi%20WHY-CATION!%20Mujhe%20Bazm-E-Ghazal%20(01%20Jan)%20—%20Chair%20Sitting%20ki%20details%20chahiye."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="wc-partner wc-partner--wa"
-              >
-                <span class="wc-partner__brand">
-                  <span class="wc-partner__logo-box">
-                    <img
-                      src="./whatsapp-logo.png"
-                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./wc-lko-desk-x9k23/whatsapp-logo.png';}else{this.closest('.wc-partner__logo-box').style.display='none';}"
-                      alt="WhatsApp"
-                      class="wc-partner__logo"
-                    />
-                  </span>
-                  <span class="wc-partner__meta">
-                    <span class="wc-partner__sub">Direct Desk</span>
-                    <span class="wc-partner__label">Book on WhatsApp</span>
-                  </span>
-                </span>
-                <span class="wc-partner__arrow">↗</span>
-              </a>
-            </div>
-
-            <div class="wc-contacts">
-              <a href="tel:+919936291692">+91 99362 91692</a>
-              <a href="mailto:support@whycation.tours">support@whycation.tours</a>
-            </div>
-          </div>
-
-          <div class="wc-poster-wrap">
-            <div class="wc-poster-card">
-              <img
-                src="./thumbnail.jpg"
-                onerror="this.onerror=null;this.src='./thumbnail.png';"
-                alt="Bazm-E-Ghazal 01 January 2027 Poster"
-                class="wc-poster-img"
-              />
-            </div>
-
-            <div class="wc-dock">
-              <div>
-                <span class="wc-dock__kicker">Selected Tier</span>
-                <div class="wc-dock__value" id="wcSelectedLabel">Chair Sitting • ₹2,450 / ₹4,450</div>
-              </div>
-              <button
-                type="button"
-                class="wc-reserve"
-                id="wcReserveBtn"
-                onclick="openBookingDrawer('Bazm-E-Ghazal (01 Jan) — Chair Sitting')"
-              >
-                Reserve
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="wc-footer">
-          <span>Strangers Today. Stories Forever.</span>
-          <span>whycation.tours</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    (function () {
-      if ('scrollRestoration' in history) {
-        history.scrollRestoration = 'manual';
-      }
-      window.addEventListener('load', function () {
-        if (!window.location.hash) {
-          window.scrollTo(0, 0);
-        }
-      });
-
-      const tiers = document.querySelectorAll('.wc-tier');
-      const summaryEl = document.getElementById('wcTierSummary');
-      const labelEl = document.getElementById('wcSelectedLabel');
-      const reserveBtn = document.getElementById('wcReserveBtn');
-      const waLink = document.getElementById('wcWaLink');
-
-      tiers.forEach((tier) => {
-        tier.addEventListener('click', () => {
-          tiers.forEach((t) => t.setAttribute('aria-selected', 'false'));
-          tier.setAttribute('aria-selected', 'true');
-
-          const bookingText = tier.dataset.booking || 'Bazm-E-Ghazal (01 Jan) — Chair Sitting';
-          if (summaryEl && tier.dataset.summary) summaryEl.textContent = tier.dataset.summary;
-          if (labelEl && tier.dataset.label) labelEl.textContent = tier.dataset.label;
-          if (reserveBtn) {
-            reserveBtn.onclick = () => {
-              if (typeof openBookingDrawer === 'function') openBookingDrawer(bookingText);
-            };
-          }
-          if (waLink) {
-            const msg = `Hi WHY-CATION! Mujhe ${bookingText} ki details chahiye.`;
-            waLink.href = `https://wa.me/919936291692?text=${encodeURIComponent(msg)}`;
-          }
-        });
-      });
-
-      const cdEl = document.getElementById('wcCountdown');
-      const target = new Date('2027-01-01T17:00:00+05:30').getTime();
-      function tick() {
-        if (!cdEl) return;
-        const diff = target - Date.now();
-        if (diff <= 0) {
-          cdEl.textContent = 'Live Now • 5:00 PM – 11:00 PM';
-          return;
-        }
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor((diff % 86400000) / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        cdEl.textContent = `Starts in ${d}d ${h}h ${m}m`;
-      }
-      tick();
-      setInterval(tick, 60000);
-    })();
-  </script>
-</body>
-</html>
+                data-summary="Traditional low-floor gadda baithak closest to the performers for an authentic mehfil experience."
+                data-booking="
